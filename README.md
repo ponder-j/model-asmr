@@ -57,6 +57,10 @@ node tools/night/check-master.mjs .local/replay
 
 [逐章清单](proof/sources.json)记录动作谱和两张测量表的摘要、种子与各章范围。[动作时间表](proof/performance.json)用于分段响度处理。[母带清单](proof/master.json)同时保存整个 WAV 和剔除文件头后的采样摘要。[16 位清单](proof/pcm16.json)便于复查不同运行环境的差异。
 
+### 核对交付文件
+
+[送审文件清单](proof/edition.json)记录了全片、预览、无损音轨的 SHA-256、16 个章节时间和编码后波形的比对结果。对上传前的原件可以运行 `node tools/night/delivery-proof.mjs my-original.mp4`。目录里只存摘要和测量数值，不附带媒体。
+
 ### 比对自己持有的视频
 
 如有包含开头 36 秒预览的本地视频，可以在重建母带后，用 FFmpeg 和下面的脚本检查有损编码后的实际波形。脚本只读本地文件。
@@ -83,6 +87,8 @@ python tools/night/compare-audio.py .local/replay/master.wav my-copy.mp4
 | [pinna.bin](src/assets/pinna.bin) | 可视化耳廓网格。声音复算不读取它。 |
 
 KU100 表含有实测声学响应。它给合成声增加方向特征，没有刷毛、水袋或任何一段表演内容。处理脚本、研究者署名和数据许可见[数据来源](docs/Credits.md)及 [NOTICE](public/NOTICE.txt)。
+
+这版投稿 MP4 在本机解码后与独立复算的母带对齐，估计的起始偏移为 0 个采样帧。按 4 秒分成 450 段，左右声道相关系数的中位数分别为 0.99978 与 0.99963。这些数字对应上传前的原件。
 
 **验证范围**　复算可验证公开算法和输入能否重建清单记录的声音。摘要本身无法证明版权归属。投稿文件中的 AAC 和平台转码都会改变采样，请勿拿播放器录回的音频直接比较原始 SHA-256。
 

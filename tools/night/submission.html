@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今夜有鲸 · 投稿审片</title>
+<style>
+:root{color-scheme:dark;--rule:#9bb6f132;--muted:#afc1df;--ice:#9bdef8;color:#edf2ff;background:#0a1228;font:15px/1.66 system-ui,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 33% -15%,#253d72,transparent 52%);min-height:100vh}
+.wrap{width:min(1536px,93vw);margin:auto}
+button,summary,a{color:inherit;cursor:pointer;font:inherit;outline-offset:5px}
+button{border:none;background:none;padding:0}
+a{color:var(--ice);text-underline-offset:4px}
+a:hover,button:hover,summary:hover{color:#fff}
+header,nav,.logo,.row,footer{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header{padding:22px 0 24px;gap:16px}
+.logo{gap:12px;letter-spacing:.07em}
+.logo svg{width:46px}
+.logo strong{font-size:22px}
+.logo span{color:#bed1ec;border-left:1px solid var(--rule);padding-left:18px;margin-left:6px}
+header>span{color:#f1d7ae;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(281px,22%);gap:27px}
+section,aside{min-width:0}
+nav{gap:10px;margin:0 0 14px}
+nav button{padding:8px 17px;border-radius:28px;color:var(--muted);font-size:15px;white-space:nowrap}
+nav button[aria-pressed=true]{background:#a9e0f9;color:#0c2243;font-weight:640}
+video{width:100%;aspect-ratio:16/9;display:block;border-radius:17px;background:#020612;box-shadow:0 10px 46px #02061452;object-fit:contain}
+#caption{margin:15px 0 5px;color:#c6dcf8;font-size:15px;min-height:27px}
+aside{display:flex;flex-direction:column;min-height:0;max-height:calc(min(70vw,1150px)*.5625 + 100px)}
+h2,h3,p{margin:0}
+h2{font-size:19px;font-weight:620;letter-spacing:.055em}
+h3{font-size:17px;font-weight:600}
+aside>.row{height:40px;margin-bottom:12px}
+small{color:var(--muted);font-size:13px}
+#list{border-top:1px solid var(--rule);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#5a729a transparent;scroll-padding:12px}
+#list button{width:100%;display:flex;text-align:left;gap:16px;border-bottom:1px solid var(--rule);padding:11px 12px 11px 8px;align-items:baseline}
+time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--ice);flex-shrink:0}
+#list strong{font-size:15px;font-weight:550}
+#list small{display:block;line-height:1.5}
+#list button:hover{background:#99c9ff0b}
+#list button[aria-current=true]{background:#99c9ff1c;box-shadow:inset 3px 0 var(--ice)}
+#list button[aria-current=true] strong{color:var(--ice)}
+.paper{border-top:1px solid var(--rule);padding-top:23px;margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 29%;gap:38px}
+#title{margin:13px 0 20px;line-height:1.65;font-size:19px;font-weight:530;overflow-wrap:anywhere}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;color:#ccd9ef;margin:10px 0 0}
+.paper .row button{color:var(--ice);font-size:14px;border-bottom:1px solid #a6d6fe42}
+#cover{width:100%;border-radius:13px;margin:12px 0;display:block}
+.hint{color:var(--muted);margin:14px 0;font-size:14px}
+#tags{font-size:14px;color:#d4e3ff;margin:12px 0 25px}
+footer{border-top:1px solid var(--rule);padding:19px 0 42px;margin-top:36px;gap:20px;flex-wrap:wrap;justify-content:flex-start;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:960px){
+.layout{display:block}
+aside{max-height:312px;margin-top:20px}
+.paper{grid-template-columns:minmax(0,1fr) 32%;gap:18px}
+nav button{font-size:14px;padding:8px 12px}
+}
+@media(max-width:680px){
+header{padding:15px 0}
+.logo svg{width:34px}.logo strong{font-size:18px}.logo span{font-size:13px;margin:0;padding-left:10px}.logo{gap:8px}
+header>span{font-size:12px}
+nav{gap:2px;justify-content:space-between}
+nav button{font-size:13px;padding:7px 9px}
+video{border-radius:10px}
+aside{margin-top:13px}
+.paper{display:flex;flex-direction:column-reverse}
+#caption,pre{font-size:14px}
+#title{font-size:16px}
+footer{gap:14px}
+}
+</style></head>
+<body><div class="wrap">
+<header><div class="logo"><!--BRAND--><strong>鲸眠</strong><span>今夜有鲸</span></div><span>本地送审版</span></header>
+<main class="layout"><section>
+<nav aria-label="视频"><button>预览 00:36</button><button>重点 00:30</button><button>全片 30:00</button></nav>
+<video id="film" controls playsinline poster="今夜有鲸-投稿封面.jpg" preload="metadata"></video>
+<p id="caption"></p>
+<p id="fail" role="alert" hidden>请将本页与视频、封面放在同一个文件夹内，再重新打开。</p>
+</section>
+<aside><div class="row"><h2>全片章节</h2><small>点选跳转</small></div><div id="list"></div></aside></main>
+<div class="paper">
+<section>
+<div class="row"><h2>投稿标题</h2><button data-copy="title">复制标题</button></div><p id="title"></p>
+<div class="row"><h2>简介与时间轴</h2><button data-copy="intro">复制简介</button></div><pre id="intro"></pre>
+</section>
+<section>
+<div class="row"><h2>投稿封面</h2><a href="今夜有鲸-投稿封面.jpg">查看原图</a></div>
+<img id="cover" src="今夜有鲸-投稿封面.jpg" alt="大肥鱼回身，鲸尾轻触右边的麦克风耳廓">
+<h3>拟用标签</h3><p id="tags"></p>
+<h3>创作声明</h3>
+<p class="hint">画面包含 AI 辅助绘制和生成的动作帧，投稿时拟勾选人工智能合成声明。音频由动作数据与物理模型驱动，包含程序拟音。</p>
+<p class="hint"><a target="_blank" rel="noreferrer" href="https://www.bilibili.com/opus/1106496554576904197">哔哩哔哩的标识说明</a></p>
+<h3>核对声音</h3>
+<p class="hint">在<a href="今夜有鲸-声源回看.html">声源回看</a>里查看每段动作，或打开<a href="鲸眠-声源实验室.html">声源实验室</a>自己复算。建议佩戴耳机，先用较低音量试听。</p>
+</section>
+</div>
+<footer>
+<a href="今夜有鲸-160段动作明细.csv">160 段动作明细</a><a href="今夜有鲸-章节时间轴.txt">章节时间轴</a>
+<a href="今夜有鲸-双耳无损.flac">无损音轨</a><a href="今夜有鲸-章节字幕.srt">章节字幕</a>
+<a href="https://github.com/ponder-j/model-asmr" target="_blank" rel="noreferrer">GitHub 源码</a>
+</footer>
+</div>
+<script>
+const info=/*PARAMS*/
+const el=id=>document.getElementById(id)
+const film=el('film')
+let index=-1,pending=null
+const nav=Array.from(document.querySelectorAll('nav button'))
+el('title').textContent=info.title
+el('intro').textContent=info.description
+el('tags').textContent=info.tags.join('　')
+const time=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':')
+const menu=info.chapters.map(q=>{
+ const b=document.createElement('button')
+ b.innerHTML='<time>'+time(q.start)+'</time><span><strong></strong><small></small></span>'
+ b.querySelector('strong').textContent=q.name
+ b.querySelector('small').textContent=q.action
+ b.onclick=()=>openFilm(2,q.start,true)
+ el('list').append(b)
+ return b
+})
+function refresh(){
+ const t=film.currentTime
+ const q=index===2?info.chapters.findIndex(c=>t>=c.start&&t<c.end):-1
+ for(const [i,b] of menu.entries()){
+   const next=String(q===i)
+   if(b.getAttribute('aria-current')===next)continue
+   b.setAttribute('aria-current',next)
+   if(q===i){
+     const list=el('list'),y=b.getBoundingClientRect().top-list.getBoundingClientRect().top
+     if(y<0||y+b.offsetHeight>list.clientHeight)list.scrollTop+=y-12
+   }
+ }
+ const title=index===0?'九个片段，每段 4 秒。00:16 看搓手，00:28 听隔空轻吻。':
+   index===1?'00:00 搓手　00:12 捂耳　00:16 弹舌换边　00:26 轻吻':
+   q<0?'今夜有鲸':time(info.chapters[q].start)+'　'+info.chapters[q].name+'　·　'+info.chapters[q].action
+ if(el('caption').textContent!==title)el('caption').textContent=title
+}
+function openFilm(i,t=0,play=false){
+ const change=i!==index
+ const wasPlaying=!film.paused
+ if(change){
+   index=i
+   el('fail').hidden=true
+   nav.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
+   pending=t
+   film.src=info.files[i]
+   film.load()
+ }else if(film.readyState){film.currentTime=t}
+ else pending=t
+ if(play||wasPlaying)film.play().catch(()=>{})
+ refresh()
+}
+film.onloadedmetadata=()=>{if(pending!==null){film.currentTime=pending;pending=null}refresh()}
+film.ontimeupdate=film.onseeked=refresh
+film.onerror=()=>{el('fail').hidden=false}
+nav.forEach((b,i)=>b.onclick=()=>openFilm(i,0,true))
+for(const b of document.querySelectorAll('[data-copy]')){
+ b.onclick=async()=>{
+  const target=el(b.dataset.copy),old=b.textContent
+  try{await navigator.clipboard.writeText(target.textContent);b.textContent='已复制'}
+  catch{
+   const range=document.createRange();range.selectNodeContents(target)
+   const s=getSelection();s.removeAllRanges();s.addRange(range)
+   b.textContent='已选中，请复制'
+  }
+  setTimeout(()=>b.textContent=old,1700)
+ }
+}
+film.volume=.36
+openFilm(0)
+</script>
+</body></html>

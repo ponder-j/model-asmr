@@ -1,0 +1,161 @@
+{
+  "title": "今夜有鲸",
+  "edition": "全界面送审版",
+  "audioReference": "master.json",
+  "note": "摘要只对应上传前的本地原件。平台重封装或转码后文件摘要会变化，另见 compare-audio.py。",
+  "seconds": 1800,
+  "videoFrames": 108000,
+  "videoSize": [
+    2560,
+    1440
+  ],
+  "fps": 60,
+  "channels": 2,
+  "sampleRate": 48000,
+  "chapterMarks": [
+    {
+      "name": "精选预览",
+      "action": "鲸尾开场 · 九个触发音片段",
+      "start": 0,
+      "end": 36
+    },
+    {
+      "name": "月光落在刷尖",
+      "action": "化妆刷 · 左右轻扫",
+      "start": 36,
+      "end": 150
+    },
+    {
+      "name": "风过羽梢",
+      "action": "羽毛 · 鹅毛棒",
+      "start": 150,
+      "end": 252
+    },
+    {
+      "name": "鲸尾初见",
+      "action": "转身 · 尾鳍拂耳",
+      "start": 252,
+      "end": 372
+    },
+    {
+      "name": "木纹与星光",
+      "action": "小木槌 · 水晶棒错拍",
+      "start": 372,
+      "end": 504
+    },
+    {
+      "name": "掌中的潮水",
+      "action": "水豆腐 · 高低与远近",
+      "start": 504,
+      "end": 636
+    },
+    {
+      "name": "掌心的温度",
+      "action": "搓手 · 捂耳与放开",
+      "start": 636,
+      "end": 750
+    },
+    {
+      "name": "一圈，又一圈",
+      "action": "棉签 · 耳廓到耳窝再到耳道",
+      "start": 750,
+      "end": 882
+    },
+    {
+      "name": "细沙落下",
+      "action": "沙包 · 香包",
+      "start": 882,
+      "end": 984
+    },
+    {
+      "name": "绒雪入梦",
+      "action": "红绵绵 · 雪绒球 · 海绵心",
+      "start": 984,
+      "end": 1098
+    },
+    {
+      "name": "玻璃里的海",
+      "action": "流水线 · 樱花瓶回旋",
+      "start": 1098,
+      "end": 1218
+    },
+    {
+      "name": "靠近一点",
+      "action": "轻弹舌 · 连弹舌 · 轻吻",
+      "start": 1218,
+      "end": 1332
+    },
+    {
+      "name": "羽丝绕耳",
+      "action": "睫毛刷 · 鹅毛棒与棉签",
+      "start": 1332,
+      "end": 1452
+    },
+    {
+      "name": "合拢双手",
+      "action": "海绵球 · 捂耳",
+      "start": 1452,
+      "end": 1572
+    },
+    {
+      "name": "潮汐再来",
+      "action": "左耳羽毛 · 右耳鲸尾",
+      "start": 1572,
+      "end": 1692
+    },
+    {
+      "name": "月落晚安",
+      "action": "羽毛与化妆刷 · 渐弱",
+      "start": 1692,
+      "end": 1800
+    }
+  ],
+  "files": {
+    "video": {
+      "filename": "今夜有鲸-大肥鱼双耳助眠-30分钟-送审版.mp4",
+      "bytes": 2099262546,
+      "sha256": "934b6ca2380b35feef41852c869e2a5df3f3f1e11f59653c2326cc40eb405a50"
+    },
+    "opening": {
+      "filename": "今夜有鲸-36秒精选预览-送审版.mp4",
+      "bytes": 43302043,
+      "sha256": "9230b41adb7831ba725454161c99fa429773efdd3f3ba144f8b16c59336675fb"
+    },
+    "lossless": {
+      "filename": "今夜有鲸-双耳无损.flac",
+      "bytes": 322340000,
+      "sha256": "3ddb61e5263e6a86dd0b7449d8a43a7657dd535193cd3d4f60b0e14fb8ef0800"
+    }
+  },
+  "comparisonToReconstructedMaster": {
+    "sampleRate": 48000,
+    "offsetFrames": 0,
+    "previewOffsetEstimates": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "framesCompared": 86400000,
+    "additionalDecodedFrames": 0,
+    "blockSeconds": 4,
+    "L": {
+      "blocks": 450,
+      "medianCorrelation": 0.9997759157109276,
+      "minimumCorrelation": 0.989748001782656,
+      "weakestBlockAtSeconds": 960,
+      "below0.9Seconds": []
+    },
+    "R": {
+      "blocks": 450,
+      "medianCorrelation": 0.9996345283690857,
+      "minimumCorrelation": 0.9355565726619365,
+      "weakestBlockAtSeconds": 1280,
+      "below0.9Seconds": []
+    }
+  }
+}
