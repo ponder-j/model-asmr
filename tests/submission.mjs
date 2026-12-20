@@ -19,7 +19,7 @@ try{
  await p.waitForFunction(()=>document.getElementById('film').readyState>0)
  assert.equal(await p.locator('#list button').count(),16)
  const probe=()=>p.locator('video').evaluate(v=>[v.paused,v.duration,v.videoWidth,v.videoHeight])
- assert.deepEqual(await probe(),[true,36,2560,1440])
+ assert.deepEqual(await probe(),[true,hands?1800:36,2560,1440])
  assert.equal(await p.locator('#cover').evaluate(el=>el.naturalWidth),1672)
  const text=fs.readFileSync(path.join(release,'今夜有鲸-B站标题与简介.txt'),'utf8').replace(/^\ufeff/,'').replaceAll('\r\n','\n').trim()
  assert.equal([await p.locator('#title').textContent(),await p.locator('#intro').textContent()].join('\n\n'),text)
@@ -35,9 +35,24 @@ try{
   for(const filename of files)assert.ok(fs.existsSync(path.join(release,filename)),'missing '+filename)
   assert.equal(files[0],preview)
   assert.equal(files[2],movie)
+  if(hands){
+    assert.equal(await p.locator('#full-file').textContent(),movie)
+    for(const trigger of await p.locator('[data-at]').all()){
+      const at=Number(await trigger.getAttribute('data-at'))
+      await trigger.click()
+      await p.waitForFunction(t=>film.paused&&!film.seeking&&film.readyState>=2&&Math.abs(film.currentTime-t)<.03,at)
+      assert.equal(await p.locator('video').evaluate(v=>decodeURIComponent(v.currentSrc.split('/').pop())),movie)
+    }
+  }
   await p.locator('nav button').nth(1).click()
   await p.waitForFunction(seconds=>film.readyState>1&&film.duration===seconds,solo&&!hands?120:30)
   await p.locator('video').evaluate(v=>v.pause())
+  if(hands){
+    await p.locator('video').evaluate(v=>{v.currentTime=8.5})
+    await p.waitForFunction(()=>film.readyState>=2&&!film.seeking)
+    await p.locator('#from-clip').click()
+    await p.waitForFunction(()=>film.paused&&film.duration===1800&&!film.seeking&&film.readyState>=2&&Math.abs(film.currentTime-707.5)<.03)
+  }
   for(const [i,c] of all.entries()){
     await p.locator('#list button').nth(i).click()
     await p.waitForFunction(t=>film.readyState>=2&&film.duration===1800&&!film.seeking&&film.currentTime>=t&&film.currentTime<t+1.5,c.start)

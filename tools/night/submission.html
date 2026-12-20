@@ -68,6 +68,14 @@ aside{margin-top:13px}
 #title{font-size:16px}
 footer{gap:14px}
 }
+#shortcuts{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:15px 0}
+#shortcuts button{font-size:14px;background:#a5d6ff13;border:1px solid #a9cdf047;color:#cfe9ff;border-radius:10px;padding:6px 12px}
+#shortcuts button:hover,#shortcuts button:focus-visible{background:#b5d8ff2d;color:white}
+#shortcuts #from-clip{color:#0b2345;background:var(--ice)}
+#file-row{display:flex;gap:9px;align-items:baseline;font-size:13px;color:var(--muted);overflow-wrap:anywhere;flex-wrap:wrap}
+#file-row a{font-weight:540;color:#d4e8ff}
+#file-row span{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:680px){#shortcuts{gap:6px;margin:10px 0}#shortcuts button{font-size:13px;padding:6px 9px}#file-row{font-size:12px}}
 </style></head>
 <body><div class="wrap">
 <header><div class="logo"><!--BRAND--><strong>鲸眠</strong><span>今夜有鲸</span></div><span>本地送审版</span></header>
@@ -75,6 +83,14 @@ footer{gap:14px}
 <nav aria-label="视频"><button>预览 00:36</button><button>重点 00:30</button><button>全片 30:00</button></nav>
 <video id="film" controls playsinline poster="今夜有鲸-投稿封面.jpg" preload="metadata"></video>
 <p id="caption"></p>
+<div id="shortcuts" hidden>
+  <button id="from-clip" hidden>在全片看这一刻</button>
+  <button data-at="707.5">11:47.5　捂耳</button>
+  <button data-at="748">12:28　换棉签前</button>
+  <button data-at="750.05">12:30　换手</button>
+  <button data-at="1546">25:46　第二次捂耳</button>
+</div>
+<div id="file-row" hidden><span>全片文件</span><a id="full-file"></a><span id="digest"></span></div>
 <p id="fail" role="alert" hidden>请将本页与视频、封面放在同一个文件夹内，再重新打开。</p>
 </section>
 <aside><div class="row"><h2>全片章节</h2><small>点选跳转</small></div><div id="list"></div></aside></main>
@@ -110,6 +126,36 @@ el('title').textContent=info.title
 el('intro').textContent=info.description
 el('tags').textContent=info.tags.join('　')
 const time=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':')
+if(info.hands){
+ el('shortcuts').hidden=false
+ el('file-row').hidden=false
+ el('full-file').href=info.files[2]
+ el('full-file').textContent=info.files[2]
+ if(info.identity){
+   el('digest').textContent='SHA-256　'+info.identity.sha256.slice(0,12)+'…'
+   el('digest').title=info.identity.sha256
+ }
+ for(const jump of document.querySelectorAll('[data-at]')){
+   jump.onclick=()=>{
+     film.pause()
+     openFilm(2,+jump.dataset.at,false)
+   }
+ }
+ el('from-clip').onclick=()=>{
+   let local=film.currentTime
+   for(const [at,length] of info.timeline){
+     if(local<length){
+       film.pause()
+       openFilm(2,at+local,false)
+       return
+     }
+     local-=length
+   }
+   const [t,len]=info.timeline.at(-1)
+   film.pause()
+   openFilm(2,t+len-1/60,false)
+ }
+}
 const menu=info.chapters.map(q=>{
  const b=document.createElement('button')
  b.innerHTML='<time>'+time(q.start)+'</time><span><strong></strong><small></small></span>'
@@ -141,6 +187,7 @@ function openFilm(i,t=0,play=false){
  const wasPlaying=!film.paused
  if(change){
    index=i
+   el('from-clip').hidden=!(info.hands&&i===1)
    el('fail').hidden=true
    nav.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
    pending=t
@@ -168,6 +215,7 @@ for(const b of document.querySelectorAll('[data-copy]')){
  }
 }
 film.volume=.36
-openFilm(0)
+const target=Number(new URLSearchParams(location.hash.slice(1)).get('t'))
+openFilm(info.hands?2:0,info.hands&&Number.isFinite(target)&&target>0&&target<1800?target:0)
 </script>
 </body></html>

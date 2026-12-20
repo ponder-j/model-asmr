@@ -2,11 +2,11 @@
 // exact 48 kHz master, with a 40 ms edge ramp at each discontinuity.
 import {execFileSync} from 'node:child_process'
 import {join,resolve} from 'node:path'
-import {hands,release} from './edition.mjs'
+import {hands,release,focusPieces} from './edition.mjs'
 import {chapters} from './show.mjs'
 import assert from 'node:assert/strict'
 const root=resolve(process.argv[2]||'.local/final-ui')
-const pieces=hands?[[6,19,5],[6,68,6],[6,107,7],[7,0,3],[13,89,9]]:[[6,19,12],[6,71,4],[11,12,10],[11,62,4]]
+const pieces=focusPieces
 const out=join(release,hands?'重点审看-捂耳与换手-30秒.mp4':'重点审看-搓手捂耳与口腔音-30秒.mp4')
 const ff=['-hide_banner','-nostdin','-loglevel','error','-n','-filter_complex_threads','3']
 let filters='',concat='',total=0

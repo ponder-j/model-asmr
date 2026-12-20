@@ -13,6 +13,8 @@ const suffix=hands?'-手部修订版':solo?'-鲸尾独奏版':review?'-送审版
 export const release=path.resolve('takes',title+suffix)
 export const movie=title+'-大肥鱼双耳助眠-30分钟'+suffix+'.mp4'
 export const preview=title+'-36秒精选预览'+suffix+'.mp4'
+// The review page and the excerpt encoder must agree on the source frame.
+export const focusPieces=hands?[[6,19,5],[6,68,6],[6,107,7],[7,0,3],[13,89,9]]:[[6,19,12],[6,71,4],[11,12,10],[11,62,4]]
 export const all=[{name:'精选预览',action:'鲸尾开场 · 九个触发音片段',start:0,end:previewLength,number:0},...chapters]
 export const two=x=>String(x).padStart(2,'0')
 export function mmss(s){return two(Math.floor(s/60))+':'+two(Math.floor(s%60))}
