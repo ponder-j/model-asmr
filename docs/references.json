@@ -1,0 +1,891 @@
+{
+  "bandsHz": [
+    90,
+    360,
+    1440,
+    5760
+  ],
+  "triggers": [
+    {
+      "id": "brush",
+      "design": "让软毛分簇蓄力和滑脱。主手沿耳廓成弧扫动，另一手间歇抬起。",
+      "references": [
+        {
+          "name": "Coromo Sara · 3Dio 化妆刷",
+          "type": "同物",
+          "seconds": 2983,
+          "url": "https://www.youtube.com/watch?v=dkSGGPD9sns&t=2983s",
+          "observation": "从外下方接近，集中在一侧，成簇的亮擦声，明显的起落",
+          "profile": [
+            -14.1,
+            -8.6,
+            -3.5,
+            -4.7,
+            28.3,
+            15.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feather",
+      "design": "宽羽面推动空气，羽枝发出很轻的细响。向上掠过耳尖后抬离。",
+      "references": [
+        {
+          "name": "100 Triggers · 大羽毛",
+          "type": "同物",
+          "seconds": 4494,
+          "url": "https://www.youtube.com/watch?v=U4K6EnCVSpE&t=4494s",
+          "observation": "大羽面横过收声端，风压松散偏低，脉冲之间有间歇",
+          "profile": [
+            -3.6,
+            -10.3,
+            -20.8,
+            -34.3,
+            22.5,
+            16.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swab",
+      "design": "棉头在小圈内来回转擦。捻杆、耳廓坡度和探入量都会改变声音。",
+      "references": [
+        {
+          "name": "Coromo Sara · 3Dio 棉签",
+          "type": "同物",
+          "seconds": 4193,
+          "url": "https://www.youtube.com/watch?v=dkSGGPD9sns&t=4193s",
+          "observation": "手指捻动短柄，连续小段回擦，中低频较刷毛突出，有明显收笔",
+          "profile": [
+            -8.3,
+            -5.5,
+            -8.9,
+            -11.6,
+            23.8,
+            11.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sponge",
+      "design": "压缩时挤出空气，松手时孔隙重新打开。挤压会直接拿起海绵球。",
+      "references": [
+        {
+          "name": "Bakery · 泡棉麦罩",
+          "type": "类比",
+          "seconds": 110,
+          "url": "https://www.youtube.com/watch?v=sMlqmLI-cQI&t=110s",
+          "observation": "指腹按压再松开，压实闷，回弹时带短促气流，动作之间留空",
+          "profile": [
+            -2.6,
+            -9.7,
+            -20,
+            -32.8,
+            17.3,
+            23.4
+          ]
+        },
+        {
+          "name": "Sponge Mic · 挤压",
+          "type": "同材质",
+          "seconds": 3219,
+          "url": "https://www.youtube.com/watch?v=7CrZV-kTaOk&t=3219s",
+          "observation": "双手从两侧挤压多孔海绵罩，低的压力声带一群有粘滞感的小破裂",
+          "profile": [
+            -4.1,
+            -4.2,
+            -6.2,
+            -14,
+            37.2,
+            16.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood",
+      "design": "从上耳缘轻敲，用短柄回弹形成一到三次轻重不同的碰撞。",
+      "references": [
+        {
+          "name": "Coromo Sara · 人头麦木块",
+          "type": "类比",
+          "seconds": 3883,
+          "url": "https://www.youtube.com/watch?v=dkSGGPD9sns&t=3883s",
+          "observation": "以手指在圆木件上作连续短击，短尾，间隔成组",
+          "profile": [
+            -9.1,
+            -8.5,
+            -6.5,
+            -11.3,
+            30.1,
+            21.7
+          ]
+        },
+        {
+          "name": "find calm · Hammer-GASM",
+          "type": "手法类比",
+          "seconds": 702,
+          "url": "https://www.youtube.com/watch?v=O45f-xmAd3E&t=702s",
+          "observation": "腕部小行程连续回弹，重音与几下轻击组成短句。槌头与受击物不同，音色另参照木件段",
+          "profile": null
+        }
+      ]
+    },
+    {
+      "id": "glass",
+      "design": "改变玻璃的振动频率和衰减，高频尾音比木件更长。",
+      "references": [
+        {
+          "name": "100 Triggers · 玻璃杯",
+          "type": "类比",
+          "seconds": 556,
+          "url": "https://www.youtube.com/watch?v=U4K6EnCVSpE&t=556s",
+          "observation": "指甲轻叩持握的玻璃杯，晶亮短起音，尾部音高明确",
+          "profile": [
+            -5.8,
+            -8.3,
+            -10.5,
+            -4.1,
+            33.3,
+            21.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tail",
+      "design": "尾柄和尾鳍分别延迟弯曲。摩擦来自鳍面接触，叠加少量回弹和水滴。",
+      "references": [
+        {
+          "name": "Bakery · 凝胶片",
+          "type": "设计类比",
+          "seconds": 928,
+          "url": "https://www.youtube.com/watch?v=sMlqmLI-cQI&t=928s",
+          "observation": "软片带着宽面擦过绒毛，局部粘滞和翻边使滑音断开。鲸尾是虚构声源",
+          "profile": [
+            -3.7,
+            -7,
+            -5.5,
+            -10,
+            25.9,
+            22.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goose",
+      "design": "细杆捻动，白色毛簇送入再退出，释放时带出零星细响。",
+      "references": [
+        {
+          "name": "100 Triggers · 绒毛采耳",
+          "type": "类比",
+          "seconds": 9145,
+          "url": "https://www.youtube.com/watch?v=U4K6EnCVSpE&t=9145s",
+          "observation": "双手小角度拧动细杆，毛簇滑动，厚实的滚动里夹细碎小响",
+          "profile": [
+            -4.4,
+            -4.3,
+            -7.2,
+            -13.8,
+            26.2,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lash",
+      "design": "做窄幅短刮，螺旋排布的短毛一撮一撮接触。耳道模式会衰减高频。",
+      "references": [
+        {
+          "name": "100 Triggers · 螺旋小刷",
+          "type": "同物",
+          "seconds": 3301,
+          "url": "https://www.youtube.com/watch?v=U4K6EnCVSpE&t=3301s",
+          "observation": "短杆从旁边进，硬刷毛一撮接一撮响起，沙沙夹着细锯齿",
+          "profile": [
+            -6.4,
+            -8.6,
+            -7.8,
+            -9.8,
+            24.6,
+            22.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snow",
+      "design": "大绒球沿耳廓慢滚，毛束遮挡使高频偏柔和。",
+      "references": [
+        {
+          "name": "Coromo Sara · 绒耳勺",
+          "type": "类比",
+          "seconds": 2198,
+          "url": "https://www.youtube.com/watch?v=dkSGGPD9sns&t=2198s",
+          "observation": "团簇毛头向内送再退回，掠过时有明显低频气压，来回渐强渐弱",
+          "profile": [
+            -5.9,
+            -2.5,
+            -5.9,
+            -15,
+            19.6,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "design": "按厚绒布团解释。握压以低频为主，轻扫时能听到绒面运动。",
+      "references": [
+        {
+          "name": "Bakery · 绒毛麦罩",
+          "type": "类比",
+          "seconds": 523,
+          "url": "https://www.youtube.com/watch?v=sMlqmLI-cQI&t=523s",
+          "observation": "掌面轮流按绒和顺毛抚过，低而缓的呼呼声成波起落",
+          "profile": [
+            -1.9,
+            -7,
+            -17.9,
+            -31.4,
+            21.1,
+            14.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wipe",
+      "design": "横向擦动保留表面颗粒，改为手中挤压时突出软底的排气声。",
+      "references": [
+        {
+          "name": "Coromo Sara · 金色百洁海绵",
+          "type": "类比",
+          "seconds": 1575,
+          "url": "https://www.youtube.com/watch?v=dkSGGPD9sns&t=1575s",
+          "observation": "双手挤压金色网面，密集破裂声偏亮，区别于软泡棉",
+          "profile": [
+            -12.7,
+            -9,
+            -4.8,
+            -4.3,
+            28.3,
+            23.8
+          ]
+        },
+        {
+          "name": "Bakery · 磨砂海绵",
+          "type": "类比",
+          "seconds": 1797,
+          "url": "https://www.youtube.com/watch?v=d9tdRyY2BPo&t=1797s",
+          "observation": "双手抓一块硬面软底海绵，倾斜后刮压，闷擦和粗粒交替",
+          "profile": [
+            -3.2,
+            -13.3,
+            -22.8,
+            -27.2,
+            20,
+            19.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pin",
+      "design": "一手稳住泡棉，另一手进退针。针尖穿过不同孔隙时触发短促断裂。",
+      "references": [
+        {
+          "name": "Coromo Sara · 三聚氰胺海绵与针",
+          "type": "同物",
+          "seconds": 196,
+          "url": "https://www.youtube.com/watch?v=dkSGGPD9sns&t=196s",
+          "observation": "一手固定耳边方海绵，一手缓慢进退针，成串粘滑爆点后停顿",
+          "profile": [
+            -11.9,
+            -4.5,
+            -3,
+            -9.3,
+            31.8,
+            28.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heart",
+      "design": "按心形软泡棉制作。压缩幅度比海绵擦大，回弹时夹有一点细碎声。",
+      "references": [
+        {
+          "name": "Bakery · 圆形泡棉片",
+          "type": "类比",
+          "seconds": 38,
+          "url": "https://www.youtube.com/watch?v=d9tdRyY2BPo&t=38s",
+          "observation": "两块柔软泡棉被指尖揉压、轻刮，细擦声和弹性回声交叠。形状不同",
+          "profile": [
+            -2.4,
+            -7.3,
+            -13.3,
+            -13.4,
+            29.1,
+            11.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spikes",
+      "design": "滚动时各排软刺先弯曲、再逐个弹回，底层保留橡胶受压声。",
+      "references": [
+        {
+          "name": "Bakery · 蓝色软刺球",
+          "type": "同物",
+          "seconds": 1291,
+          "url": "https://www.youtube.com/watch?v=sMlqmLI-cQI&t=1291s",
+          "observation": "双掌分别把软刺球压在麦罩两侧滚动，低沉连贯，夹有不均匀小冲击",
+          "profile": [
+            -4,
+            -2.7,
+            -12,
+            -25,
+            19.6,
+            8.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palms",
+      "design": "两掌相对，短行程滑动与停顿交替。与相对速度、握合程度联动。",
+      "references": [
+        {
+          "name": "Hand Rubbing Sounds · 双掌快搓",
+          "type": "同物",
+          "seconds": 2,
+          "url": "https://www.youtube.com/watch?v=xUKJ8HWxXyU&t=2s",
+          "observation": "双掌保持相对，在麦侧作数个短行程，换向变轻，间或完全分开",
+          "profile": [
+            -3.3,
+            -12.9,
+            -21,
+            -22.1,
+            18.2,
+            29.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cover",
+      "design": "手掌在耳廓外侧闭合，封住时减声，松开时有反向压力脉冲。",
+      "references": [
+        {
+          "name": "100 Triggers · 单侧捂耳",
+          "type": "同物",
+          "seconds": 9493,
+          "url": "https://www.youtube.com/watch?v=U4K6EnCVSpE&t=9493s",
+          "observation": "双手在外侧包住耳廓，单侧先封住，低而短的扑声与轻微泄气声，封住时安静",
+          "profile": [
+            -8.2,
+            -12.8,
+            -14.9,
+            -26.8,
+            21.7,
+            24.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cone",
+      "design": "两手托住松塔，指尖拨过一排鳞片。刮擦、轻叩和扫耳分别可选。",
+      "references": [
+        {
+          "name": "Fast Pinecone Scratching · 指甲刮松塔",
+          "type": "同物",
+          "seconds": 5,
+          "url": "https://www.youtube.com/watch?v=GiSvU7NguJU&t=5s",
+          "observation": "两手围住松塔，指尖刷过一排鳞片，短促而干，几次一组，间隙明显",
+          "profile": [
+            -25.9,
+            -16.5,
+            -6.3,
+            -2.4,
+            22.3,
+            30.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tape",
+      "design": "一手持卷，一手把胶层拉开。剥离阻力不均匀，揉捏时显示剥下的胶带。",
+      "references": [
+        {
+          "name": "Playing with Sticky Tape · 慢剥离",
+          "type": "类比",
+          "seconds": 940,
+          "url": "https://www.youtube.com/watch?v=su4p3rwc0ck&t=940s",
+          "observation": "孔隙细密，拉到张力阈值后放出很响的单次断裂，重新贴合时轻；参考带较窄",
+          "profile": [
+            -9.6,
+            -7.4,
+            -2.4,
+            -7.6,
+            35.2,
+            18.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sand",
+      "design": "默认捏压，细沙成片滑落。松手和换向后，砂粒短暂继续流动。",
+      "references": [
+        {
+          "name": "Bakery · 沙包",
+          "type": "同物",
+          "seconds": 1492,
+          "url": "https://www.youtube.com/watch?v=d9tdRyY2BPo&t=1492s",
+          "observation": "左右手各拿一只圆角布沙包，指尖捏入再松手，细沙滑动连成带",
+          "profile": [
+            -5,
+            -11.9,
+            -12.3,
+            -11.4,
+            20.9,
+            11.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sachet",
+      "design": "以指尖捏布袋，干花碎粒数量较少，布面和干料分别发声。",
+      "references": [
+        {
+          "name": "Sleep Therapy · 薰衣草香包",
+          "type": "同物",
+          "seconds": 3412,
+          "url": "https://www.youtube.com/watch?v=WK0rFxorxRw&t=3412s",
+          "observation": "近麦捏住小布袋，细密干花碎声突出，软布声在后",
+          "profile": [
+            -10.2,
+            -18,
+            -11.7,
+            -7.7,
+            27.5,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "design": "左手托住牌堆，右指拨边，17 张纸牌按相对行程依次弹放。",
+      "references": [
+        {
+          "name": "100 Triggers · 扑克",
+          "type": "同物",
+          "seconds": 4020,
+          "url": "https://www.youtube.com/watch?v=U4K6EnCVSpE&t=4020s",
+          "observation": "一手托牌，另一手拨开和拍齐，纸边先摩擦后弹响，短声成组",
+          "profile": [
+            -4.1,
+            -9.2,
+            -12.6,
+            -9.7,
+            28.3,
+            22.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tube",
+      "design": "依次翻开 34 道折纹，管腔随实际长度改变共鸣，复位声较轻。",
+      "references": [
+        {
+          "name": "Sensory Fidget · Pop Tube",
+          "type": "同物",
+          "seconds": 5,
+          "url": "https://www.youtube.com/watch?v=fBV5xn_XfLM&t=5s",
+          "observation": "握住两端拉开，分节翻折由尖亮向低滑，末端单独脆响，停顿后再拉",
+          "profile": [
+            -26.7,
+            -14.8,
+            -5.6,
+            -3.8,
+            21,
+            27.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ridge",
+      "design": "一手托板，另一手持棒扫过 11 道木齿，齿距与滑动速度决定敲击密度。",
+      "references": [
+        {
+          "name": "20 Wood Triggers · 齿背木蛙",
+          "type": "类比",
+          "seconds": 2629,
+          "url": "https://www.youtube.com/watch?v=zD1IdVEqCqg&t=2629s",
+          "observation": "一手持有纹理的木件，另一手以细棒作用，短脉冲带木腔底音",
+          "profile": [
+            -3.6,
+            -3.5,
+            -10,
+            -16.7,
+            24.1,
+            27.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crinkle",
+      "design": "揉皱时释放大小不等的细碎脉冲，纸球受压变扁，放手后恢复。",
+      "references": [
+        {
+          "name": "Stress Balls Squeezing · 响质握力球",
+          "type": "类比",
+          "seconds": 555,
+          "url": "https://www.youtube.com/watch?v=n6HAX1NCpVo&t=555s",
+          "observation": "掌中挤压带皱响的球，压紧有一个突出瞬态，随后是细窸窣声",
+          "profile": [
+            -7.2,
+            -12.2,
+            -12.9,
+            -13.9,
+            34.8,
+            20.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spoon",
+      "design": "用勺背靠近上耳缘。双击间距短，薄木的低模态迅速衰减。",
+      "references": [
+        {
+          "name": "20 Wood Triggers · 木勺",
+          "type": "同物",
+          "seconds": 4620,
+          "url": "https://www.youtube.com/watch?v=zD1IdVEqCqg&t=4620s",
+          "observation": "让弧形勺背轻扣麦顶，成对低而闷的触点，每组有空隙",
+          "profile": [
+            -4.7,
+            -6.3,
+            -13.2,
+            -21.1,
+            24.8,
+            22.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "straw",
+      "design": "默认捏单根空心麦秆，另可拧 13 根成束的麦秆，或在虚拟耳内打圈。",
+      "references": [
+        {
+          "name": "冷水先森123 · 捏单根麦秆吸管",
+          "type": "同物",
+          "seconds": 1055,
+          "url": "https://www.bilibili.com/video/BV1Eh4y1P7Z6/?t=1055",
+          "observation": "指尖捏单根中空管，几处屈曲集成短促一簇，侧向移动、留停",
+          "profile": [
+            -10.8,
+            -13.1,
+            -7.7,
+            -2.6,
+            29.7,
+            28.3
+          ]
+        },
+        {
+          "name": "冷水先森123 · 拧一把麦秆吸管",
+          "type": "同物",
+          "seconds": 1361,
+          "url": "https://www.bilibili.com/video/BV1Eh4y1P7Z6/?t=1361",
+          "observation": "握住两头反向扭一束，细脆断裂密集，偶有较强单次爆响",
+          "profile": [
+            -9.8,
+            -13.2,
+            -10.4,
+            -3.5,
+            37.3,
+            24.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stick",
+      "design": "默认横向握住一束木片拨动，单片轻敲保留为第二种手法。",
+      "references": [
+        {
+          "name": "20 Wood Triggers · 彩色雪糕棍",
+          "type": "同物",
+          "seconds": 3172,
+          "url": "https://www.youtube.com/watch?v=zD1IdVEqCqg&t=3172s",
+          "observation": "横握一束窄木片，指腹从边缘抹过，一串木片互撞，带有束带摩擦底声",
+          "profile": [
+            -4.7,
+            -5.9,
+            -9,
+            -8.1,
+            24.8,
+            17.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soup",
+      "design": "以切平面近似浅碗液面。勺头拨动 19 颗独立木珠，珠间和撞壁分别发声。",
+      "references": [
+        {
+          "name": "Wood Soup · 木珠与油",
+          "type": "同物",
+          "seconds": 5,
+          "url": "https://www.youtube.com/watch?v=IN45LQOsp_g&t=5s",
+          "observation": "勺子拨开大小木珠，珠子回滚复位并互撞，干脆成串，比单敲更紧密",
+          "profile": [
+            -13.1,
+            -12.8,
+            -4.4,
+            -2.8,
+            26.5,
+            19.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tofu",
+      "design": "固定奶白软袋一侧，水团滞后、撞膜，换向时自由端伸长。可切换摇晃、挤压和贴麦。",
+      "references": [
+        {
+          "name": "小刘 ASMR · 水豆腐纯享",
+          "type": "同物",
+          "seconds": 130,
+          "url": "https://www.bilibili.com/video/BV1SoYozjEZp/?t=130",
+          "observation": "奶白软袋，静止时有柔角，握在指间连续换向，甩出时拉长，水团咕噜和撞膜低响交叠",
+          "profile": [
+            -2.4,
+            -7.6,
+            -10.6,
+            -19.1,
+            22.1,
+            15.6
+          ]
+        },
+        {
+          "name": "酥饼同学 · 水豆腐",
+          "type": "同物",
+          "seconds": 58,
+          "url": "https://www.bilibili.com/video/BV1Ce9qYXELd/?t=58",
+          "observation": "对照捏压时更稀疏的挤水声。用于挤压手法",
+          "profile": null
+        }
+      ]
+    },
+    {
+      "id": "stream",
+      "design": "按水沙漏解释。翻转时液体从窄颈转移，流量控制小气泡的密度。",
+      "references": [
+        {
+          "name": "液体的声音 · 水沙漏",
+          "type": "类比",
+          "seconds": 346,
+          "url": "https://www.youtube.com/watch?v=BjYgtqjuRTg&t=346s",
+          "observation": "倒置后流过细颈，较快的连续小泡串，除低频底噪外有约 600–700 Hz 的音高",
+          "profile": [
+            -14.8,
+            -17.8,
+            -20.7,
+            -34.1,
+            18.1,
+            24.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sakura",
+      "design": "倾转瓶颈后放出几颗较低的气泡，泡音有短暂上滑，瓶中花瓣随液体偏转。",
+      "references": [
+        {
+          "name": "液体的声音 · 樱花酒",
+          "type": "同物",
+          "seconds": 1139,
+          "url": "https://www.youtube.com/watch?v=BjYgtqjuRTg&t=1139s",
+          "observation": "指尖持瓶颈，倾转后有数颗圆润的低泡声，主峰约 150–250 Hz，有整段留白",
+          "profile": [
+            -3.9,
+            -3.7,
+            -13.7,
+            -27.4,
+            21.4,
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goo",
+      "design": "黏胶被压下或拉开时积累形变。分离时释放吸附声和薄膜破裂声。",
+      "references": [
+        {
+          "name": "100 Triggers · 史莱姆",
+          "type": "同物",
+          "seconds": 6193,
+          "url": "https://www.youtube.com/watch?v=U4K6EnCVSpE&t=6193s",
+          "observation": "双手挤压小团黏胶，底部有手碰麦的极低频，另有很轻的黏连碎响",
+          "profile": [
+            -6.2,
+            -16.6,
+            -28,
+            -31.2,
+            18.2,
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "candy",
+      "design": "倾倒糖粒到湿海绵上，受重力落下。糖壳溶解后随机爆开，收手后仍有余响。",
+      "references": [
+        {
+          "name": "SAS · 蜂巢蜜与跳跳糖",
+          "type": "混合参考",
+          "seconds": 284,
+          "url": "https://www.youtube.com/watch?v=ycOxKCBM3Jk&t=284s",
+          "observation": "糖粒在湿润环境中断续爆开，视频同时含咀嚼，单独的糖应更短且更稀疏",
+          "profile": [
+            -13.7,
+            -4.1,
+            -3,
+            -9.5,
+            27.6,
+            21.1
+          ]
+        },
+        {
+          "name": "Sponge Mic · 跳跳糖撒在海绵上",
+          "type": "同物",
+          "seconds": 5120,
+          "url": "https://www.youtube.com/watch?v=7CrZV-kTaOk&t=5120s",
+          "observation": "从小包分次洒到湿海绵上，底层细响持续，稀疏的大爆点时间不等",
+          "profile": [
+            -9.3,
+            -5.2,
+            -8.9,
+            -6.2,
+            38.9,
+            15.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mouth",
+      "design": "单一口部声源在两耳间移动。分组释压和多处液膜破裂产生轻弹与连弹，口腔体积改变短促共鸣。",
+      "supplement": [
+        {"name":"Slow Mouth Sounds","type":"慢弹舌","seconds":54,"url":"https://www.youtube.com/watch?v=kjVMlyzsEz4&t=54s","observation":"弹舌常两三下成组，有较高的轻响和更低的圆润共鸣。"},
+        {"name":"糖酱 · 弹舌与呼气","type":"连弹舌","seconds":137,"url":"https://www.bilibili.com/video/BV1V3411h7pY/?t=137","observation":"连续小响声之间伴随靠近麦克风时的低频压力起伏。只核对音色。"}
+      ],
+      "references": [
+        {
+          "name": "Mouth Sounds · Clicking",
+          "type": "同类",
+          "seconds": 1154,
+          "url": "https://www.youtube.com/watch?v=H7W7q91oc1E&t=1154s",
+          "observation": "靠一侧数个独立弹舌，疏密与音高有变化，偶有细碎口腔声",
+          "profile": [
+            -8.9,
+            -13.3,
+            -5.5,
+            -7.8,
+            34.3,
+            24.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hollow",
+      "design": "将口部靠近一侧，缓慢改变腔内空气压力，尽量减少高频。",
+      "references": [
+        {
+          "name": "慢速黑洞 · 搅动",
+          "type": "仅听感",
+          "seconds": 15,
+          "url": "https://www.bilibili.com/video/BV1iz421z7mJ/?t=15",
+          "observation": "很低的封闭腔起伏，窄促开口声穿插。用音色作依据，没有把画面视为可验证的动作",
+          "profile": [
+            -5.6,
+            -13.7,
+            -22.1,
+            -35.2,
+            17.9,
+            12.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lick",
+      "design": "湿润薄膜的滑动、粘连和小泡破裂。画面用贴近和口部开合表现。",
+      "references": [
+        {
+          "name": "Tascam 双声道 · 近麦湿滑段",
+          "type": "仅听感",
+          "seconds": 130,
+          "url": "https://www.bilibili.com/video/BV11fC9YLEN8/?t=130",
+          "observation": "湿滑短擦夹有不等距小泡和贴近时的低响。根据声音调整，动作只做靠近与回退",
+          "profile": [
+            -9.2,
+            -15.1,
+            -16.6,
+            -15.4,
+            29.3,
+            27.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kiss",
+      "design": "闭唇蓄压，轻吻时分几处释放液膜，双吻连续开合两次。气流和细小的后续响声独立衰减。",
+      "supplement": [
+        {"name":"Soft and Gentle Kisses","type":"侧身贴麦","seconds":480,"url":"https://www.youtube.com/watch?v=QnHlYUuxNdY&t=480s","observation":"观察到靠近单侧的姿势。主音后可有明显更轻的第二声，后续气流留得更久。"}
+      ],
+      "references": [
+        {
+          "name": "Mouth Sounds · Kissing",
+          "type": "同类",
+          "seconds": 757,
+          "url": "https://www.youtube.com/watch?v=H7W7q91oc1E&t=757s",
+          "observation": "靠一侧闭唇蓄压、释放，短促脆响后留空，伴一点气流",
+          "profile": [
+            -5.4,
+            -11.8,
+            -10,
+            -5.6,
+            30.2,
+            33
+          ]
+        }
+      ]
+    }
+  ]
+}

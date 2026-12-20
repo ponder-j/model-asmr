@@ -1,0 +1,68 @@
+.tools {width:98%;gap:2px}
+.tool {width:12.9%;border-radius:16px}
+.tool b {height:60%;display:grid;place-items:center;width:61%;color:#c9ddff}
+.tool b svg {width:32px;height:32px;stroke-width:1.45}
+.tool span {letter-spacing:.8px}
+.tool[data-tool="6"] img {width:82%;height:60%}
+#library-panel {width:min(496px,calc(100vw - 32px));top:auto;right:auto;left:50%;transform:translate(-50%,-50%);bottom:auto;top:50%;max-height:calc(100dvh - 44px);display:flex;flex-direction:column;animation:show-library .21s ease-out}
+@keyframes show-library {from{opacity:.2;transform:translate(-50%,-47%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.library h2 small {color:#a7bddc;font-weight:500;margin-left:4px}
+.searchbar {display:flex;align-items:center;gap:10px;padding:0 15px;min-height:41px;background:#0d153298;border-radius:16px;color:#c4dfff;border:1px solid #a6bcfc26}
+.searchbar:focus-within {border-color:#98cbff9c}
+.searchbar input {min-width:0;width:100%;font-size:14px;border:none;outline:none;color:white;background:transparent}
+.searchbar input::placeholder {color:#a7b3d0}
+.searchbar svg {width:17px}
+#categories {display:flex;gap:3px;overflow:auto;align-items:center;justify-content:space-between;margin:12px -2px;padding:2px 1px;scrollbar-width:none;min-height:40px}
+#categories button {flex-shrink:0;font-size:13px;letter-spacing:.4px;padding:7px 10px;border-radius:15px;color:#c1cee5}
+#categories button[aria-pressed=true] {background:#a9ceff27;color:#cbeaff;font-weight:700}
+#grid {display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-height:min(54vh,452px);min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#a9cfff45 transparent;overscroll-behavior:contain}
+#grid button {display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;height:86px;border:1px solid transparent;border-radius:14px;font-size:13px;color:#e3ebff}
+#grid button:hover {background:#a6c4ff1a}
+#grid button:focus-visible {outline-offset:-2px}
+#grid button[aria-pressed=true] {border-color:#acd7ffba;background:#a8c3ff22;color:white}
+#grid img {width:49px;height:49px;object-fit:contain;filter:drop-shadow(0 3px 7px #060a2544)}
+#empty {padding:34px 0;text-align:center}
+#describe {color:#c6ddff;padding-top:13px;margin:14px 1px 0;border-top:1px solid #b6caff28}
+@media(max-width:620px) {
+  .tools {width:100%}
+  .tool {width:14.2%;border-radius:12px;gap:2px}
+  .tool span {letter-spacing:0px;font-size:12px}
+  .tool b svg {width:25px;height:25px}
+  #library-panel {padding:19px 14px;max-height:calc(100dvh - 32px)}
+  #grid {grid-template-columns:repeat(4,1fr)}
+  #grid button {height:79px;font-size:12px}
+  #categories button {padding:7px 9px}
+}
+@media(max-width:390px) {
+  .tool span {font-size:11px}
+}
+@media(max-width:620px) and (min-height:775px) {
+  .left-aux,.right-aux {bottom:calc(26dvh - var(--bottom))}
+}
+@media(max-height:500px) {
+  #library-panel {padding:14px 18px}
+  #library-panel .sheet-top {margin-bottom:9px}
+  #categories {margin:5px 0}
+  #describe {display:none}
+  .tool b svg {width:18px;height:18px}
+}
+#method {position:absolute;left:var(--side);top:clamp(87px,11.8vh,156px);display:grid;gap:7px;
+  font-size:13px;max-width:94vw;padding:5px;border-radius:20px;background:#111832c9;backdrop-filter:blur(16px);
+  border:1px solid var(--line);box-shadow:0 3px 18px #06102a22}
+#moves,#zones {display:flex;gap:2px}
+#moves:empty,#zones:empty,#studio.clean #method {display:none}
+#method button {flex:1;padding:8px 12px;border-radius:16px;font-size:13px;letter-spacing:.4px;color:#d6def3;white-space:nowrap}
+#method button[aria-pressed=true] {background:#42649980;color:#d3efff}
+#method button:hover {background-color:#a5cfff30}
+#advance {display:grid;grid-template-columns:auto 1fr 34px;gap:9px;align-items:center;padding:1px 8px 3px;font-size:12px}
+#advance input {min-width:60px;width:100%}
+#advance output {text-align:right;color:#c2e3ff}
+@media(max-width:700px) {
+ #method {left:50%;top:67px;transform:translateX(-50%);max-width:94vw}
+ #method button {font-size:12px;padding:7px 10px}
+ #advance {font-size:11px}
+}
+@media(max-height:560px) and (min-width:540px) {
+ #method {top:49px;left:10px;transform:none}
+ #method button {font-size:11px;padding:6px}
+}

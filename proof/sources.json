@@ -1,0 +1,107 @@
+{
+  "edition": "今夜有鲸",
+  "notes": "各章校验的是响度整理与编码之前的 48 kHz 左右声道浮点数据，不含剪辑的 36 秒片头。仅用于复算对照。",
+  "format": "Float32LE × 2, interleaved",
+  "seed": 24683,
+  "rate": 48000,
+  "step": 32,
+  "first11Seconds": "e858d82cd7e598d89ebe5a82769192b8dd6fd0def69cac487f652188f9b93217",
+  "node": "v24.20.0",
+  "inputs": {
+    "score": "f230a7e4da82236aa0b75751acb07405ceda951385f5533f56a76139324d4106",
+    "ear": "aa4b1b6feb4df382d38058b063412ebc4e868dfa77147efb32fad418e07edd07",
+    "hrir": "de70d3668cf97a91c64062b29a520e451a0d74c75266273882ba7d98b765435a"
+  },
+  "chapters": [
+    {
+      "name": "月光落在刷尖",
+      "first": 0,
+      "count": 5472000,
+      "sha256": "c96c19a012c8958565c09c74efdc0e975600b5cc7a6311f100efb41f0cd22266"
+    },
+    {
+      "name": "风过羽梢",
+      "first": 5472000,
+      "count": 4896000,
+      "sha256": "096099325542377a2ba4b05cc5e366a5635b636bae91f3c8887a9da744fa354e"
+    },
+    {
+      "name": "鲸尾初见",
+      "first": 10368000,
+      "count": 5760000,
+      "sha256": "52988c4a5bc0c0e8816286a47e6892865cae4bdce0ee6735b532699d6ddf9f87"
+    },
+    {
+      "name": "木纹与星光",
+      "first": 16128000,
+      "count": 6336000,
+      "sha256": "6ef8957ef3e35d01cf64b29231399779ffb9521c604c0f1a17489a7e6afe2482"
+    },
+    {
+      "name": "掌中的潮水",
+      "first": 22464000,
+      "count": 6336000,
+      "sha256": "7f852f1eb2f5703b8d64a65d74b442617194a0804e12eeca41f51f29f838d82b"
+    },
+    {
+      "name": "掌心的温度",
+      "first": 28800000,
+      "count": 5472000,
+      "sha256": "dc3775bce6c3ca765b4b83bd679681fd52365d6afbff44a1c39f25f69dced4f1"
+    },
+    {
+      "name": "一圈，又一圈",
+      "first": 34272000,
+      "count": 6336000,
+      "sha256": "b5288259445db74c56fa28283952af533ab3e1eb6901e802dac29ed5e130db07"
+    },
+    {
+      "name": "细沙落下",
+      "first": 40608000,
+      "count": 4896000,
+      "sha256": "168afabcb2fa1e155d5fc82dbd78b1cb9b1b672b3011d4da96f065e711a1e126"
+    },
+    {
+      "name": "绒雪入梦",
+      "first": 45504000,
+      "count": 5472000,
+      "sha256": "12ec61131df65de993629fc363a196183412636990de397a79e7a081ebceb1bd"
+    },
+    {
+      "name": "玻璃里的海",
+      "first": 50976000,
+      "count": 5760000,
+      "sha256": "5208525d0ca1b04d2999f6ddf8ec08647a014ea549864a2cd865d15e854ad442"
+    },
+    {
+      "name": "靠近一点",
+      "first": 56736000,
+      "count": 5472000,
+      "sha256": "31014e90521ce459c6adb53298cc60e5a82e49257e4703c2741c6bbde6ed985a"
+    },
+    {
+      "name": "羽丝绕耳",
+      "first": 62208000,
+      "count": 5760000,
+      "sha256": "fdd1aee743d00a5465aa4ba63b031c92ef50c4acaad71dbf4a71726e9bb0e6d7"
+    },
+    {
+      "name": "合拢双手",
+      "first": 67968000,
+      "count": 5760000,
+      "sha256": "5356696d9b39ad07f14597bf792c3f160a5fbd96bff481b7436def3dc080d86f"
+    },
+    {
+      "name": "潮汐再来",
+      "first": 73728000,
+      "count": 5760000,
+      "sha256": "eb15898f1c385144b7bd2362c16cc68a18c5615f9c3d6ce551ab4b505f43ad66"
+    },
+    {
+      "name": "月落晚安",
+      "first": 79488000,
+      "count": 5184000,
+      "sha256": "8c86def3ee05e14bd610c0d2e0ef0957f5798925cd65c9135c7cb1bfc0803e86"
+    }
+  ]
+}

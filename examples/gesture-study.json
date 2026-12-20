@@ -1,0 +1,100 @@
+{
+  "title": "鲸眠 · 手势与口型校样",
+  "fadeOut": 1.12,
+  "end": "pause",
+  "steps": [
+    {
+      "seconds": 2.5,
+      "left": {
+        "tool": "brush",
+        "cycles": 2,
+        "pressure": 0.76,
+        "phase": 0.02
+      },
+      "right": {
+        "tool": "brush",
+        "cycles": 2,
+        "pressure": 0.76,
+        "phase": 0.37
+      }
+    },
+    {
+      "seconds": 2.75,
+      "left": {
+        "tool": "red",
+        "cycles": 2,
+        "pressure": 0.76,
+        "phase": 0.02
+      },
+      "right": {
+        "tool": "red",
+        "cycles": 2,
+        "pressure": 0.76,
+        "phase": 0.37
+      }
+    },
+    {
+      "seconds": 2.5,
+      "left": {
+        "tool": "tofu",
+        "cycles": 5,
+        "pressure": 0.76,
+        "phase": 0.02
+      },
+      "right": {
+        "tool": "tofu",
+        "cycles": 5,
+        "pressure": 0.76,
+        "phase": 0.37
+      }
+    },
+    {
+      "seconds": 2.75,
+      "left": {
+        "tool": "palms",
+        "cycles": 6,
+        "pressure": 0.76,
+        "phase": 0.02
+      },
+      "right": {
+        "tool": "palms",
+        "cycles": 6,
+        "pressure": 0.76,
+        "phase": 0.02
+      }
+    },
+    {
+      "seconds": 2.75,
+      "left": {
+        "tool": "cover",
+        "cycles": 2,
+        "pressure": 0.76,
+        "phase": 0.02
+      },
+      "right": {
+        "tool": "cover",
+        "cycles": 2,
+        "pressure": 0.76,
+        "phase": 0.37
+      }
+    },
+    {
+      "seconds": 3.5,
+      "left": {
+        "tool": "mouth",
+        "cycles": 9,
+        "pressure": 0.76,
+        "phase": 0.02
+      }
+    },
+    {
+      "seconds": 4.25,
+      "right": {
+        "tool": "kiss",
+        "cycles": 6,
+        "pressure": 0.76,
+        "phase": 0.37
+      }
+    }
+  ]
+}

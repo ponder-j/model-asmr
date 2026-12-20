@@ -1,0 +1,111 @@
+// Offline pose audit for the exact states recorded during the show.
+// Runs the original transforms and wrist solver. Skip remeshing, shading,
+// prop detail and drawing, which cannot affect the joint landmarks.
+import fs from 'node:fs'
+import {createServer} from 'vite'
+import {chromium} from 'playwright'
+import {loadChapter} from './capture.mjs'
+import {chapters} from './show.mjs'
+import assert from 'node:assert/strict'
+const root=process.argv[2]||'.local/concert'
+const server=await createServer({server:{host:'127.0.0.1',port:43177,strictPort:true,open:false,watch:null,hmr:false},logLevel:'error'})
+await server.listen()
+const b=await chromium.launch({channel:'msedge',headless:true,args:['--enable-unsafe-swiftshader','--mute-audio']})
+try{
+  const page=await b.newPage({viewport:{width:960,height:540}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(String(e)))
+  await page.goto(server.resolvedUrls.local[0]);await page.waitForFunction(()=>!!window.stage)
+  await page.evaluate(async()=>{
+    const {catalog}=await import('/src/engine/catalog.ts')
+    const {registration,handUnit,TABLE}=await import('/src/stage/scale.ts')
+    stage.renderer.setAnimationLoop(null)
+    for(const arm of stage.hands){
+      arm.tools=catalog.map(()=>arm.root.clone(false))
+      arm.move=catalog.map(()=>()=>{})
+      arm.hand.upper.update=arm.hand.lower.update=()=>{}
+    }
+    const root=stage.actress
+    const near=stage.hands[1].hand
+    const far=stage.hands[0].hand
+    const vector=far.wrist.clone()
+    const inverse=near.fore.matrixWorld.clone()
+    const rays=[]
+    for(let x=-84;x<=84;x+=12)for(let y=65;y<=361;y+=12){
+      if((x/104)**2+((y-227)/195)**2>1)continue
+      const s=registration.rubIn
+      const pos=vector.clone().set(x,s.y-y,5*Math.exp(-((x/(s.width*.48))**2)))
+      rays.push(pos.multiplyScalar(handUnit('rubIn')))
+    }
+    const old=[null,null]
+    const travel={frames:0,pivot:0,sleeve:0,elbow:0,wrist:0,peak:{pivot:0,sleeve:0,elbow:0,wrist:0}}
+    const stats=window.motionCount={travel,frames:0,arms:0,paired:0,maxAngle:0,linkError:0,floor:1e3,margin:1e3,gap:1e3,angleAt:0,gapAt:0}
+    window.solveFrames=frames=>{
+      for(const f of frames){
+        stats.frames++
+        const t=f.time
+        stage.pan+=((f.levels[1]-f.levels[0])*6-stage.pan)*.04
+        if(f.turn||f.lips||!f.visible[0]&&!f.visible[1])continue
+        const back=!!f.tail&&!(f.visible[0]&&f.visible[1])
+        const body=back?root.back:root.root
+        root.animate(t,false,true,stage.pan,null)
+        if(back){
+          const turn=f.visible[0]?1:-1
+          body.scale.x=Math.abs(body.scale.x)*turn
+          body.position.x=Math.abs(body.position.x)*turn
+        }
+        for(const side of [0,1]){
+          const p=f.hands[side]
+          if(!f.visible[side]||!['palm','hand'].includes(catalog[p.tool].player))continue
+          const h=stage.hands[side],a=h.hand
+          h.update(p,t,back,body,false)
+          stats.arms++
+          // Measure the proximal section relative to an immobilized socket.
+          // Never count deliberate off-stage prop swaps as shoulder travel.
+          const joints={pivot:a.pivot.clone().sub(a.socket),sleeve:a.shoulder.clone().sub(a.socket),elbow:a.elbow.clone(),wrist:a.wrist.clone()}
+          const prev=old[side]
+          if(prev&&p.swap<.09&&prev.swap<.09&&prev.tool===p.tool&&back===prev.back&&t-prev.t<.019){
+            travel.frames++
+            for(const [name,v] of Object.entries(joints)){
+              const step=v.distanceTo(prev.joints[name])
+              travel[name]+=step
+              travel.peak[name]=Math.max(travel.peak[name],step)
+            }
+          }
+          old[side]={t,joints,back,swap:p.swap,tool:p.tool}
+          const angle=a.along.angleTo(vector.subVectors(a.wrist,a.elbow))*180/Math.PI
+          if(angle>stats.maxAngle){stats.maxAngle=angle;stats.angleAt=t}
+          stats.linkError=Math.max(stats.linkError,Math.abs(a.wrist.distanceTo(a.elbow)-148),Math.abs(a.pivot.distanceTo(a.elbow)-176))
+          stats.floor=Math.min(stats.floor,a.elbow.y-21-TABLE,a.cuff.y-12-TABLE)
+          for(const q of [a.wrist,a.cuff,a.elbow]){
+            stats.margin=Math.min(stats.margin,271-(Math.abs(q.x)+24)*755/(755-q.z))
+          }
+        }
+        if(f.hands.every((h,i)=>f.visible[i]&&h.technique==='rub'&&h.swap<.1)){
+          stats.paired++
+          far.fore.updateWorldMatrix(true,false);near.fore.updateWorldMatrix(true,false)
+          inverse.copy(near.fore.matrixWorld).invert().multiply(far.fore.matrixWorld)
+          for(const q of rays){
+            vector.copy(q).applyMatrix4(inverse)
+            if((vector.x/23)**2+((vector.y+1)/42)**2<1&&-vector.z<stats.gap){stats.gap=-vector.z;stats.gapAt=t}
+          }
+        }
+      }
+    }
+  })
+  for(const ch of chapters){
+    const frames=loadChapter(root,ch)
+    for(let i=0;i<frames.length;i+=250){
+      await page.evaluate(frames=>window.solveFrames(frames),frames.slice(i,i+250).map(x=>JSON.parse(x)))
+    }
+  }
+  const stats=await page.evaluate(()=>window.motionCount)
+  fs.writeFileSync(root+'/kinematics.json',JSON.stringify(stats,null,2))
+  console.log(stats)
+  assert.equal(stats.frames,105840)
+  assert.ok(stats.arms>100000&&stats.paired>3000)
+  assert.ok(stats.maxAngle<26&&stats.linkError<.01&&stats.floor>0&&stats.margin>0)
+  assert.ok(stats.travel.pivot>100&&stats.travel.sleeve>1000,'frozen upper arm')
+  assert.ok(stats.gap>0,'rubbing hands cross the near hand reference plane')
+  assert.deepEqual(errors,[])
+}finally{await b.close();await server.close()}

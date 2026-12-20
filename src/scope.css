@@ -1,0 +1,145 @@
+#scope {
+  position:absolute;top:clamp(87px,11.8vh,156px);right:var(--side);width:clamp(252px,18vw,300px);
+  padding:14px 16px 13px;border-radius:20px;
+  background:linear-gradient(136deg,#172241c7,#0d122ecc);
+  border:1px solid var(--line);box-shadow:0 10px 30px #03072328,inset 0 1px #eef2ff09;
+  backdrop-filter:blur(24px) saturate(1.15);color:#e8ecfd;line-height:1.4;
+  font-size:12px;font-variant-numeric:tabular-nums;pointer-events:none
+}
+#studio.clean #scope,#studio.sheet-open #scope {display:none}
+#scope .scope-top,#scope .ear-level,#scope .plot-title,#scope .ticks {display:flex;align-items:baseline}
+#scope .scope-top {align-items:center;gap:9px;margin-bottom:10px}
+.scope-top b {letter-spacing:1px;font-size:14px}
+#scope-state {font-size:11px;color:#b8c4e3}
+#fold-scope {margin:-4px -5px -4px auto;width:27px;height:27px;border-radius:50%;pointer-events:auto;color:#c1cfe7}
+#fold-scope svg {height:16px;width:16px}
+#fold-scope:hover {background-color:#c3cfff21;color:white}
+#scope canvas {display:block;width:100%}
+#scope .stereo {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stereo>div {min-width:0}
+#scope .stereo canvas {height:31px}
+#scope .ear-level {justify-content:space-between;font-size:12px}
+#scope .ear-level b {font-weight:650}
+.stereo>div:first-child,#force-0 b {color:#9ddfff}
+.stereo>div:last-child,#force-1 b {color:#eec6ff}
+#force-2 b {color:#a8ebe6}
+#scope .ear-level span {font-weight:750;font-size:14px}
+#scope .plot-title {gap:5px;margin:3px 0 6px;color:#acbbda;font-size:10px;letter-spacing:.35px}
+#scope .plot-title b {color:#d9e3fc;font-size:11px;font-weight:550}
+#scope .plot-title span:last-child {margin-left:auto}
+#spectrum {height:56px}
+#scope .ticks {justify-content:space-between;font-size:10px;color:#bac9e7;margin:3px -2px 0}
+#forces {margin-top:10px;padding-top:9px;border-top:1px solid #c4ceff27}
+#forces>div {display:flex;align-items:center;gap:7px;line-height:20px;white-space:pre;font-size:11px}
+#forces b {font-weight:600}
+#forces span {color:#b2beda}
+#forces span:last-child {margin-left:auto;font-weight:600;color:#e2eaff}
+#scope .plot-title {align-items:center;margin:1px 0 5px}
+#scope .plot-title div {pointer-events:auto;display:flex;gap:8px}
+#scope .plot-title button {font-size:11px;color:#abbad7;padding:3px 0;letter-spacing:.48px}
+#scope .plot-title button[aria-pressed=true] {color:#e2f5ff;text-shadow:0 0 10px #83caff77}
+#scope .plot-title button[aria-pressed=true]::before {content:"";width:4px;height:4px;margin-right:-3px;border-radius:50%;background:#9cd9ff}
+#forces>div {position:relative}
+#forces>div::after {content:"";position:absolute;left:0;bottom:-1px;height:1px;width:var(--amount);background:#8dd9ff75;transition:width .095s linear}
+#forces #force-1::after {background:#e9beff80}
+#forces #force-2::after {background:#b0f6ee85}
+
+#scope {top:clamp(82px,10.3dvh,126px)}
+@media(max-width:1490px),(max-height:810px){
+  #scope {padding:11px 14px 12px}
+  #scope .scope-top {margin-bottom:6px}
+  #scope .stereo canvas {height:25px}
+  #spectrum {height:46px}
+  #forces {margin-top:7px;padding-top:6px}
+}
+@media(max-width:1219px),(max-height:749px){
+  #scope {top:76px;padding:10px 13px;width:244px;border-radius:16px}
+  #scope .scope-top {margin-bottom:4px}
+  #scope .stereo canvas {height:22px}
+  #spectrum {height:38px}
+  #scope .plot-title {margin:0 0 3px}
+  #forces>div {line-height:17px;gap:5px}
+}
+@media(max-width:1000px),(max-height:550px) {
+  #scope {width:226px;padding:9px 12px}
+  #scope .scope-top b {font-size:12px}
+  #forces>div {font-size:10px;gap:4px}
+  #scope .ear-level,#scope .ear-level span {font-size:11px}
+  #scope .stereo canvas {height:20px}
+  #spectrum {height:34px}
+  #scope .ticks {font-size:9px}
+}
+@media(max-width:700px) and (min-height:501px) and (max-aspect-ratio:1/1){
+  #scope {display:grid;grid-template-columns:1fr 1.24fr;width:min(calc(100vw - 24px),460px);column-gap:16px;padding:9px 12px;left:50%;transform:translateX(-50%);right:auto}
+  #scope .scope-top,#forces {grid-column:1/-1}
+  #scope .scope-top {margin-bottom:3px}
+  #scope .stereo {display:block}
+  #scope .stereo canvas {height:17px}
+  #scope .plot {min-width:0}
+  #scope .plot-title {margin:0 0 2px}
+  #scope .plot-title span:last-child {display:none}
+  #spectrum {height:36px}
+  #scope .plot-title button {padding:2px 0}
+  #scope .plot-title div {gap:12px}
+  #forces {padding-top:4px;margin-top:5px;display:flex;gap:4px 14px;flex-wrap:wrap}
+  #forces>div {flex:1;flex-wrap:wrap;min-width:106px;line-height:14px;gap:1px 7px}
+  #forces span:last-child {margin:0;flex-basis:100%}
+  #studio.has-scope:not(.clean,.sheet-open) #cue {top:58px;left:var(--side);max-width:83vw;font-size:12px;padding:5px 10px}
+  #studio.has-scope:not(.clean,.sheet-open) #method {top:57px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:max-content;padding:3px}
+  #studio.has-scope #method button {font-size:11px;padding:6px clamp(4px,1.42vw,9px)}
+  #studio.has-scope #advance {flex-basis:100%}
+  #studio.has-scope:not(.clean,.sheet-open) .left-aux {display:none}
+  #studio.has-scope:not(.clean,.sheet-open) .right-aux {bottom:calc(100% + 3px);flex-direction:row;gap:4px}
+  #studio.has-scope:not(.clean,.sheet-open) .aux button {width:29px;height:29px}
+  #studio.has-scope:not(.clean,.sheet-open) .aux button span {display:none}
+}
+@media(max-width:700px) and (max-height:779px){
+  #scope .scope-top {display:none}
+  #scope .stereo canvas {height:13px}
+  #scope .plot-title button {padding:1px 0}
+  #spectrum {height:30px}
+  #scope {padding:7px 11px}
+}
+@media(max-width:455px) {
+  .brand {gap:7px}
+  .brand b {display:none}
+  .actions {gap:6px}
+}
+@media(max-width:365px) {
+  .actions {gap:5px}
+  .round,.round.withtext {width:32px;height:32px}
+  .brand img {width:30px}
+  .brand span {font-size:19px}
+  #studio:has(#timer[data-set=true]) .brand img {display:none}
+}
+@media(max-height:550px) and (min-aspect-ratio:1/1){
+  #scope {top:47px;padding:7px 11px}
+  #scope .scope-top {display:none}
+  #scope .plot-title {margin:0}
+  #spectrum {height:31px}
+  #scope .stereo canvas {height:16px}
+  #forces {margin-top:4px;padding-top:4px}
+}
+@media(prefers-reduced-motion:reduce) {#forces>div::after {transition:none}}
+@media(max-width:700px) and (min-height:501px) and (max-aspect-ratio:1/1){
+  #studio:has(#method:not([hidden])) .aux.right-aux {bottom:calc(100% + 3px)}
+  #studio:has(#method:not([hidden])) .aux.left-aux {bottom:calc(100% + 1px)}
+}
+@media(max-width:620px) and (min-height:501px) and (max-height:690px){
+  #studio.has-scope .tool {height:58px}
+  #studio.has-scope .deck {gap:9px}
+  #studio.has-scope .bar {height:54px}
+  #studio.has-scope #play {width:41px}
+  #scope #forces>div {font-size:10px;line-height:13px}
+  #scope .ear-level {line-height:13px}
+  #scope .stereo canvas {height:12px}
+  #spectrum {height:27px}
+  #scope .plot-title button {padding:0;font-size:10px}
+  #scope .ticks {margin-top:0}
+}
+@media(max-width:355px) and (max-height:630px) {
+  #scope #forces>div {font-size:9px}
+  #scope #forces {gap:2px 7px}
+  #scope #forces b {letter-spacing:0}
+  #scope #forces span:nth-child(2){display:none}
+}

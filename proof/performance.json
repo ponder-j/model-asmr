@@ -1,0 +1,2475 @@
+{
+  "rate": 48000,
+  "fps": 60,
+  "frames": 105840,
+  "duration": 1764,
+  "chapters": [
+    {
+      "number": 1,
+      "start": 36,
+      "end": 150,
+      "name": "月光落在刷尖",
+      "action": "化妆刷 · 左右轻扫",
+      "focus": "brush"
+    },
+    {
+      "number": 2,
+      "start": 150,
+      "end": 252,
+      "name": "风过羽梢",
+      "action": "羽毛 · 鹅毛棒",
+      "focus": "feather"
+    },
+    {
+      "number": 3,
+      "start": 252,
+      "end": 372,
+      "name": "鲸尾初见",
+      "action": "转身 · 尾鳍拂耳",
+      "focus": "tail"
+    },
+    {
+      "number": 4,
+      "start": 372,
+      "end": 504,
+      "name": "木纹与星光",
+      "action": "小木槌 · 水晶棒错拍",
+      "focus": "wood"
+    },
+    {
+      "number": 5,
+      "start": 504,
+      "end": 636,
+      "name": "掌中的潮水",
+      "action": "水豆腐 · 高低与远近",
+      "focus": "tofu"
+    },
+    {
+      "number": 6,
+      "start": 636,
+      "end": 750,
+      "name": "掌心的温度",
+      "action": "搓手 · 捂耳与放开",
+      "focus": "palms"
+    },
+    {
+      "number": 7,
+      "start": 750,
+      "end": 882,
+      "name": "一圈，又一圈",
+      "action": "棉签 · 耳廓到耳窝再到耳道",
+      "focus": "swab"
+    },
+    {
+      "number": 8,
+      "start": 882,
+      "end": 984,
+      "name": "细沙落下",
+      "action": "沙包 · 香包",
+      "focus": "sand"
+    },
+    {
+      "number": 9,
+      "start": 984,
+      "end": 1098,
+      "name": "绒雪入梦",
+      "action": "红绵绵 · 雪绒球 · 海绵心",
+      "focus": "red"
+    },
+    {
+      "number": 10,
+      "start": 1098,
+      "end": 1218,
+      "name": "玻璃里的海",
+      "action": "流水线 · 樱花瓶回旋",
+      "focus": "sakura"
+    },
+    {
+      "number": 11,
+      "start": 1218,
+      "end": 1332,
+      "name": "靠近一点",
+      "action": "轻弹舌 · 连弹舌 · 轻吻",
+      "focus": "mouth"
+    },
+    {
+      "number": 12,
+      "start": 1332,
+      "end": 1452,
+      "name": "羽丝绕耳",
+      "action": "睫毛刷 · 鹅毛棒与棉签",
+      "focus": "lash"
+    },
+    {
+      "number": 13,
+      "start": 1452,
+      "end": 1572,
+      "name": "合拢双手",
+      "action": "海绵球 · 捂耳",
+      "focus": "cover"
+    },
+    {
+      "number": 14,
+      "start": 1572,
+      "end": 1692,
+      "name": "潮汐再来",
+      "action": "左耳羽毛 · 右耳鲸尾",
+      "focus": "duet"
+    },
+    {
+      "number": 15,
+      "start": 1692,
+      "end": 1800,
+      "name": "月落晚安",
+      "action": "羽毛与化妆刷 · 渐弱",
+      "focus": "brush"
+    }
+  ],
+  "counters": [
+    {
+      "chapter": 1,
+      "step": 1,
+      "name": "先从左边开始",
+      "seconds": 11,
+      "at": 0,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.14,
+        "spread": 0.83,
+        "gainDb": -1.3,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 1,
+      "step": 2,
+      "name": "右边慢一拍",
+      "seconds": 12,
+      "at": 11,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.17,
+        "spread": 0.9,
+        "gainDb": -1,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 1,
+      "step": 3,
+      "name": "沿耳廓绕一个大圈",
+      "seconds": 13,
+      "at": 23,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.19,
+        "spread": 0.94,
+        "gainDb": 0,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 1,
+      "step": 4,
+      "name": "从耳垂往上带",
+      "seconds": 12,
+      "at": 36,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.12,
+        "spread": 0.96,
+        "gainDb": 0,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 1,
+      "step": 5,
+      "name": "左右错开半圈",
+      "seconds": 13,
+      "at": 48,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.18,
+        "spread": 0.88,
+        "gainDb": -0.7,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 1,
+      "step": 6,
+      "name": "小幅绕耳",
+      "seconds": 10,
+      "at": 61,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.25,
+        "spread": 0.8,
+        "gainDb": 0,
+        "ramp": 2.9
+      }
+    },
+    {
+      "chapter": 1,
+      "step": 7,
+      "name": "向外掠过",
+      "seconds": 12,
+      "at": 71,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.22,
+        "spread": 0.98,
+        "gainDb": 0,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 1,
+      "step": 8,
+      "name": "左右接力",
+      "seconds": 11,
+      "at": 83,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.17,
+        "spread": 0.93,
+        "gainDb": 0,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 1,
+      "step": 9,
+      "name": "把刷尖放轻",
+      "seconds": 11,
+      "at": 94,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.25,
+        "spread": 0.76,
+        "gainDb": 0,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 1,
+      "step": 10,
+      "name": "留下右边一束",
+      "seconds": 9,
+      "at": 105,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.3,
+        "spread": 0.78,
+        "gainDb": -1,
+        "ramp": 2.61
+      }
+    },
+    {
+      "chapter": 2,
+      "step": 1,
+      "name": "上缘与耳垂",
+      "seconds": 12,
+      "at": 114,
+      "left": "feather",
+      "right": "feather",
+      "mix": {
+        "wet": 0.23,
+        "spread": 0.94,
+        "gainDb": -0.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 2,
+      "step": 2,
+      "name": "一侧向内",
+      "seconds": 9,
+      "at": 126,
+      "left": "feather",
+      "right": "feather",
+      "mix": {
+        "wet": 0.13,
+        "spread": 0.84,
+        "gainDb": 0,
+        "ramp": 2.61
+      }
+    },
+    {
+      "chapter": 2,
+      "step": 3,
+      "name": "不同时的掠过",
+      "seconds": 11,
+      "at": 135,
+      "left": "feather",
+      "right": "feather",
+      "mix": {
+        "wet": 0.18,
+        "spread": 0.91,
+        "gainDb": 0,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 2,
+      "step": 4,
+      "name": "右耳深入一点",
+      "seconds": 11,
+      "at": 146,
+      "left": "feather",
+      "right": "feather",
+      "mix": {
+        "wet": 0.09,
+        "spread": 0.98,
+        "gainDb": 0,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 2,
+      "step": 5,
+      "name": "左耳白羽",
+      "seconds": 12,
+      "at": 157,
+      "left": "goose",
+      "right": "feather",
+      "mix": {
+        "wet": 0.18,
+        "spread": 0.84,
+        "gainDb": 0,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 2,
+      "step": 6,
+      "name": "白羽从下往上",
+      "seconds": 13,
+      "at": 169,
+      "left": "goose",
+      "right": "goose",
+      "mix": {
+        "wet": 0.21,
+        "spread": 0.87,
+        "gainDb": -0.5,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 2,
+      "step": 7,
+      "name": "贴住耳窝慢转",
+      "seconds": 12,
+      "at": 182,
+      "left": "goose",
+      "right": "goose",
+      "mix": {
+        "wet": 0.13,
+        "spread": 0.97,
+        "gainDb": 0,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 2,
+      "step": 8,
+      "name": "从中间回到边缘",
+      "seconds": 12,
+      "at": 194,
+      "left": "goose",
+      "right": "goose",
+      "mix": {
+        "wet": 0.24,
+        "spread": 0.86,
+        "gainDb": 0,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 2,
+      "step": 9,
+      "name": "羽毛渐远",
+      "seconds": 10,
+      "at": 206,
+      "left": "goose",
+      "right": "goose",
+      "mix": {
+        "wet": 0.33,
+        "spread": 0.8,
+        "gainDb": -1,
+        "ramp": 2.9
+      }
+    },
+    {
+      "chapter": 3,
+      "step": 1,
+      "name": "转身",
+      "seconds": 1.5,
+      "at": 216,
+      "turn": "away"
+    },
+    {
+      "chapter": 3,
+      "step": 2,
+      "name": "侧身，右鳍落下",
+      "seconds": 12.5,
+      "at": 217.5,
+      "tail": "right",
+      "mix": {
+        "wet": 0.23,
+        "spread": 0.91,
+        "gainDb": 0,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 3,
+      "step": 3,
+      "name": "顺着右耳外缘",
+      "seconds": 12,
+      "at": 230,
+      "tail": "right",
+      "mix": {
+        "wet": 0.15,
+        "spread": 0.98,
+        "gainDb": 0,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 3,
+      "step": 4,
+      "name": "鳍尖缓缓压下",
+      "seconds": 11,
+      "at": 242,
+      "tail": "right",
+      "mix": {
+        "wet": 0.18,
+        "spread": 0.84,
+        "gainDb": 0,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 3,
+      "step": 5,
+      "name": "两道短涟漪",
+      "seconds": 11,
+      "at": 253,
+      "tail": "right",
+      "mix": {
+        "wet": 0.27,
+        "spread": 0.96,
+        "gainDb": 0,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 3,
+      "step": 6,
+      "name": "绕到左边",
+      "seconds": 13,
+      "at": 264,
+      "tail": "left",
+      "mix": {
+        "wet": 0.23,
+        "spread": 0.89,
+        "gainDb": 0,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 3,
+      "step": 7,
+      "name": "左耳画圈",
+      "seconds": 11,
+      "at": 277,
+      "tail": "left",
+      "mix": {
+        "wet": 0.19,
+        "spread": 0.98,
+        "gainDb": 0,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 3,
+      "step": 8,
+      "name": "放慢后稍加力",
+      "seconds": 13,
+      "at": 288,
+      "tail": "left",
+      "mix": {
+        "wet": 0.09,
+        "spread": 0.94,
+        "gainDb": 0,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 3,
+      "step": 9,
+      "name": "左侧低一些",
+      "seconds": 11,
+      "at": 301,
+      "tail": "left",
+      "mix": {
+        "wet": 0.23,
+        "spread": 0.82,
+        "gainDb": 0,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 3,
+      "step": 10,
+      "name": "回右耳浅拂",
+      "seconds": 13,
+      "at": 312,
+      "tail": "right",
+      "mix": {
+        "wet": 0.31,
+        "spread": 0.92,
+        "gainDb": 0,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 3,
+      "step": 11,
+      "name": "放低尾鳍",
+      "seconds": 9.5,
+      "at": 325,
+      "tail": "right",
+      "mix": {
+        "wet": 0.36,
+        "spread": 0.78,
+        "gainDb": -1.4,
+        "ramp": 2.755
+      }
+    },
+    {
+      "chapter": 3,
+      "step": 12,
+      "name": "回眸",
+      "seconds": 1.5,
+      "at": 334.5,
+      "turn": "home"
+    },
+    {
+      "chapter": 4,
+      "step": 1,
+      "name": "两边轻敲",
+      "seconds": 12,
+      "at": 336,
+      "left": "wood",
+      "right": "wood",
+      "mix": {
+        "wet": 0.12,
+        "spread": 0.86,
+        "gainDb": -0.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 4,
+      "step": 2,
+      "name": "耳缘上方三连音",
+      "seconds": 11,
+      "at": 348,
+      "left": "wood",
+      "right": "wood",
+      "mix": {
+        "wet": 0.15,
+        "spread": 0.92,
+        "gainDb": -0.7,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 4,
+      "step": 3,
+      "name": "右耳回应",
+      "seconds": 11,
+      "at": 359,
+      "left": "wood",
+      "right": "wood",
+      "mix": {
+        "wet": 0.21,
+        "spread": 0.96,
+        "gainDb": -0.7,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 4,
+      "step": 4,
+      "name": "两支木槌靠拢",
+      "seconds": 12,
+      "at": 370,
+      "left": "wood",
+      "right": "wood",
+      "mix": {
+        "wet": 0.19,
+        "spread": 0.81,
+        "gainDb": -0.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 4,
+      "step": 5,
+      "name": "木槌停，余音散",
+      "seconds": 12,
+      "at": 382,
+      "left": "wood",
+      "right": "wood",
+      "mix": {
+        "wet": 0.27,
+        "spread": 0.8,
+        "gainDb": -1.9,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 4,
+      "step": 6,
+      "name": "先听一颗水晶",
+      "seconds": 12,
+      "at": 394,
+      "left": "wood",
+      "right": "glass",
+      "mix": {
+        "wet": 0.29,
+        "spread": 0.96,
+        "gainDb": -1.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 4,
+      "step": 7,
+      "name": "木声垫底",
+      "seconds": 12,
+      "at": 406,
+      "left": "wood",
+      "right": "glass",
+      "mix": {
+        "wet": 0.24,
+        "spread": 0.84,
+        "gainDb": -0.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 4,
+      "step": 8,
+      "name": "高低相答",
+      "seconds": 14,
+      "at": 418,
+      "left": "glass",
+      "right": "wood",
+      "mix": {
+        "wet": 0.17,
+        "spread": 0.98,
+        "gainDb": -0.7,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 4,
+      "step": 9,
+      "name": "水晶绕耳",
+      "seconds": 11,
+      "at": 432,
+      "left": "glass",
+      "right": "glass",
+      "mix": {
+        "wet": 0.18,
+        "spread": 0.79,
+        "gainDb": -1.9,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 4,
+      "step": 10,
+      "name": "一小串星光",
+      "seconds": 13,
+      "at": 443,
+      "left": "glass",
+      "right": "glass",
+      "mix": {
+        "wet": 0.31,
+        "spread": 0.91,
+        "gainDb": -1.7,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 4,
+      "step": 11,
+      "name": "减慢到一侧",
+      "seconds": 12,
+      "at": 456,
+      "left": "glass",
+      "right": "glass",
+      "mix": {
+        "wet": 0.34,
+        "spread": 0.85,
+        "gainDb": -2.2,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 5,
+      "step": 1,
+      "name": "远处轻晃",
+      "seconds": 13,
+      "at": 468,
+      "left": "tofu",
+      "right": "tofu",
+      "mix": {
+        "wet": 0.29,
+        "spread": 0.72,
+        "gainDb": -1,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 5,
+      "step": 2,
+      "name": "慢慢到耳侧",
+      "seconds": 11,
+      "at": 481,
+      "left": "tofu",
+      "right": "tofu",
+      "mix": {
+        "wet": 0.15,
+        "spread": 0.91,
+        "gainDb": -1,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 5,
+      "step": 3,
+      "name": "左侧一高一低",
+      "seconds": 11,
+      "at": 492,
+      "left": "tofu",
+      "right": "tofu",
+      "mix": {
+        "wet": 0.09,
+        "spread": 0.95,
+        "gainDb": -1,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 5,
+      "step": 4,
+      "name": "右侧靠近",
+      "seconds": 10,
+      "at": 503,
+      "left": "tofu",
+      "right": "tofu",
+      "mix": {
+        "wet": 0.11,
+        "spread": 1,
+        "gainDb": -1,
+        "ramp": 2.9
+      }
+    },
+    {
+      "chapter": 5,
+      "step": 5,
+      "name": "捏住水袋等它回弹",
+      "seconds": 13,
+      "at": 513,
+      "left": "tofu",
+      "right": "tofu",
+      "mix": {
+        "wet": 0.12,
+        "spread": 0.84,
+        "gainDb": -1,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 5,
+      "step": 6,
+      "name": "两组立体波浪",
+      "seconds": 12,
+      "at": 526,
+      "left": "tofu",
+      "right": "tofu",
+      "mix": {
+        "wet": 0.21,
+        "spread": 0.87,
+        "gainDb": -1,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 5,
+      "step": 7,
+      "name": "在上方碎摇",
+      "seconds": 12,
+      "at": 538,
+      "left": "tofu",
+      "right": "tofu",
+      "mix": {
+        "wet": 0.26,
+        "spread": 0.93,
+        "gainDb": -1,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 5,
+      "step": 8,
+      "name": "贴麦左右轻压",
+      "seconds": 12,
+      "at": 550,
+      "left": "tofu",
+      "right": "tofu",
+      "mix": {
+        "wet": 0.08,
+        "spread": 0.9,
+        "gainDb": -3,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 5,
+      "step": 9,
+      "name": "气泡从右到左",
+      "seconds": 13,
+      "at": 562,
+      "left": "tofu",
+      "right": "tofu",
+      "mix": {
+        "wet": 0.14,
+        "spread": 0.96,
+        "gainDb": -1,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 5,
+      "step": 10,
+      "name": "左右慢慢错开",
+      "seconds": 13,
+      "at": 575,
+      "left": "tofu",
+      "right": "tofu",
+      "mix": {
+        "wet": 0.19,
+        "spread": 0.84,
+        "gainDb": -1,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 5,
+      "step": 11,
+      "name": "最后几圈水纹",
+      "seconds": 12,
+      "at": 588,
+      "left": "tofu",
+      "right": "tofu",
+      "mix": {
+        "wet": 0.3,
+        "spread": 0.72,
+        "gainDb": -2,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 6,
+      "step": 1,
+      "name": "掌纹慢慢擦过",
+      "seconds": 13,
+      "at": 600,
+      "left": "palms",
+      "right": "palms",
+      "mix": {
+        "wet": 0.12,
+        "spread": 0.74,
+        "gainDb": -0.5,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 6,
+      "step": 2,
+      "name": "在麦前加快",
+      "seconds": 11,
+      "at": 613,
+      "left": "palms",
+      "right": "palms",
+      "mix": {
+        "wet": 0.14,
+        "spread": 0.86,
+        "gainDb": -0.5,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 6,
+      "step": 3,
+      "name": "抬高一点，再放下",
+      "seconds": 11,
+      "at": 624,
+      "left": "palms",
+      "right": "palms",
+      "mix": {
+        "wet": 0.08,
+        "spread": 0.88,
+        "gainDb": -0.5,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 6,
+      "step": 4,
+      "name": "贴近轻搓",
+      "seconds": 10,
+      "at": 635,
+      "left": "palms",
+      "right": "palms",
+      "mix": {
+        "wet": 0.11,
+        "spread": 0.77,
+        "gainDb": -0.5,
+        "ramp": 2.9
+      }
+    },
+    {
+      "chapter": 6,
+      "step": 5,
+      "name": "缓缓停手",
+      "seconds": 11,
+      "at": 645,
+      "left": "palms",
+      "right": "palms",
+      "mix": {
+        "wet": 0.19,
+        "spread": 0.72,
+        "gainDb": -0.5,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 6,
+      "step": 6,
+      "name": "左右依次合拢",
+      "seconds": 12,
+      "at": 656,
+      "left": "cover",
+      "right": "cover",
+      "mix": {
+        "wet": 0.065,
+        "spread": 0.98,
+        "gainDb": -1.5,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 6,
+      "step": 7,
+      "name": "深浅轮换",
+      "seconds": 12,
+      "at": 668,
+      "left": "cover",
+      "right": "cover",
+      "mix": {
+        "wet": 0.1,
+        "spread": 0.86,
+        "gainDb": -0.5,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 6,
+      "step": 8,
+      "name": "从右掌松开",
+      "seconds": 12,
+      "at": 680,
+      "left": "cover",
+      "right": "cover",
+      "mix": {
+        "wet": 0.087,
+        "spread": 0.97,
+        "gainDb": -0.5,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 6,
+      "step": 9,
+      "name": "双手一起合拢",
+      "seconds": 11,
+      "at": 692,
+      "left": "cover",
+      "right": "cover",
+      "mix": {
+        "wet": 0.07,
+        "spread": 0.82,
+        "gainDb": -0.5,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 6,
+      "step": 10,
+      "name": "耳边留一道缝",
+      "seconds": 11,
+      "at": 703,
+      "left": "cover",
+      "right": "cover",
+      "mix": {
+        "wet": 0.15,
+        "spread": 0.9,
+        "gainDb": -1.5,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 7,
+      "step": 1,
+      "name": "先走外轮廓",
+      "seconds": 12,
+      "at": 714,
+      "left": "swab",
+      "right": "swab",
+      "mix": {
+        "wet": 0.16,
+        "spread": 0.92,
+        "gainDb": 0.2,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 7,
+      "step": 2,
+      "name": "耳尖细细扫过",
+      "seconds": 11,
+      "at": 726,
+      "left": "swab",
+      "right": "swab",
+      "mix": {
+        "wet": 0.13,
+        "spread": 0.88,
+        "gainDb": 0.2,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 7,
+      "step": 3,
+      "name": "左边往里",
+      "seconds": 10,
+      "at": 737,
+      "left": "swab",
+      "right": "swab",
+      "mix": {
+        "wet": 0.09,
+        "spread": 0.98,
+        "gainDb": 0.2,
+        "ramp": 2.9
+      }
+    },
+    {
+      "chapter": 7,
+      "step": 4,
+      "name": "耳窝转小圈",
+      "seconds": 12,
+      "at": 747,
+      "left": "swab",
+      "right": "swab",
+      "mix": {
+        "wet": 0.1,
+        "spread": 0.9,
+        "gainDb": 0.2,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 7,
+      "step": 5,
+      "name": "左耳入口",
+      "seconds": 11,
+      "at": 759,
+      "left": "swab",
+      "right": "swab",
+      "mix": {
+        "wet": 0.064,
+        "spread": 0.99,
+        "gainDb": 0.2,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 7,
+      "step": 6,
+      "name": "左耳逐渐深入",
+      "seconds": 11,
+      "at": 770,
+      "left": "swab",
+      "right": "swab",
+      "mix": {
+        "wet": 0.04,
+        "spread": 0.96,
+        "gainDb": 0.2,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 7,
+      "step": 7,
+      "name": "左耳深处放轻",
+      "seconds": 10,
+      "at": 781,
+      "left": "swab",
+      "right": "swab",
+      "mix": {
+        "wet": 0.033,
+        "spread": 0.88,
+        "gainDb": 0.2,
+        "ramp": 2.9
+      }
+    },
+    {
+      "chapter": 7,
+      "step": 8,
+      "name": "回到入口，换右边",
+      "seconds": 12,
+      "at": 791,
+      "left": "swab",
+      "right": "swab",
+      "mix": {
+        "wet": 0.076,
+        "spread": 0.94,
+        "gainDb": 0.2,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 7,
+      "step": 9,
+      "name": "右耳内小幅移动",
+      "seconds": 11,
+      "at": 803,
+      "left": "swab",
+      "right": "swab",
+      "mix": {
+        "wet": 0.037,
+        "spread": 0.98,
+        "gainDb": 0.2,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 7,
+      "step": 10,
+      "name": "左右不同深度",
+      "seconds": 11,
+      "at": 814,
+      "left": "swab",
+      "right": "swab",
+      "mix": {
+        "wet": 0.053,
+        "spread": 0.92,
+        "gainDb": 0.2,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 7,
+      "step": 11,
+      "name": "慢慢退到耳窝",
+      "seconds": 10,
+      "at": 825,
+      "left": "swab",
+      "right": "swab",
+      "mix": {
+        "wet": 0.09,
+        "spread": 0.9,
+        "gainDb": 0.2,
+        "ramp": 2.9
+      }
+    },
+    {
+      "chapter": 7,
+      "step": 12,
+      "name": "从耳廓滑开",
+      "seconds": 11,
+      "at": 835,
+      "left": "swab",
+      "right": "swab",
+      "mix": {
+        "wet": 0.19,
+        "spread": 0.83,
+        "gainDb": -0.4,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 8,
+      "step": 1,
+      "name": "沙包两侧交替",
+      "seconds": 12,
+      "at": 846,
+      "left": "sand",
+      "right": "sand",
+      "mix": {
+        "wet": 0.14,
+        "spread": 0.86,
+        "gainDb": -0.9,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 8,
+      "step": 2,
+      "name": "一只翻面，另一只压紧",
+      "seconds": 11,
+      "at": 858,
+      "left": "sand",
+      "right": "sand",
+      "mix": {
+        "wet": 0.11,
+        "spread": 0.94,
+        "gainDb": -0.9,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 8,
+      "step": 3,
+      "name": "左边捏紧，右边摇",
+      "seconds": 11,
+      "at": 869,
+      "left": "sand",
+      "right": "sand",
+      "mix": {
+        "wet": 0.17,
+        "spread": 0.91,
+        "gainDb": -0.9,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "name": "贴着麦克风两侧",
+      "seconds": 12,
+      "at": 880,
+      "left": "sand",
+      "right": "sand",
+      "mix": {
+        "wet": 0.07,
+        "spread": 0.87,
+        "gainDb": -0.9,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 8,
+      "step": 5,
+      "name": "细布和干花",
+      "seconds": 12,
+      "at": 892,
+      "left": "sachet",
+      "right": "sand",
+      "mix": {
+        "wet": 0.19,
+        "spread": 0.83,
+        "gainDb": -0.9,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 8,
+      "step": 6,
+      "name": "香包里轻响",
+      "seconds": 11,
+      "at": 904,
+      "left": "sachet",
+      "right": "sachet",
+      "mix": {
+        "wet": 0.11,
+        "spread": 0.95,
+        "gainDb": -0.9,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 8,
+      "step": 7,
+      "name": "一远一近",
+      "seconds": 12,
+      "at": 915,
+      "left": "sachet",
+      "right": "sachet",
+      "mix": {
+        "wet": 0.23,
+        "spread": 0.85,
+        "gainDb": -0.9,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 8,
+      "step": 8,
+      "name": "小幅摇晃",
+      "seconds": 11,
+      "at": 927,
+      "left": "sachet",
+      "right": "sachet",
+      "mix": {
+        "wet": 0.21,
+        "spread": 0.79,
+        "gainDb": -0.9,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 8,
+      "step": 9,
+      "name": "慢慢静下来",
+      "seconds": 10,
+      "at": 938,
+      "left": "sachet",
+      "right": "sachet",
+      "mix": {
+        "wet": 0.24,
+        "spread": 0.84,
+        "gainDb": -1.9,
+        "ramp": 2.9
+      }
+    },
+    {
+      "chapter": 9,
+      "step": 1,
+      "name": "慢揉绒团",
+      "seconds": 11,
+      "at": 948,
+      "left": "red",
+      "right": "red",
+      "mix": {
+        "wet": 0.14,
+        "spread": 0.9,
+        "gainDb": -0.9,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 9,
+      "step": 2,
+      "name": "错开掌心的力度",
+      "seconds": 10,
+      "at": 959,
+      "left": "red",
+      "right": "red",
+      "mix": {
+        "wet": 0.09,
+        "spread": 0.97,
+        "gainDb": -0.9,
+        "ramp": 2.9
+      }
+    },
+    {
+      "chapter": 9,
+      "step": 3,
+      "name": "贴近左耳",
+      "seconds": 12,
+      "at": 969,
+      "left": "red",
+      "right": "red",
+      "mix": {
+        "wet": 0.12,
+        "spread": 0.93,
+        "gainDb": -0.9,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 9,
+      "step": 4,
+      "name": "从上方轻扫",
+      "seconds": 12,
+      "at": 981,
+      "left": "red",
+      "right": "red",
+      "mix": {
+        "wet": 0.16,
+        "spread": 0.82,
+        "gainDb": -1.4,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 9,
+      "step": 5,
+      "name": "红绒与雪绒交替",
+      "seconds": 12,
+      "at": 993,
+      "left": "red",
+      "right": "snow",
+      "mix": {
+        "wet": 0.18,
+        "spread": 0.9,
+        "gainDb": -0.9,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 9,
+      "step": 6,
+      "name": "白绒团绕耳",
+      "seconds": 11,
+      "at": 1005,
+      "left": "snow",
+      "right": "snow",
+      "mix": {
+        "wet": 0.22,
+        "spread": 0.82,
+        "gainDb": -0.9,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 9,
+      "step": 7,
+      "name": "左右扫过耳垂",
+      "seconds": 10,
+      "at": 1016,
+      "left": "snow",
+      "right": "snow",
+      "mix": {
+        "wet": 0.12,
+        "spread": 0.95,
+        "gainDb": -0.9,
+        "ramp": 2.9
+      }
+    },
+    {
+      "chapter": 9,
+      "step": 8,
+      "name": "捏一颗海绵心",
+      "seconds": 12,
+      "at": 1026,
+      "left": "heart",
+      "right": "snow",
+      "mix": {
+        "wet": 0.16,
+        "spread": 0.91,
+        "gainDb": -0.9,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 9,
+      "step": 9,
+      "name": "两颗海绵心",
+      "seconds": 12,
+      "at": 1038,
+      "left": "heart",
+      "right": "heart",
+      "mix": {
+        "wet": 0.12,
+        "spread": 0.8,
+        "gainDb": -1.9,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 9,
+      "step": 10,
+      "name": "慢慢松手",
+      "seconds": 12,
+      "at": 1050,
+      "left": "heart",
+      "right": "heart",
+      "mix": {
+        "wet": 0.23,
+        "spread": 0.8,
+        "gainDb": -1.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 10,
+      "step": 1,
+      "name": "左高右低",
+      "seconds": 13,
+      "at": 1062,
+      "left": "stream",
+      "right": "stream",
+      "mix": {
+        "wet": 0.17,
+        "spread": 0.92,
+        "gainDb": -1,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 10,
+      "step": 2,
+      "name": "流向另外一端",
+      "seconds": 13,
+      "at": 1075,
+      "left": "stream",
+      "right": "stream",
+      "mix": {
+        "wet": 0.14,
+        "spread": 0.98,
+        "gainDb": -1,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 10,
+      "step": 3,
+      "name": "停一停再倾斜",
+      "seconds": 11,
+      "at": 1088,
+      "left": "stream",
+      "right": "stream",
+      "mix": {
+        "wet": 0.23,
+        "spread": 0.93,
+        "gainDb": -1,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 10,
+      "step": 4,
+      "name": "靠近窄口的水珠",
+      "seconds": 13,
+      "at": 1099,
+      "left": "stream",
+      "right": "stream",
+      "mix": {
+        "wet": 0.08,
+        "spread": 0.85,
+        "gainDb": -1,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 10,
+      "step": 5,
+      "name": "右耳樱花瓶",
+      "seconds": 11,
+      "at": 1112,
+      "left": "stream",
+      "right": "sakura",
+      "mix": {
+        "wet": 0.2,
+        "spread": 0.9,
+        "gainDb": -1,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 10,
+      "step": 6,
+      "name": "两束花瓣相反转动",
+      "seconds": 12,
+      "at": 1123,
+      "left": "sakura",
+      "right": "sakura",
+      "mix": {
+        "wet": 0.22,
+        "spread": 0.9,
+        "gainDb": -1,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 10,
+      "step": 7,
+      "name": "右耳小漩涡",
+      "seconds": 11,
+      "at": 1135,
+      "left": "sakura",
+      "right": "sakura",
+      "mix": {
+        "wet": 0.11,
+        "spread": 0.98,
+        "gainDb": -1,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 10,
+      "step": 8,
+      "name": "左耳短短摇几下",
+      "seconds": 11,
+      "at": 1146,
+      "left": "sakura",
+      "right": "sakura",
+      "mix": {
+        "wet": 0.16,
+        "spread": 0.97,
+        "gainDb": -2,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 10,
+      "step": 9,
+      "name": "缓缓回流",
+      "seconds": 12,
+      "at": 1157,
+      "left": "sakura",
+      "right": "sakura",
+      "mix": {
+        "wet": 0.22,
+        "spread": 0.84,
+        "gainDb": -1,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 10,
+      "step": 10,
+      "name": "瓶中余波",
+      "seconds": 13,
+      "at": 1169,
+      "left": "sakura",
+      "right": "sakura",
+      "mix": {
+        "wet": 0.3,
+        "spread": 0.78,
+        "gainDb": -2.2,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 11,
+      "step": 1,
+      "name": "先在远一点的左侧",
+      "seconds": 8,
+      "at": 1182,
+      "left": "mouth",
+      "mix": {
+        "wet": 0.16,
+        "spread": 0.72,
+        "gainDb": 0.2,
+        "ramp": 2.32
+      }
+    },
+    {
+      "chapter": 11,
+      "step": 2,
+      "name": "靠近左耳上缘",
+      "seconds": 8,
+      "at": 1190,
+      "left": "mouth",
+      "mix": {
+        "wet": 0.06,
+        "spread": 0.93,
+        "gainDb": 0.2,
+        "ramp": 2.32
+      }
+    },
+    {
+      "chapter": 11,
+      "step": 3,
+      "name": "绕过耳麦到右耳",
+      "seconds": 9,
+      "at": 1198,
+      "right": "mouth",
+      "mix": {
+        "wet": 0.09,
+        "spread": 0.96,
+        "gainDb": 0.2,
+        "ramp": 2.61
+      }
+    },
+    {
+      "chapter": 11,
+      "step": 4,
+      "name": "快一点，连弹",
+      "seconds": 9,
+      "at": 1207,
+      "right": "mouth",
+      "mix": {
+        "wet": 0.04,
+        "spread": 0.94,
+        "gainDb": -0.8,
+        "ramp": 2.61
+      }
+    },
+    {
+      "chapter": 11,
+      "step": 5,
+      "name": "左边一小串",
+      "seconds": 10,
+      "at": 1216,
+      "left": "mouth",
+      "mix": {
+        "wet": 0.052,
+        "spread": 0.93,
+        "gainDb": -0.8,
+        "ramp": 2.9
+      }
+    },
+    {
+      "chapter": 11,
+      "step": 6,
+      "name": "放慢，留出换气",
+      "seconds": 8,
+      "at": 1226,
+      "left": "mouth",
+      "mix": {
+        "wet": 0.12,
+        "spread": 0.85,
+        "gainDb": 0.2,
+        "ramp": 2.32
+      }
+    },
+    {
+      "chapter": 11,
+      "step": 7,
+      "name": "右耳轻吻",
+      "seconds": 9,
+      "at": 1234,
+      "right": "kiss",
+      "mix": {
+        "wet": 0.074,
+        "spread": 0.94,
+        "gainDb": 0.2,
+        "ramp": 2.61
+      }
+    },
+    {
+      "chapter": 11,
+      "step": 8,
+      "name": "两下轻声回答",
+      "seconds": 8,
+      "at": 1243,
+      "right": "kiss",
+      "mix": {
+        "wet": 0.05,
+        "spread": 0.93,
+        "gainDb": 0.2,
+        "ramp": 2.32
+      }
+    },
+    {
+      "chapter": 11,
+      "step": 9,
+      "name": "来到左耳尖",
+      "seconds": 9,
+      "at": 1251,
+      "left": "kiss",
+      "mix": {
+        "wet": 0.041,
+        "spread": 0.99,
+        "gainDb": 0.2,
+        "ramp": 2.61
+      }
+    },
+    {
+      "chapter": 11,
+      "step": 10,
+      "name": "贴近再松开",
+      "seconds": 9,
+      "at": 1260,
+      "left": "kiss",
+      "mix": {
+        "wet": 0.086,
+        "spread": 0.91,
+        "gainDb": 0.2,
+        "ramp": 2.61
+      }
+    },
+    {
+      "chapter": 11,
+      "step": 11,
+      "name": "右耳，稍微退后",
+      "seconds": 9,
+      "at": 1269,
+      "right": "kiss",
+      "mix": {
+        "wet": 0.17,
+        "spread": 0.89,
+        "gainDb": 0.2,
+        "ramp": 2.61
+      }
+    },
+    {
+      "chapter": 11,
+      "step": 12,
+      "name": "右边的慢弹舌",
+      "seconds": 9,
+      "at": 1278,
+      "right": "mouth",
+      "mix": {
+        "wet": 0.08,
+        "spread": 0.83,
+        "gainDb": 0.2,
+        "ramp": 2.61
+      }
+    },
+    {
+      "chapter": 11,
+      "step": 13,
+      "name": "退开之前的两小组",
+      "seconds": 7.8,
+      "at": 1287,
+      "left": "mouth",
+      "mix": {
+        "wet": 0.19,
+        "spread": 0.72,
+        "gainDb": -0.6,
+        "ramp": 2.262
+      }
+    },
+    {
+      "chapter": 11,
+      "step": 14,
+      "name": "回到正面",
+      "seconds": 1.2,
+      "at": 1294.8,
+      "mix": {
+        "wet": 0.2,
+        "spread": 0.77,
+        "gainDb": 0.2,
+        "ramp": 0.348
+      }
+    },
+    {
+      "chapter": 12,
+      "step": 1,
+      "name": "细刷梳理外侧",
+      "seconds": 12,
+      "at": 1296,
+      "left": "lash",
+      "right": "lash",
+      "mix": {
+        "wet": 0.19,
+        "spread": 0.89,
+        "gainDb": -0.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 12,
+      "step": 2,
+      "name": "拉近左侧的刷毛",
+      "seconds": 10,
+      "at": 1308,
+      "left": "lash",
+      "right": "lash",
+      "mix": {
+        "wet": 0.095,
+        "spread": 0.98,
+        "gainDb": -0.7,
+        "ramp": 2.9
+      }
+    },
+    {
+      "chapter": 12,
+      "step": 3,
+      "name": "耳窝里小小的圈",
+      "seconds": 12,
+      "at": 1318,
+      "left": "lash",
+      "right": "lash",
+      "mix": {
+        "wet": 0.075,
+        "spread": 0.88,
+        "gainDb": -0.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 12,
+      "step": 4,
+      "name": "外圈和内圈",
+      "seconds": 9,
+      "at": 1330,
+      "left": "lash",
+      "right": "lash",
+      "mix": {
+        "wet": 0.09,
+        "spread": 0.93,
+        "gainDb": -0.7,
+        "ramp": 2.61
+      }
+    },
+    {
+      "chapter": 12,
+      "step": 5,
+      "name": "一支棉签",
+      "seconds": 10,
+      "at": 1339,
+      "left": "swab",
+      "right": "lash",
+      "mix": {
+        "wet": 0.14,
+        "spread": 0.89,
+        "gainDb": -0.7,
+        "ramp": 2.9
+      }
+    },
+    {
+      "chapter": 12,
+      "step": 6,
+      "name": "从外向里",
+      "seconds": 10,
+      "at": 1349,
+      "left": "swab",
+      "right": "swab",
+      "mix": {
+        "wet": 0.08,
+        "spread": 0.98,
+        "gainDb": -0.7,
+        "ramp": 2.9
+      }
+    },
+    {
+      "chapter": 12,
+      "step": 7,
+      "name": "轻轻旋出",
+      "seconds": 11,
+      "at": 1359,
+      "left": "swab",
+      "right": "swab",
+      "mix": {
+        "wet": 0.1,
+        "spread": 0.95,
+        "gainDb": -0.7,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 12,
+      "step": 8,
+      "name": "白色绒羽",
+      "seconds": 11,
+      "at": 1370,
+      "left": "goose",
+      "right": "swab",
+      "mix": {
+        "wet": 0.18,
+        "spread": 0.9,
+        "gainDb": -0.7,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 12,
+      "step": 9,
+      "name": "绒羽轻掠耳道口",
+      "seconds": 12,
+      "at": 1381,
+      "left": "goose",
+      "right": "goose",
+      "mix": {
+        "wet": 0.14,
+        "spread": 0.89,
+        "gainDb": -0.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 12,
+      "step": 10,
+      "name": "内外交换",
+      "seconds": 12,
+      "at": 1393,
+      "left": "goose",
+      "right": "goose",
+      "mix": {
+        "wet": 0.15,
+        "spread": 0.93,
+        "gainDb": -0.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 12,
+      "step": 11,
+      "name": "长长地滑开",
+      "seconds": 11,
+      "at": 1405,
+      "left": "goose",
+      "right": "goose",
+      "mix": {
+        "wet": 0.25,
+        "spread": 0.75,
+        "gainDb": -0.7,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 13,
+      "step": 1,
+      "name": "轻捏两侧的海绵",
+      "seconds": 13,
+      "at": 1416,
+      "left": "sponge",
+      "right": "sponge",
+      "mix": {
+        "wet": 0.13,
+        "spread": 0.89,
+        "gainDb": -1.7,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 13,
+      "step": 2,
+      "name": "让空气从孔隙流过",
+      "seconds": 12,
+      "at": 1429,
+      "left": "sponge",
+      "right": "sponge",
+      "mix": {
+        "wet": 0.09,
+        "spread": 0.97,
+        "gainDb": -1.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 13,
+      "step": 3,
+      "name": "慢捏，放开",
+      "seconds": 12,
+      "at": 1441,
+      "left": "sponge",
+      "right": "sponge",
+      "mix": {
+        "wet": 0.17,
+        "spread": 0.83,
+        "gainDb": -1.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 13,
+      "step": 4,
+      "name": "松软的耳罩",
+      "seconds": 12,
+      "at": 1453,
+      "left": "sponge",
+      "right": "sponge",
+      "mix": {
+        "wet": 0.082,
+        "spread": 0.93,
+        "gainDb": -1.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 13,
+      "step": 5,
+      "name": "左右耳缓慢按压",
+      "seconds": 12,
+      "at": 1465,
+      "left": "sponge",
+      "right": "sponge",
+      "mix": {
+        "wet": 0.06,
+        "spread": 0.87,
+        "gainDb": -1.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 13,
+      "step": 6,
+      "name": "掌心替换海绵",
+      "seconds": 12,
+      "at": 1477,
+      "left": "cover",
+      "right": "cover",
+      "mix": {
+        "wet": 0.092,
+        "spread": 0.86,
+        "gainDb": -1.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 13,
+      "step": 7,
+      "name": "先右后左",
+      "seconds": 11,
+      "at": 1489,
+      "left": "cover",
+      "right": "cover",
+      "mix": {
+        "wet": 0.065,
+        "spread": 0.89,
+        "gainDb": -1.7,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 13,
+      "step": 8,
+      "name": "在耳边轻轻合住",
+      "seconds": 12,
+      "at": 1500,
+      "left": "cover",
+      "right": "cover",
+      "mix": {
+        "wet": 0.04,
+        "spread": 0.75,
+        "gainDb": -1.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 13,
+      "step": 9,
+      "name": "慢些松手",
+      "seconds": 12,
+      "at": 1512,
+      "left": "cover",
+      "right": "cover",
+      "mix": {
+        "wet": 0.08,
+        "spread": 0.87,
+        "gainDb": -1.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 13,
+      "step": 10,
+      "name": "最后一次捂耳",
+      "seconds": 12,
+      "at": 1524,
+      "left": "cover",
+      "right": "cover",
+      "mix": {
+        "wet": 0.14,
+        "spread": 0.73,
+        "gainDb": -2.3,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 14,
+      "step": 1,
+      "name": "转身",
+      "seconds": 1.5,
+      "at": 1536,
+      "turn": "away"
+    },
+    {
+      "chapter": 14,
+      "step": 2,
+      "name": "听右边的浪",
+      "seconds": 12.5,
+      "at": 1537.5,
+      "tail": "right",
+      "mix": {
+        "wet": 0.18,
+        "spread": 0.89,
+        "gainDb": -1.4,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 14,
+      "step": 3,
+      "name": "羽毛从左耳加入",
+      "seconds": 12,
+      "at": 1550,
+      "left": "feather",
+      "tail": "right",
+      "mix": {
+        "wet": 0.18,
+        "spread": 0.92,
+        "gainDb": -1.4,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 14,
+      "step": 4,
+      "name": "同向慢扫",
+      "seconds": 12,
+      "at": 1562,
+      "left": "feather",
+      "tail": "right",
+      "mix": {
+        "wet": 0.13,
+        "spread": 0.81,
+        "gainDb": -2,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 14,
+      "step": 5,
+      "name": "羽毛走外圈，尾鳍走内圈",
+      "seconds": 12,
+      "at": 1574,
+      "left": "feather",
+      "tail": "right",
+      "mix": {
+        "wet": 0.17,
+        "spread": 0.96,
+        "gainDb": -1.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 14,
+      "step": 6,
+      "name": "左右节奏渐渐错开",
+      "seconds": 11,
+      "at": 1586,
+      "left": "feather",
+      "tail": "right",
+      "mix": {
+        "wet": 0.11,
+        "spread": 0.94,
+        "gainDb": -1.7,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 14,
+      "step": 7,
+      "name": "羽毛从上往下，尾鳍停一停",
+      "seconds": 11,
+      "at": 1597,
+      "left": "feather",
+      "tail": "right",
+      "mix": {
+        "wet": 0.24,
+        "spread": 0.87,
+        "gainDb": -1.4,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 14,
+      "step": 8,
+      "name": "左轻右重",
+      "seconds": 11,
+      "at": 1608,
+      "left": "feather",
+      "tail": "right",
+      "mix": {
+        "wet": 0.22,
+        "spread": 0.97,
+        "gainDb": -1.4,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 14,
+      "step": 9,
+      "name": "右轻左重",
+      "seconds": 12,
+      "at": 1619,
+      "left": "feather",
+      "tail": "right",
+      "mix": {
+        "wet": 0.16,
+        "spread": 0.96,
+        "gainDb": -1.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 14,
+      "step": 10,
+      "name": "最后一次交错",
+      "seconds": 12,
+      "at": 1631,
+      "left": "feather",
+      "tail": "right",
+      "mix": {
+        "wet": 0.22,
+        "spread": 0.88,
+        "gainDb": -2.1,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 14,
+      "step": 11,
+      "name": "羽毛放下，尾尖轻触",
+      "seconds": 11.4,
+      "at": 1643,
+      "tail": "right",
+      "mix": {
+        "wet": 0.33,
+        "spread": 0.78,
+        "gainDb": -2.1,
+        "ramp": 3.306
+      }
+    },
+    {
+      "chapter": 14,
+      "step": 12,
+      "name": "回眸",
+      "seconds": 1.6,
+      "at": 1654.4,
+      "turn": "home"
+    },
+    {
+      "chapter": 15,
+      "step": 1,
+      "name": "放松耳边的羽毛",
+      "seconds": 12,
+      "at": 1656,
+      "left": "feather",
+      "right": "feather",
+      "mix": {
+        "wet": 0.17,
+        "spread": 0.9,
+        "gainDb": -1.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 15,
+      "step": 2,
+      "name": "右边换一支软刷",
+      "seconds": 13,
+      "at": 1668,
+      "left": "feather",
+      "right": "brush",
+      "mix": {
+        "wet": 0.16,
+        "spread": 0.85,
+        "gainDb": -1.7,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 15,
+      "step": 3,
+      "name": "轮到左侧刷毛",
+      "seconds": 11,
+      "at": 1681,
+      "left": "brush",
+      "right": "feather",
+      "mix": {
+        "wet": 0.2,
+        "spread": 0.87,
+        "gainDb": -1.7,
+        "ramp": 3.19
+      }
+    },
+    {
+      "chapter": 15,
+      "step": 4,
+      "name": "慢慢靠近",
+      "seconds": 12,
+      "at": 1692,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.16,
+        "spread": 0.81,
+        "gainDb": -1.7,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 15,
+      "step": 5,
+      "name": "刷过上下缘",
+      "seconds": 13,
+      "at": 1704,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.21,
+        "spread": 0.82,
+        "gainDb": -2.2,
+        "ramp": 3.6
+      }
+    },
+    {
+      "chapter": 15,
+      "step": 6,
+      "name": "把声音放轻",
+      "seconds": 12,
+      "at": 1717,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.25,
+        "spread": 0.72,
+        "gainDb": -2.6,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 15,
+      "step": 7,
+      "name": "沿着耳垂",
+      "seconds": 12,
+      "at": 1729,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.27,
+        "spread": 0.72,
+        "gainDb": -3.1,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 15,
+      "step": 8,
+      "name": "再慢一些",
+      "seconds": 12,
+      "at": 1741,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.29,
+        "spread": 0.67,
+        "gainDb": -3.9,
+        "ramp": 3.48
+      }
+    },
+    {
+      "chapter": 15,
+      "step": 9,
+      "name": "晚安",
+      "seconds": 11,
+      "at": 1753,
+      "left": "brush",
+      "right": "brush",
+      "mix": {
+        "wet": 0.31,
+        "spread": 0.66,
+        "gainDb": -5.5,
+        "ramp": 3.19
+      }
+    }
+  ]
+}

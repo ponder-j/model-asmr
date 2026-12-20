@@ -1,0 +1,2480 @@
+{
+ "brush": {
+  "takes": [
+   {
+    "id": "brush",
+    "name": "化妆刷",
+    "technique": "sweep",
+    "label": "轻扫",
+    "file": "01-化妆刷-轻扫.mp3",
+    "main": true,
+    "start": "00:00",
+    "lufs": -32.2,
+    "peakdb": -12.0,
+    "max100": -29.2,
+    "profile": [
+     -15.8,
+     -7.7,
+     -3.3,
+     -5.2,
+     25.8,
+     15.1,
+     -38.1
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -4.5,
+   -4.5,
+   -5.8,
+   -12.1,
+   18.1,
+   6.4,
+   -31.6
+  ],
+  "current": [
+   -15.7,
+   -7.7,
+   -3.3,
+   -5.2,
+   25.7,
+   14.9,
+   -37.9
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 6.5,
+  "afterDb": 0.96,
+  "priorFile": "旧版/brush.mp3"
+ },
+ "feather": {
+  "takes": [
+   {
+    "id": "feather",
+    "name": "羽毛",
+    "technique": "sweep",
+    "label": "轻扫",
+    "file": "02-羽毛-轻扫.mp3",
+    "main": true,
+    "start": "00:08",
+    "lufs": -31.98,
+    "peakdb": -12.5,
+    "max100": -25.1,
+    "profile": [
+     -1.9,
+     -7.8,
+     -18.3,
+     -30.2,
+     19.8,
+     11.4,
+     -32.3
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -8.2,
+   -6.0,
+   -4.7,
+   -6.3,
+   22.5,
+   9.1,
+   -34.5
+  ],
+  "current": [
+   -1.9,
+   -7.7,
+   -18.2,
+   -30.1,
+   19.9,
+   12.5,
+   -32.4
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 16.45,
+  "afterDb": 2.92,
+  "priorFile": "旧版/feather.mp3"
+ },
+ "swab": {
+  "takes": [
+   {
+    "id": "swab",
+    "name": "棉签",
+    "technique": "circle",
+    "label": "打圈",
+    "file": "05-棉签-打圈.mp3",
+    "main": true,
+    "start": "00:32",
+    "lufs": -32.2,
+    "peakdb": -10.1,
+    "max100": -27.1,
+    "profile": [
+     -6.0,
+     -3.3,
+     -5.7,
+     -11.3,
+     25.3,
+     13.3,
+     -35.5
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -3.1,
+   -4.7,
+   -8.0,
+   -15.8,
+   17.0,
+   8.2,
+   -31.3
+  ],
+  "current": [
+   -5.9,
+   -3.3,
+   -5.8,
+   -11.2,
+   24.7,
+   13.5,
+   -35.5
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 3.4,
+  "afterDb": 2.26,
+  "priorFile": "旧版/swab.mp3"
+ },
+ "sponge": {
+  "takes": [
+   {
+    "id": "sponge",
+    "name": "海绵球",
+    "technique": "press",
+    "label": "贴麦",
+    "file": "08-海绵球-贴麦.mp3",
+    "main": true,
+    "start": "00:56",
+    "lufs": -32.69,
+    "peakdb": -10.9,
+    "max100": -28.8,
+    "profile": [
+     -3.9,
+     -5.8,
+     -6.4,
+     -12.9,
+     24.1,
+     11.1,
+     -34.8
+    ],
+    "duration": 16
+   },
+   {
+    "id": "sponge",
+    "name": "海绵球",
+    "technique": "squeeze",
+    "label": "挤压",
+    "file": "08-海绵球-挤压.mp3",
+    "main": false,
+    "start": "00:56",
+    "lufs": -32.74,
+    "peakdb": -16.0,
+    "max100": -29.6,
+    "profile": [
+     -4.4,
+     -5.9,
+     -5.6,
+     -11.7,
+     19.4,
+     7.9,
+     -35.1
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -2.6,
+   -5.6,
+   -8.8,
+   -16.9,
+   20.8,
+   8.0,
+   -31.1
+  ],
+  "current": [
+   -3.9,
+   -5.8,
+   -6.4,
+   -12.9,
+   24.0,
+   12.2,
+   -34.7
+  ],
+  "referenceIndex": 1,
+  "beforeDb": 2.2,
+  "afterDb": 0.98,
+  "priorFile": "旧版/sponge.mp3"
+ },
+ "wood": {
+  "takes": [
+   {
+    "id": "wood",
+    "name": "小木槌",
+    "technique": "tap",
+    "label": "轻叩",
+    "file": "16-小木槌-轻叩.mp3",
+    "main": true,
+    "start": "02:00",
+    "lufs": -33.14,
+    "peakdb": -10.6,
+    "max100": -29.9,
+    "profile": [
+     -8.5,
+     -3.4,
+     -3.4,
+     -14.3,
+     26.4,
+     36.2,
+     -37.1
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -8.5,
+   -2.3,
+   -4.4,
+   -16.9,
+   30.5,
+   38.5,
+   -34.7
+  ],
+  "current": [
+   -8.5,
+   -3.4,
+   -3.3,
+   -14.3,
+   26.4,
+   36.8,
+   -37.1
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 4.32,
+  "afterDb": 3.38,
+  "priorFile": "旧版/wood.mp3"
+ },
+ "glass": {
+  "takes": [
+   {
+    "id": "glass",
+    "name": "水晶棒",
+    "technique": "tap",
+    "label": "轻叩",
+    "file": "19-水晶棒-轻叩.mp3",
+    "main": true,
+    "start": "02:24",
+    "lufs": -32.99,
+    "peakdb": -11.1,
+    "max100": -29.0,
+    "profile": [
+     -6.1,
+     -9.4,
+     -7.0,
+     -3.7,
+     29.8,
+     39.1,
+     -41.5
+    ],
+    "duration": 16
+   },
+   {
+    "id": "glass",
+    "name": "水晶棒",
+    "technique": "circle",
+    "label": "打圈",
+    "file": "19-水晶棒-打圈.mp3",
+    "main": false,
+    "start": "02:24",
+    "lufs": -33.02,
+    "peakdb": -11.6,
+    "max100": -30.0,
+    "profile": [
+     -4.4,
+     -4.7,
+     -6.6,
+     -9.2,
+     23.5,
+     7.0,
+     -36.0
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -8.8,
+   -3.9,
+   -3.0,
+   -15.6,
+   29.9,
+   35.9,
+   -35.5
+  ],
+  "current": [
+   -6.3,
+   -9.6,
+   -7.0,
+   -3.5,
+   29.5,
+   41.7,
+   -41.1
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 7.36,
+  "afterDb": 1.91,
+  "priorFile": "旧版/glass.mp3"
+ },
+ "tail": {
+  "takes": [
+   {
+    "id": "tail",
+    "name": "鲸尾",
+    "technique": "sweep",
+    "label": "轻扫",
+    "file": "38-鲸尾-轻扫.mp3",
+    "main": true,
+    "start": "04:56",
+    "lufs": -32.76,
+    "peakdb": -15.0,
+    "max100": -29.6,
+    "profile": [
+     -4.0,
+     -8.3,
+     -6.6,
+     -9.9,
+     21.3,
+     13.8,
+     -36.4
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -3.7,
+   -4.4,
+   -7.2,
+   -16.6,
+   19.3,
+   12.2,
+   -30.8
+  ],
+  "current": [
+   -4.0,
+   -8.3,
+   -6.6,
+   -9.9,
+   20.5,
+   14.5,
+   -35.6
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 3.65,
+  "afterDb": 0.87,
+  "priorFile": "旧版/tail.mp3"
+ },
+ "goose": {
+  "takes": [
+   {
+    "id": "goose",
+    "name": "鹅毛棒",
+    "technique": "sweep",
+    "label": "轻扫",
+    "file": "03-鹅毛棒-轻扫.mp3",
+    "main": true,
+    "start": "00:16",
+    "lufs": -32.06,
+    "peakdb": -10.2,
+    "max100": -28.7,
+    "profile": [
+     -4.2,
+     -3.9,
+     -6.7,
+     -15.5,
+     23.5,
+     10.0,
+     -34.4
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -7.3,
+   -5.7,
+   -4.7,
+   -7.0,
+   24.0,
+   8.9,
+   -33.9
+  ],
+  "current": [
+   -4.2,
+   -3.9,
+   -6.7,
+   -15.5,
+   23.5,
+   10.3,
+   -34.4
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 3.96,
+  "afterDb": 0.91,
+  "priorFile": "旧版/goose.mp3"
+ },
+ "lash": {
+  "takes": [
+   {
+    "id": "lash",
+    "name": "睫毛刷",
+    "technique": "circle",
+    "label": "打圈",
+    "file": "06-睫毛刷-打圈.mp3",
+    "main": true,
+    "start": "00:40",
+    "lufs": -33.9,
+    "peakdb": -8.2,
+    "max100": -29.8,
+    "profile": [
+     -11.9,
+     -6.7,
+     -3.7,
+     -5.8,
+     30.2,
+     12.9,
+     -38.9
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -3.9,
+   -4.2,
+   -7.0,
+   -13.1,
+   18.0,
+   7.5,
+   -32.5
+  ],
+  "current": [
+   -11.6,
+   -6.6,
+   -3.7,
+   -5.9,
+   30.3,
+   12.9,
+   -39.0
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 3.05,
+  "afterDb": 3.97,
+  "priorFile": "旧版/lash.mp3"
+ },
+ "snow": {
+  "takes": [
+   {
+    "id": "snow",
+    "name": "雪绒球",
+    "technique": "sweep",
+    "label": "轻扫",
+    "file": "04-雪绒球-轻扫.mp3",
+    "main": true,
+    "start": "00:24",
+    "lufs": -31.89,
+    "peakdb": -14.1,
+    "max100": -28.8,
+    "profile": [
+     -4.6,
+     -3.1,
+     -6.8,
+     -16.2,
+     20.4,
+     12.9,
+     -34.6
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -3.7,
+   -4.7,
+   -6.6,
+   -14.4,
+   18.0,
+   6.0,
+   -31.0
+  ],
+  "current": [
+   -4.7,
+   -3.1,
+   -6.8,
+   -16.1,
+   18.1,
+   13.2,
+   -34.7
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 1.62,
+  "afterDb": 0.98,
+  "priorFile": "旧版/snow.mp3"
+ },
+ "red": {
+  "takes": [
+   {
+    "id": "red",
+    "name": "红绵绵",
+    "technique": "squeeze",
+    "label": "挤压",
+    "file": "10-红绵绵-挤压.mp3",
+    "main": true,
+    "start": "01:12",
+    "lufs": -33.57,
+    "peakdb": -16.3,
+    "max100": -28.7,
+    "profile": [
+     -2.0,
+     -7.8,
+     -17.4,
+     -29.4,
+     17.2,
+     8.2,
+     -33.5
+    ],
+    "duration": 16
+   },
+   {
+    "id": "red",
+    "name": "红绵绵",
+    "technique": "sweep",
+    "label": "轻扫",
+    "file": "10-红绵绵-轻扫.mp3",
+    "main": false,
+    "start": "01:12",
+    "lufs": -32.46,
+    "peakdb": -14.7,
+    "max100": -27.3,
+    "profile": [
+     -1.9,
+     -7.6,
+     -17.6,
+     -29.9,
+     17.9,
+     8.5,
+     -32.6
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -3.7,
+   -4.8,
+   -6.5,
+   -13.9,
+   22.0,
+   6.8,
+   -32.6
+  ],
+  "current": [
+   -2.0,
+   -7.8,
+   -17.4,
+   -29.4,
+   17.1,
+   8.4,
+   -33.4
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 10.54,
+  "afterDb": 1.11,
+  "priorFile": "旧版/red.mp3"
+ },
+ "wipe": {
+  "takes": [
+   {
+    "id": "wipe",
+    "name": "海绵擦",
+    "technique": "sweep",
+    "label": "轻扫",
+    "file": "11-海绵擦-轻扫.mp3",
+    "main": true,
+    "start": "01:20",
+    "lufs": -32.83,
+    "peakdb": -11.7,
+    "max100": -29.2,
+    "profile": [
+     -8.3,
+     -5.6,
+     -4.4,
+     -7.0,
+     25.5,
+     17.0,
+     -37.2
+    ],
+    "duration": 16
+   },
+   {
+    "id": "wipe",
+    "name": "海绵擦",
+    "technique": "squeeze",
+    "label": "挤压",
+    "file": "11-海绵擦-挤压.mp3",
+    "main": false,
+    "start": "01:20",
+    "lufs": -32.87,
+    "peakdb": -14.2,
+    "max100": -27.3,
+    "profile": [
+     -3.3,
+     -8.4,
+     -7.3,
+     -11.5,
+     20.9,
+     8.7,
+     -34.9
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -3.8,
+   -4.5,
+   -6.6,
+   -15.2,
+   18.9,
+   6.6,
+   -31.0
+  ],
+  "current": [
+   -8.3,
+   -5.6,
+   -4.4,
+   -7.0,
+   25.5,
+   17.1,
+   -37.2
+  ],
+  "referenceIndex": 1,
+  "beforeDb": 11.0,
+  "afterDb": 14.42,
+  "priorFile": "旧版/wipe.mp3"
+ },
+ "pin": {
+  "takes": [
+   {
+    "id": "pin",
+    "name": "海绵针",
+    "technique": "pierce",
+    "label": "戳刺",
+    "file": "12-海绵针-戳刺.mp3",
+    "main": true,
+    "start": "01:28",
+    "lufs": -32.11,
+    "peakdb": -9.8,
+    "max100": -27.2,
+    "profile": [
+     -12.6,
+     -3.4,
+     -3.2,
+     -12.3,
+     24.6,
+     31.6,
+     -35.6
+    ],
+    "duration": 16
+   },
+   {
+    "id": "pin",
+    "name": "海绵针",
+    "technique": "press",
+    "label": "贴麦",
+    "file": "12-海绵针-贴麦.mp3",
+    "main": false,
+    "start": "01:28",
+    "lufs": -31.9,
+    "peakdb": -13.1,
+    "max100": -28.7,
+    "profile": [
+     -3.8,
+     -4.8,
+     -6.3,
+     -13.8,
+     20.4,
+     8.0,
+     -34.2
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -7.2,
+   -5.2,
+   -3.0,
+   -10.8,
+   19.3,
+   11.7,
+   -33.8
+  ],
+  "current": [
+   -12.5,
+   -3.5,
+   -3.2,
+   -12.3,
+   24.3,
+   32.3,
+   -35.8
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 2.49,
+  "afterDb": 1.61,
+  "priorFile": "旧版/pin.mp3"
+ },
+ "heart": {
+  "takes": [
+   {
+    "id": "heart",
+    "name": "海绵心",
+    "technique": "squeeze",
+    "label": "挤压",
+    "file": "09-海绵心-挤压.mp3",
+    "main": true,
+    "start": "01:04",
+    "lufs": -32.16,
+    "peakdb": -12.2,
+    "max100": -25.6,
+    "profile": [
+     -3.2,
+     -4.1,
+     -10.0,
+     -14.0,
+     21.6,
+     18.1,
+     -34.3
+    ],
+    "duration": 16
+   },
+   {
+    "id": "heart",
+    "name": "海绵心",
+    "technique": "press",
+    "label": "贴麦",
+    "file": "09-海绵心-贴麦.mp3",
+    "main": false,
+    "start": "01:04",
+    "lufs": -31.96,
+    "peakdb": -10.5,
+    "max100": -24.9,
+    "profile": [
+     -3.0,
+     -4.2,
+     -10.7,
+     -15.1,
+     23.6,
+     16.4,
+     -34.1
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -3.5,
+   -5.0,
+   -6.8,
+   -14.4,
+   19.9,
+   6.7,
+   -32.2
+  ],
+  "current": [
+   -3.2,
+   -4.2,
+   -10.0,
+   -14.0,
+   21.6,
+   17.6,
+   -34.3
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 3.53,
+  "afterDb": 2.32,
+  "priorFile": "旧版/heart.mp3"
+ },
+ "spikes": {
+  "takes": [
+   {
+    "id": "spikes",
+    "name": "刺刺球",
+    "technique": "circle",
+    "label": "打圈",
+    "file": "13-刺刺球-打圈.mp3",
+    "main": true,
+    "start": "01:36",
+    "lufs": -31.94,
+    "peakdb": -14.2,
+    "max100": -28.8,
+    "profile": [
+     -2.9,
+     -3.8,
+     -11.1,
+     -23.2,
+     19.0,
+     5.4,
+     -33.3
+    ],
+    "duration": 16
+   },
+   {
+    "id": "spikes",
+    "name": "刺刺球",
+    "technique": "squeeze",
+    "label": "挤压",
+    "file": "13-刺刺球-挤压.mp3",
+    "main": false,
+    "start": "01:36",
+    "lufs": -31.4,
+    "peakdb": -14.6,
+    "max100": -26.4,
+    "profile": [
+     -3.0,
+     -3.9,
+     -10.4,
+     -22.2,
+     18.1,
+     7.3,
+     -32.7
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -3.4,
+   -4.5,
+   -7.4,
+   -16.3,
+   22.3,
+   5.7,
+   -31.1
+  ],
+  "current": [
+   -2.9,
+   -3.8,
+   -11.2,
+   -23.2,
+   19.0,
+   5.3,
+   -33.3
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 5.01,
+  "afterDb": 1.25,
+  "priorFile": "旧版/spikes.mp3"
+ },
+ "palms": {
+  "takes": [
+   {
+    "id": "palms",
+    "name": "搓手",
+    "technique": "rub",
+    "label": "搓动",
+    "file": "14-搓手-搓动.mp3",
+    "main": true,
+    "start": "01:44",
+    "lufs": -32.17,
+    "peakdb": -15.3,
+    "max100": -27.6,
+    "profile": [
+     -2.1,
+     -8.0,
+     -13.1,
+     -16.6,
+     17.6,
+     15.4,
+     -33.3
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -5.1,
+   -3.8,
+   -5.3,
+   -13.4,
+   19.8,
+   8.0,
+   -33.8
+  ],
+  "current": [
+   -2.1,
+   -8.0,
+   -13.1,
+   -16.6,
+   17.5,
+   15.7,
+   -33.2
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 10.1,
+  "afterDb": 5.43,
+  "priorFile": "旧版/palms.mp3"
+ },
+ "cover": {
+  "takes": [
+   {
+    "id": "cover",
+    "name": "捂耳",
+    "technique": "press",
+    "label": "贴麦",
+    "file": "15-捂耳-贴麦.mp3",
+    "main": true,
+    "start": "01:52",
+    "lufs": -34.78,
+    "peakdb": -11.1,
+    "max100": -25.1,
+    "profile": [
+     -3.2,
+     -10.2,
+     -19.9,
+     -29.3,
+     22.4,
+     15.9,
+     -33.5
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -1.9,
+   -6.6,
+   -12.4,
+   -21.4,
+   21.0,
+   9.0,
+   -30.1
+  ],
+  "current": [
+   -3.1,
+   -10.1,
+   -19.8,
+   -29.3,
+   22.5,
+   14.3,
+   -33.6
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 5.33,
+  "afterDb": 3.99,
+  "priorFile": "旧版/cover.mp3"
+ },
+ "cone": {
+  "takes": [
+   {
+    "id": "cone",
+    "name": "松塔",
+    "technique": "scrape",
+    "label": "刮擦",
+    "file": "21-松塔-刮擦.mp3",
+    "main": true,
+    "start": "02:40",
+    "lufs": -32.83,
+    "peakdb": -11.6,
+    "max100": -33.6,
+    "profile": [
+     -18.3,
+     -11.3,
+     -4.5,
+     -2.9,
+     26.8,
+     15.9,
+     -39.8
+    ],
+    "duration": 16
+   },
+   {
+    "id": "cone",
+    "name": "松塔",
+    "technique": "tap",
+    "label": "轻叩",
+    "file": "21-松塔-轻叩.mp3",
+    "main": false,
+    "start": "02:40",
+    "lufs": -33.17,
+    "peakdb": -11.6,
+    "max100": -25.3,
+    "profile": [
+     -3.5,
+     -5.3,
+     -6.6,
+     -13.5,
+     26.2,
+     31.9,
+     -37.9
+    ],
+    "duration": 16
+   },
+   {
+    "id": "cone",
+    "name": "松塔",
+    "technique": "sweep",
+    "label": "轻扫",
+    "file": "21-松塔-轻扫.mp3",
+    "main": false,
+    "start": "02:40",
+    "lufs": -33.34,
+    "peakdb": -15.3,
+    "max100": -31.3,
+    "profile": [
+     -4.0,
+     -5.0,
+     -6.1,
+     -13.0,
+     20.8,
+     6.2,
+     -35.9
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -5.2,
+   -4.9,
+   -4.5,
+   -12.3,
+   23.8,
+   6.5,
+   -33.0
+  ],
+  "current": [
+   -18.4,
+   -11.4,
+   -4.6,
+   -2.9,
+   26.6,
+   15.9,
+   -39.6
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 12.89,
+  "afterDb": 4.62,
+  "priorFile": "旧版/cone.mp3"
+ },
+ "tape": {
+  "takes": [
+   {
+    "id": "tape",
+    "name": "宽胶带",
+    "technique": "peel",
+    "label": "剥离",
+    "file": "23-宽胶带-剥离.mp3",
+    "main": true,
+    "start": "02:56",
+    "lufs": -31.73,
+    "peakdb": -12.5,
+    "max100": -30.6,
+    "profile": [
+     -8.9,
+     -6.4,
+     -3.7,
+     -6.8,
+     26.6,
+     29.1,
+     -39.4
+    ],
+    "duration": 16
+   },
+   {
+    "id": "tape",
+    "name": "宽胶带",
+    "technique": "crush",
+    "label": "揉捏",
+    "file": "23-宽胶带-揉捏.mp3",
+    "main": false,
+    "start": "02:56",
+    "lufs": -32.52,
+    "peakdb": -12.4,
+    "max100": -30.5,
+    "profile": [
+     -14.0,
+     -8.3,
+     -2.0,
+     -6.7,
+     23.8,
+     13.6,
+     -37.5
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -14.8,
+   -9.1,
+   -2.1,
+   -6.1,
+   25.7,
+   20.3,
+   -34.5
+  ],
+  "current": [
+   -8.8,
+   -6.4,
+   -3.7,
+   -6.9,
+   24.4,
+   29.8,
+   -39.6
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 2.84,
+  "afterDb": 0.98,
+  "priorFile": "旧版/tape.mp3"
+ },
+ "sand": {
+  "takes": [
+   {
+    "id": "sand",
+    "name": "沙包",
+    "technique": "squeeze",
+    "label": "挤压",
+    "file": "26-沙包-挤压.mp3",
+    "main": true,
+    "start": "03:20",
+    "lufs": -33.34,
+    "peakdb": -16.7,
+    "max100": -31.1,
+    "profile": [
+     -4.2,
+     -8.8,
+     -6.4,
+     -8.5,
+     19.5,
+     9.3,
+     -36.5
+    ],
+    "duration": 16
+   },
+   {
+    "id": "sand",
+    "name": "沙包",
+    "technique": "shake",
+    "label": "摇晃",
+    "file": "26-沙包-摇晃.mp3",
+    "main": false,
+    "start": "03:20",
+    "lufs": -32.88,
+    "peakdb": -15.6,
+    "max100": -29.9,
+    "profile": [
+     -4.3,
+     -8.9,
+     -6.4,
+     -8.0,
+     20.1,
+     5.6,
+     -36.2
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -6.8,
+   -6.4,
+   -4.9,
+   -6.1,
+   21.2,
+   4.5,
+   -35.4
+  ],
+  "current": [
+   -4.1,
+   -8.8,
+   -6.4,
+   -8.6,
+   19.6,
+   9.4,
+   -36.6
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 5.39,
+  "afterDb": 3.64,
+  "priorFile": "旧版/sand.mp3"
+ },
+ "sachet": {
+  "takes": [
+   {
+    "id": "sachet",
+    "name": "香包",
+    "technique": "squeeze",
+    "label": "挤压",
+    "file": "27-香包-挤压.mp3",
+    "main": true,
+    "start": "03:28",
+    "lufs": -33.51,
+    "peakdb": -14.3,
+    "max100": -33.7,
+    "profile": [
+     -14.9,
+     -8.9,
+     -3.8,
+     -4.6,
+     24.4,
+     14.3,
+     -39.3
+    ],
+    "duration": 16
+   },
+   {
+    "id": "sachet",
+    "name": "香包",
+    "technique": "shake",
+    "label": "摇晃",
+    "file": "27-香包-摇晃.mp3",
+    "main": false,
+    "start": "03:28",
+    "lufs": -33.71,
+    "peakdb": -13.2,
+    "max100": -33.0,
+    "profile": [
+     -14.4,
+     -9.4,
+     -4.1,
+     -4.2,
+     26.0,
+     9.0,
+     -39.5
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -5.7,
+   -5.4,
+   -4.6,
+   -9.4,
+   22.4,
+   3.8,
+   -35.5
+  ],
+  "current": [
+   -14.8,
+   -8.9,
+   -3.8,
+   -4.6,
+   24.5,
+   14.3,
+   -39.4
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 7.62,
+  "afterDb": 6.63,
+  "priorFile": "旧版/sachet.mp3"
+ },
+ "cards": {
+  "takes": [
+   {
+    "id": "cards",
+    "name": "卡牌",
+    "technique": "riffle",
+    "label": "拨牌",
+    "file": "22-卡牌-拨牌.mp3",
+    "main": true,
+    "start": "02:48",
+    "lufs": -32.0,
+    "peakdb": -7.1,
+    "max100": -27.4,
+    "profile": [
+     -7.0,
+     -2.6,
+     -6.5,
+     -9.6,
+     28.2,
+     26.1,
+     -35.8
+    ],
+    "duration": 16
+   },
+   {
+    "id": "cards",
+    "name": "卡牌",
+    "technique": "tap",
+    "label": "轻叩",
+    "file": "22-卡牌-轻叩.mp3",
+    "main": false,
+    "start": "02:48",
+    "lufs": -32.54,
+    "peakdb": -7.6,
+    "max100": -25.1,
+    "profile": [
+     -8.5,
+     -4.5,
+     -3.9,
+     -9.1,
+     31.3,
+     32.5,
+     -39.4
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -9.4,
+   -4.5,
+   -3.5,
+   -9.2,
+   27.7,
+   13.5,
+   -34.6
+  ],
+  "current": [
+   -7.0,
+   -2.6,
+   -6.6,
+   -9.6,
+   28.1,
+   26.2,
+   -35.8
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 5.77,
+  "afterDb": 4.69,
+  "priorFile": "旧版/cards.mp3"
+ },
+ "tube": {
+  "takes": [
+   {
+    "id": "tube",
+    "name": "伸缩管",
+    "technique": "extend",
+    "label": "拉伸",
+    "file": "24-伸缩管-拉伸.mp3",
+    "main": true,
+    "start": "03:04",
+    "lufs": -31.91,
+    "peakdb": -10.0,
+    "max100": -30.9,
+    "profile": [
+     -19.3,
+     -10.3,
+     -3.2,
+     -3.7,
+     26.8,
+     23.7,
+     -38.0
+    ],
+    "duration": 16
+   },
+   {
+    "id": "tube",
+    "name": "伸缩管",
+    "technique": "shake",
+    "label": "摇晃",
+    "file": "24-伸缩管-摇晃.mp3",
+    "main": false,
+    "start": "03:04",
+    "lufs": -33.07,
+    "peakdb": -11.1,
+    "max100": -27.8,
+    "profile": [
+     -10.4,
+     -1.8,
+     -4.8,
+     -16.5,
+     24.5,
+     16.3,
+     -35.7
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -12.0,
+   -2.4,
+   -4.0,
+   -15.9,
+   24.3,
+   24.3,
+   -33.0
+  ],
+  "current": [
+   -19.2,
+   -10.3,
+   -3.2,
+   -3.7,
+   25.7,
+   24.4,
+   -38.3
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 11.39,
+  "afterDb": 4.54,
+  "priorFile": "旧版/tube.mp3"
+ },
+ "ridge": {
+  "takes": [
+   {
+    "id": "ridge",
+    "name": "刮刮板",
+    "technique": "scrape",
+    "label": "刮擦",
+    "file": "20-刮刮板-刮擦.mp3",
+    "main": true,
+    "start": "02:32",
+    "lufs": -32.01,
+    "peakdb": -11.4,
+    "max100": -30.9,
+    "profile": [
+     -8.7,
+     -1.0,
+     -6.0,
+     -16.2,
+     23.3,
+     25.2,
+     -34.6
+    ],
+    "duration": 16
+   },
+   {
+    "id": "ridge",
+    "name": "刮刮板",
+    "technique": "tap",
+    "label": "轻叩",
+    "file": "20-刮刮板-轻叩.mp3",
+    "main": false,
+    "start": "02:32",
+    "lufs": -32.47,
+    "peakdb": -9.8,
+    "max100": -26.1,
+    "profile": [
+     -4.3,
+     -5.5,
+     -5.6,
+     -11.3,
+     27.1,
+     33.5,
+     -37.3
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -5.8,
+   -5.6,
+   -3.8,
+   -10.1,
+   22.2,
+   6.1,
+   -33.5
+  ],
+  "current": [
+   -8.7,
+   -1.0,
+   -6.0,
+   -16.3,
+   23.3,
+   25.4,
+   -34.6
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 4.78,
+  "afterDb": 3.48,
+  "priorFile": "旧版/ridge.mp3"
+ },
+ "crinkle": {
+  "takes": [
+   {
+    "id": "crinkle",
+    "name": "响纸球",
+    "technique": "crush",
+    "label": "揉捏",
+    "file": "25-响纸球-揉捏.mp3",
+    "main": true,
+    "start": "03:12",
+    "lufs": -33.45,
+    "peakdb": -10.4,
+    "max100": -30.6,
+    "profile": [
+     -5.5,
+     -4.8,
+     -6.0,
+     -8.5,
+     26.7,
+     18.4,
+     -37.1
+    ],
+    "duration": 16
+   },
+   {
+    "id": "crinkle",
+    "name": "响纸球",
+    "technique": "squeeze",
+    "label": "挤压",
+    "file": "25-响纸球-挤压.mp3",
+    "main": false,
+    "start": "03:12",
+    "lufs": -33.28,
+    "peakdb": -8.6,
+    "max100": -28.0,
+    "profile": [
+     -5.6,
+     -4.9,
+     -6.1,
+     -8.2,
+     27.9,
+     20.4,
+     -37.1
+    ],
+    "duration": 16
+   },
+   {
+    "id": "crinkle",
+    "name": "响纸球",
+    "technique": "tap",
+    "label": "轻叩",
+    "file": "25-响纸球-轻叩.mp3",
+    "main": false,
+    "start": "03:12",
+    "lufs": -35.17,
+    "peakdb": -8.6,
+    "max100": -29.1,
+    "profile": [
+     -2.3,
+     -4.7,
+     -12.6,
+     -22.7,
+     30.2,
+     39.0,
+     -38.8
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -14.6,
+   -7.5,
+   -2.5,
+   -6.2,
+   26.8,
+   16.0,
+   -35.0
+  ],
+  "current": [
+   -5.6,
+   -4.8,
+   -5.9,
+   -8.5,
+   26.6,
+   18.4,
+   -37.1
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 7.82,
+  "afterDb": 5.82,
+  "priorFile": "旧版/crinkle.mp3"
+ },
+ "spoon": {
+  "takes": [
+   {
+    "id": "spoon",
+    "name": "木勺",
+    "technique": "tap",
+    "label": "轻叩",
+    "file": "17-木勺-轻叩.mp3",
+    "main": true,
+    "start": "02:08",
+    "lufs": -33.42,
+    "peakdb": -10.1,
+    "max100": -27.4,
+    "profile": [
+     -2.0,
+     -4.7,
+     -13.4,
+     -24.5,
+     26.5,
+     34.7,
+     -36.6
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -9.8,
+   -3.2,
+   -3.1,
+   -15.3,
+   32.2,
+   40.1,
+   -37.9
+  ],
+  "current": [
+   -2.0,
+   -4.8,
+   -13.3,
+   -24.3,
+   26.6,
+   35.2,
+   -36.7
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 6.54,
+  "afterDb": 2.22,
+  "priorFile": "旧版/spoon.mp3"
+ },
+ "straw": {
+  "takes": [
+   {
+    "id": "straw",
+    "name": "麦杆",
+    "technique": "pinch",
+    "label": "捏单根",
+    "file": "07-麦杆-捏单根.mp3",
+    "main": true,
+    "start": "00:48",
+    "lufs": -32.85,
+    "peakdb": -9.7,
+    "max100": -28.1,
+    "profile": [
+     -13.4,
+     -10.7,
+     -6.5,
+     -2.3,
+     29.7,
+     31.0,
+     -40.0
+    ],
+    "duration": 16
+   },
+   {
+    "id": "straw",
+    "name": "麦杆",
+    "technique": "twist",
+    "label": "拧一束",
+    "file": "07-麦杆-拧一束.mp3",
+    "main": false,
+    "start": "00:48",
+    "lufs": -32.73,
+    "peakdb": -11.3,
+    "max100": -31.2,
+    "profile": [
+     -14.6,
+     -11.0,
+     -6.4,
+     -2.3,
+     27.9,
+     21.4,
+     -40.4
+    ],
+    "duration": 16
+   },
+   {
+    "id": "straw",
+    "name": "麦杆",
+    "technique": "circle",
+    "label": "打圈",
+    "file": "07-麦杆-打圈.mp3",
+    "main": false,
+    "start": "00:48",
+    "lufs": -32.32,
+    "peakdb": -16.5,
+    "max100": -30.6,
+    "profile": [
+     -3.6,
+     -4.5,
+     -7.3,
+     -14.6,
+     17.6,
+     7.9,
+     -34.4
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -3.6,
+   -4.5,
+   -7.2,
+   -14.5,
+   17.3,
+   8.0,
+   -30.6
+  ],
+  "current": [
+   -13.7,
+   -11.0,
+   -6.5,
+   -2.3,
+   29.6,
+   31.2,
+   -40.0
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 8.18,
+  "afterDb": 1.89,
+  "priorFile": "旧版/straw.mp3"
+ },
+ "stick": {
+  "takes": [
+   {
+    "id": "stick",
+    "name": "雪糕棍",
+    "technique": "rake",
+    "label": "拨片",
+    "file": "18-雪糕棍-拨片.mp3",
+    "main": true,
+    "start": "02:16",
+    "lufs": -33.1,
+    "peakdb": -12.8,
+    "max100": -33.8,
+    "profile": [
+     -11.7,
+     -5.5,
+     -4.0,
+     -5.6,
+     25.6,
+     12.6,
+     -38.3
+    ],
+    "duration": 16
+   },
+   {
+    "id": "stick",
+    "name": "雪糕棍",
+    "technique": "tap",
+    "label": "轻叩",
+    "file": "18-雪糕棍-轻叩.mp3",
+    "main": false,
+    "start": "02:16",
+    "lufs": -32.86,
+    "peakdb": -8.0,
+    "max100": -26.8,
+    "profile": [
+     -10.0,
+     -3.4,
+     -3.0,
+     -13.4,
+     29.3,
+     37.9,
+     -37.3
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -11.3,
+   -4.1,
+   -2.2,
+   -13.9,
+   31.6,
+   38.8,
+   -36.5
+  ],
+  "current": [
+   -11.8,
+   -5.6,
+   -4.0,
+   -5.6,
+   25.7,
+   12.5,
+   -38.5
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 5.63,
+  "afterDb": 4.52,
+  "priorFile": "旧版/stick.mp3"
+ },
+ "soup": {
+  "takes": [
+   {
+    "id": "soup",
+    "name": "木头汤",
+    "technique": "stir",
+    "label": "搅拌",
+    "file": "28-木头汤-搅拌.mp3",
+    "main": true,
+    "start": "03:36",
+    "lufs": -32.36,
+    "peakdb": -12.7,
+    "max100": -31.1,
+    "profile": [
+     -17.1,
+     -9.8,
+     -3.0,
+     -4.5,
+     25.5,
+     23.4,
+     -38.0
+    ],
+    "duration": 16
+   },
+   {
+    "id": "soup",
+    "name": "木头汤",
+    "technique": "shake",
+    "label": "摇晃",
+    "file": "28-木头汤-摇晃.mp3",
+    "main": false,
+    "start": "03:36",
+    "lufs": -33.11,
+    "peakdb": -12.6,
+    "max100": -30.5,
+    "profile": [
+     -16.6,
+     -7.7,
+     -2.7,
+     -5.3,
+     26.0,
+     23.6,
+     -39.2
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -9.6,
+   -1.5,
+   -5.3,
+   -17.2,
+   23.0,
+   21.6,
+   -33.8
+  ],
+  "current": [
+   -17.0,
+   -9.7,
+   -2.9,
+   -4.6,
+   25.6,
+   23.2,
+   -38.2
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 9.33,
+  "afterDb": 2.75,
+  "priorFile": "旧版/soup.mp3"
+ },
+ "tofu": {
+  "takes": [
+   {
+    "id": "tofu",
+    "name": "水豆腐",
+    "technique": "shake",
+    "label": "摇晃",
+    "file": "29-水豆腐-摇晃.mp3",
+    "main": true,
+    "start": "03:44",
+    "lufs": -32.47,
+    "peakdb": -11.1,
+    "max100": -27.3,
+    "profile": [
+     -2.5,
+     -4.4,
+     -9.0,
+     -18.7,
+     23.0,
+     13.7,
+     -34.1
+    ],
+    "duration": 16
+   },
+   {
+    "id": "tofu",
+    "name": "水豆腐",
+    "technique": "squeeze",
+    "label": "挤压",
+    "file": "29-水豆腐-挤压.mp3",
+    "main": false,
+    "start": "03:44",
+    "lufs": -33.64,
+    "peakdb": -11.6,
+    "max100": -27.3,
+    "profile": [
+     -7.9,
+     -4.1,
+     -3.5,
+     -12.4,
+     25.1,
+     15.6,
+     -36.7
+    ],
+    "duration": 16
+   },
+   {
+    "id": "tofu",
+    "name": "水豆腐",
+    "technique": "press",
+    "label": "贴麦",
+    "file": "29-水豆腐-贴麦.mp3",
+    "main": false,
+    "start": "03:44",
+    "lufs": -32.13,
+    "peakdb": -11.7,
+    "max100": -26.8,
+    "profile": [
+     -4.6,
+     -3.2,
+     -7.0,
+     -17.5,
+     22.0,
+     11.0,
+     -34.1
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -4.6,
+   -4.6,
+   -5.5,
+   -12.2,
+   24.7,
+   9.8,
+   -32.4
+  ],
+  "current": [
+   -2.5,
+   -4.5,
+   -9.0,
+   -18.8,
+   22.6,
+   14.0,
+   -33.7
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 4.68,
+  "afterDb": 1.75,
+  "priorFile": "旧版/tofu.mp3"
+ },
+ "stream": {
+  "takes": [
+   {
+    "id": "stream",
+    "name": "流水线",
+    "technique": "pour",
+    "label": "倾倒",
+    "file": "31-流水线-倾倒.mp3",
+    "main": true,
+    "start": "04:00",
+    "lufs": -32.05,
+    "peakdb": -16.8,
+    "max100": -30.2,
+    "profile": [
+     -14.1,
+     -2.7,
+     -3.4,
+     -16.5,
+     17.8,
+     30.7,
+     -34.6
+    ],
+    "duration": 16
+   },
+   {
+    "id": "stream",
+    "name": "流水线",
+    "technique": "swirl",
+    "label": "回旋",
+    "file": "31-流水线-回旋.mp3",
+    "main": false,
+    "start": "04:00",
+    "lufs": -32.1,
+    "peakdb": -13.5,
+    "max100": -27.0,
+    "profile": [
+     -14.1,
+     -2.7,
+     -3.4,
+     -16.5,
+     21.8,
+     34.8,
+     -35.3
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -9.6,
+   -5.7,
+   -2.5,
+   -9.0,
+   22.7,
+   8.3,
+   -33.6
+  ],
+  "current": [
+   -14.2,
+   -2.8,
+   -3.3,
+   -16.4,
+   18.0,
+   30.8,
+   -34.8
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 16.84,
+  "afterDb": 14.5,
+  "priorFile": "旧版/stream.mp3"
+ },
+ "sakura": {
+  "takes": [
+   {
+    "id": "sakura",
+    "name": "樱花瓶",
+    "technique": "swirl",
+    "label": "回旋",
+    "file": "30-樱花瓶-回旋.mp3",
+    "main": true,
+    "start": "03:52",
+    "lufs": -32.79,
+    "peakdb": -16.9,
+    "max100": -26.8,
+    "profile": [
+     -3.7,
+     -2.4,
+     -13.7,
+     -27.4,
+     19.1,
+     31.3,
+     -36.0
+    ],
+    "duration": 16
+   },
+   {
+    "id": "sakura",
+    "name": "樱花瓶",
+    "technique": "shake",
+    "label": "摇晃",
+    "file": "30-樱花瓶-摇晃.mp3",
+    "main": false,
+    "start": "03:52",
+    "lufs": -33.14,
+    "peakdb": -16.9,
+    "max100": -26.6,
+    "profile": [
+     -3.6,
+     -2.5,
+     -13.9,
+     -27.6,
+     18.6,
+     34.6,
+     -35.5
+    ],
+    "duration": 16
+   },
+   {
+    "id": "sakura",
+    "name": "樱花瓶",
+    "technique": "tap",
+    "label": "轻叩",
+    "file": "30-樱花瓶-轻叩.mp3",
+    "main": false,
+    "start": "03:52",
+    "lufs": -32.41,
+    "peakdb": -9.3,
+    "max100": -25.7,
+    "profile": [
+     -4.8,
+     -5.0,
+     -4.8,
+     -12.1,
+     26.4,
+     31.0,
+     -35.9
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -12.2,
+   -4.2,
+   -2.2,
+   -12.1,
+   23.0,
+   15.2,
+   -34.0
+  ],
+  "current": [
+   -3.8,
+   -2.3,
+   -13.6,
+   -27.3,
+   19.1,
+   32.1,
+   -35.9
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 10.43,
+  "afterDb": 0.71,
+  "priorFile": "旧版/sakura.mp3"
+ },
+ "goo": {
+  "takes": [
+   {
+    "id": "goo",
+    "name": "粘稠音",
+    "technique": "squeeze",
+    "label": "挤压",
+    "file": "32-粘稠音-挤压.mp3",
+    "main": true,
+    "start": "04:08",
+    "lufs": -33.18,
+    "peakdb": -9.4,
+    "max100": -25.0,
+    "profile": [
+     -4.6,
+     -4.3,
+     -5.1,
+     -12.8,
+     26.6,
+     15.0,
+     -36.2
+    ],
+    "duration": 16
+   },
+   {
+    "id": "goo",
+    "name": "粘稠音",
+    "technique": "extend",
+    "label": "拉伸",
+    "file": "32-粘稠音-拉伸.mp3",
+    "main": false,
+    "start": "04:08",
+    "lufs": -31.51,
+    "peakdb": -9.9,
+    "max100": -26.0,
+    "profile": [
+     -4.1,
+     -4.2,
+     -5.5,
+     -14.1,
+     25.0,
+     26.7,
+     -35.1
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -8.1,
+   -2.3,
+   -4.7,
+   -15.7,
+   26.3,
+   19.0,
+   -33.1
+  ],
+  "current": [
+   -4.5,
+   -4.4,
+   -5.1,
+   -12.8,
+   26.6,
+   14.8,
+   -36.2
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 15.74,
+  "afterDb": 15.93,
+  "priorFile": "旧版/goo.mp3"
+ },
+ "candy": {
+  "takes": [
+   {
+    "id": "candy",
+    "name": "跳跳糖",
+    "technique": "pour",
+    "label": "倾倒",
+    "file": "33-跳跳糖-倾倒.mp3",
+    "main": true,
+    "start": "04:16",
+    "lufs": -33.94,
+    "peakdb": -11.9,
+    "max100": -30.1,
+    "profile": [
+     -13.6,
+     -6.5,
+     -2.6,
+     -6.4,
+     27.8,
+     18.9,
+     -39.6
+    ],
+    "duration": 16
+   },
+   {
+    "id": "candy",
+    "name": "跳跳糖",
+    "technique": "shake",
+    "label": "摇晃",
+    "file": "33-跳跳糖-摇晃.mp3",
+    "main": false,
+    "start": "04:16",
+    "lufs": -33.06,
+    "peakdb": -11.9,
+    "max100": -31.3,
+    "profile": [
+     -18.3,
+     -10.4,
+     -3.1,
+     -3.8,
+     26.5,
+     23.3,
+     -38.6
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -16.7,
+   -10.6,
+   -2.9,
+   -4.2,
+   30.1,
+   23.4,
+   -36.3
+  ],
+  "current": [
+   -13.8,
+   -6.6,
+   -2.7,
+   -6.2,
+   28.7,
+   19.1,
+   -40.5
+  ],
+  "referenceIndex": 1,
+  "beforeDb": 5.57,
+  "afterDb": 3.89,
+  "priorFile": "旧版/candy.mp3"
+ },
+ "mouth": {
+  "takes": [
+   {
+    "id": "mouth",
+    "name": "口腔音",
+    "technique": "circle",
+    "label": "打圈",
+    "file": "34-口腔音-打圈.mp3",
+    "main": true,
+    "start": "04:24",
+    "lufs": -33.62,
+    "peakdb": -8.8,
+    "max100": -29.9,
+    "profile": [
+     -12.5,
+     -6.1,
+     -1.9,
+     -8.2,
+     30.8,
+     13.2,
+     -40.3
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -6.1,
+   -4.0,
+   -4.7,
+   -13.8,
+   28.4,
+   12.7,
+   -33.5
+  ],
+  "current": [
+   -12.9,
+   -6.2,
+   -1.8,
+   -8.1,
+   31.0,
+   13.1,
+   -40.4
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 5.72,
+  "afterDb": 4.48,
+  "priorFile": "旧版/mouth.mp3"
+ },
+ "hollow": {
+  "takes": [
+   {
+    "id": "hollow",
+    "name": "黑洞",
+    "technique": "press",
+    "label": "贴麦",
+    "file": "35-黑洞-贴麦.mp3",
+    "main": true,
+    "start": "04:32",
+    "lufs": -32.07,
+    "peakdb": -14.2,
+    "max100": -25.8,
+    "profile": [
+     -2.2,
+     -9.9,
+     -17.8,
+     -28.6,
+     18.3,
+     19.7,
+     -32.4
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -2.2,
+   -5.7,
+   -11.0,
+   -19.5,
+   23.0,
+   9.3,
+   -31.2
+  ],
+  "current": [
+   -2.2,
+   -9.8,
+   -17.7,
+   -28.5,
+   18.0,
+   19.5,
+   -32.2
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 10.55,
+  "afterDb": 4.77,
+  "priorFile": "旧版/hollow.mp3"
+ },
+ "lick": {
+  "takes": [
+   {
+    "id": "lick",
+    "name": "舔耳",
+    "technique": "circle",
+    "label": "打圈",
+    "file": "36-舔耳-打圈.mp3",
+    "main": true,
+    "start": "04:40",
+    "lufs": -32.03,
+    "peakdb": -10.7,
+    "max100": -27.4,
+    "profile": [
+     -4.4,
+     -5.1,
+     -6.6,
+     -14.6,
+     24.8,
+     33.9,
+     -35.7
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -3.9,
+   -4.1,
+   -6.9,
+   -16.0,
+   24.4,
+   9.5,
+   -32.8
+  ],
+  "current": [
+   -4.5,
+   -5.1,
+   -6.5,
+   -14.8,
+   24.4,
+   36.8,
+   -35.8
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 7.8,
+  "afterDb": 7.49,
+  "priorFile": "旧版/lick.mp3"
+ },
+ "kiss": {
+  "takes": [
+   {
+    "id": "kiss",
+    "name": "亲亲",
+    "technique": "press",
+    "label": "贴麦",
+    "file": "37-亲亲-贴麦.mp3",
+    "main": true,
+    "start": "04:48",
+    "lufs": -33.23,
+    "peakdb": -9.5,
+    "max100": -30.2,
+    "profile": [
+     -11.2,
+     -8.0,
+     -6.5,
+     -2.9,
+     32.5,
+     23.9,
+     -42.2
+    ],
+    "duration": 16
+   }
+  ],
+  "compareSeconds": 12.0,
+  "old": [
+   -6.1,
+   -3.2,
+   -5.3,
+   -13.1,
+   32.2,
+   9.7,
+   -36.1
+  ],
+  "current": [
+   -11.4,
+   -8.1,
+   -6.6,
+   -2.8,
+   32.6,
+   23.3,
+   -42.2
+  ],
+  "referenceIndex": 0,
+  "beforeDb": 6.18,
+  "afterDb": 4.16,
+  "priorFile": "旧版/kiss.mp3"
+ }
+}

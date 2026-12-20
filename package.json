@@ -1,0 +1,51 @@
+{
+  "name": "whale-studio",
+  "version": "1.0.0",
+  "description": "鲸眠 · 今夜有鲸的物理建模声源、动作谱、原始 PCM 和母带复算工具",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "verify:show": "node tools/night/verify-source.mjs",
+    "lab": "node tools/build-lab.mjs",
+    "test:lab": "npm run lab && node tests/lab.mjs",
+    "test:edition": "node tests/edition.mjs",
+    "test:network": "node tests/network.mjs",
+    "test:motion": "node tests/mouth-motion.mjs",
+    "test:projection": "node tests/projection.mjs",
+    "test:fit": "node tests/fit.mjs",
+    "test:studio": "npm run build:studio && node tests/live.mjs && node tests/browser.mjs && node tests/director.mjs && node tests/scope.mjs && node tests/sources.mjs",
+    "test:sources": "node tests/sources.mjs",
+    "dev": "npm run build && vite preview --host 127.0.0.1",
+    "build": "tsc --noEmit && node tools/build-lab.mjs dist",
+    "start": "npm run dev",
+    "mcp": "node control/mcp.mjs",
+    "bake-art": "node tools/art.mjs",
+    "demo": "node tools/demo.mjs",
+    "film": "node tools/film.mjs",
+    "build:studio": "tsc --noEmit && vite build && node tools/portable.mjs",
+    "dev:studio": "vite",
+    "start:studio": "node whale.mjs serve"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "lucide": "^1.94.0",
+    "three": "^0.187.0",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

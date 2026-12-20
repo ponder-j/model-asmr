@@ -1,0 +1,13 @@
+{
+  "title":"靠近一点",
+  "end":"pause",
+  "fadeOut":1.5,
+  "steps":[
+    {"seconds":5.7,"label":"左耳 · 轻弹舌","left":{"tool":"mouth","cycles":12,"pressure":0.64,"distance":-6}},
+    {"seconds":5.6,"label":"右耳 · 轻唇音","right":{"tool":"kiss","cycles":8,"pressure":0.75,"phase":0.13}},
+    {"seconds":4.7,"label":"右耳 · 湿滑声","right":{"tool":"lick","cycles":5,"pressure":0.66}},
+    {"seconds":0.9,"label":"换边"},
+    {"seconds":6.2,"label":"左耳 · 低腔音","left":{"tool":"hollow","cycles":4,"pressure":0.68}},
+    {"seconds":4.9,"label":"左耳 · 渐远","left":{"tool":"kiss","cycles":6,"pressure":0.56,"distance":-16}}
+  ]
+}

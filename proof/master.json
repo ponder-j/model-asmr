@@ -1,0 +1,11 @@
+{
+  "hash": "SHA-256",
+  "files": {
+    "studio.f32": "240372bfb6319d61b80eec6217007cce77c062628a777cfbc13c05ab7aa8291c",
+    "main.f32": "6759be8a42a215259d5963c8906a150bdf814d2821e2ab561de1d7d9c2944a6e",
+    "master.wav": "e5c5b1f36cd0345d5dc152037652df1a684d2dcd4c794a4633a4fc080b8803c8"
+  },
+  "stereo24le": "cfe7a04ecc0608622cd16068a9dd873bce16d51ef0b57e861fa5f6ab358b0793",
+  "highlights": "150671e12f690b91df00f558a0612d155926aaa7cca4703322dbcac5994ee5ff",
+  "description": "studio.f32 为正片的原始输出，main.f32 经过响度整理。master.wav 含 36 秒预览，stereo24le 只校验其中的交错 24 位采样。"
+}

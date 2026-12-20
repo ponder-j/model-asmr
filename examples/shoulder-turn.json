@@ -1,0 +1,50 @@
+{
+  "title": "回眸 · 鲸尾与羽毛",
+  "end": "pause",
+  "fadeOut": 1.2,
+  "steps": [
+    {
+      "seconds": 1.45,
+      "label": "轻轻转肩",
+      "turn": "away"
+    },
+    {
+      "seconds": 4.55,
+      "label": "右耳的尾鳍",
+      "tail": {
+        "side": "right",
+        "cycles": 1,
+        "pressure": 0.65
+      }
+    },
+    {
+      "seconds": 5,
+      "label": "尾鳍与羽毛",
+      "left": {
+        "tool": "feather",
+        "zone": "rim",
+        "pressure": 0.44,
+        "cycles": 2
+      },
+      "tail": {
+        "side": "right",
+        "cycles": 2,
+        "pressure": 0.5
+      }
+    },
+    {
+      "seconds": 2.55,
+      "label": "轻轻收尾",
+      "tail": {
+        "side": "right",
+        "cycles": 1,
+        "pressure": 0.5
+      }
+    },
+    {
+      "seconds": 1.45,
+      "label": "回到正面",
+      "turn": "home"
+    }
+  ]
+}

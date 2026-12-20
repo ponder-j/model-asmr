@@ -1,0 +1,22 @@
+{
+  "title":"手心到耳畔",
+  "end":"pause",
+  "fadeOut":2.4,
+  "steps":[
+    {"seconds":5.4,"label":"化妆刷 · 交替轻扫","left":{"tool":"brush","cycles":3,"pressure":0.78,"dy":0.78},"right":{"tool":"brush","cycles":2,"pressure":0.62,"dy":0.62,"phase":0.36}},
+    {"seconds":3.2,"label":"棉签 · 耳廓","left":{"tool":"swab","cycles":3,"pressure":0.62,"zone":"rim"},"right":{"tool":"swab","cycles":3,"pressure":0.52,"zone":"rim","phase":0.27}},
+    {"seconds":3.2,"label":"棉签 · 耳道","left":{"tool":"swab","cycles":4,"pressure":0.64,"zone":"canal","depth":0.72},"right":{"tool":"swab","cycles":4,"pressure":0.51,"zone":"canal","depth":0.22,"phase":0.38}},
+    {"seconds":4.7,"label":"海绵针 · 固定与穿刺","left":{"tool":"pin","cycles":4,"pressure":0.86},"right":{"tool":"pin","cycles":4,"pressure":0.86}},
+    {"seconds":4.5,"label":"宽胶带 · 慢慢揭开","left":{"tool":"tape","cycles":2,"pressure":0.75},"right":{"tool":"tape","cycles":2,"pressure":0.75}},
+    {"seconds":4.8,"label":"伸缩管 · 逐节拉伸","left":{"tool":"tube","cycles":2,"pressure":0.81},"right":{"tool":"tube","cycles":2,"pressure":0.81}},
+    {"seconds":4.6,"label":"麦秆 · 捏单根","left":{"tool":"straw","cycles":4,"pressure":0.83,"motion":"pinch"},"right":{"tool":"straw","cycles":4,"pressure":0.83,"motion":"pinch"}},
+    {"seconds":5.6,"label":"水豆腐 · 悬空摇晃","left":{"tool":"tofu","cycles":14,"pressure":0.81,"distance":-8},"right":{"tool":"tofu","cycles":13,"pressure":0.79,"phase":0.37}},
+    {"seconds":5,"label":"樱花瓶 · 倾转回流","left":{"tool":"sakura","cycles":3,"pressure":0.8},"right":{"tool":"sakura","cycles":2,"pressure":0.78,"phase":0.53}},
+    {"seconds":5,"label":"木头汤 · 搅动和回滚","left":{"tool":"soup","cycles":4,"pressure":0.82},"right":{"tool":"soup","cycles":4,"pressure":0.82}},
+    {"seconds":5,"label":"跳跳糖 · 撒在湿海绵上","left":{"tool":"candy","cycles":2,"pressure":0.78},"right":{"tool":"candy","cycles":2,"pressure":0.78}},
+    {"seconds":4.4,"label":"左耳 · 轻弹舌","left":{"tool":"mouth","cycles":8,"pressure":0.66}},
+    {"seconds":4.6,"label":"右耳 · 轻唇音","right":{"tool":"kiss","cycles":7,"pressure":0.74}},
+    {"seconds":0.9,"label":"回身"},
+    {"seconds":7.1,"label":"鲸尾 · 轻轻拂过","tail":{"side":"left","motion":"sweep","cycles":3,"dy":0.74,"pressure":0.69}}
+  ]
+}

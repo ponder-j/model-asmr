@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';worker-src blob:;img-src data:;base-uri 'none';form-action 'none'">
+<title>鲸眠 · 声源实验室</title>
+<style><!--STYLE--></style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><!--BRAND--><strong>鲸眠</strong><span>声源实验室</span></div>
+  <a class="external" href="https://github.com/ponder-j/model-asmr" target="_blank" rel="noreferrer">查看源码 <svg aria-hidden="true" viewBox="0 0 18 18"><path d="M6 4h8v8M14 4 4 14"/></svg></a>
+</div></header>
+<main class="wrap">
+  <nav aria-label="实验选择">
+    <button data-page="intro" aria-pressed="true">开场复算</button>
+    <button data-page="tap" aria-pressed="false">同轨换材质</button>
+    <button data-page="full" aria-pressed="false">逐章校验</button>
+  </nav>
+  <p id="error" role="alert" hidden></p>
+  <section id="intro" class="page" aria-labelledby="intro-title">
+    <div class="lead"><div><h1 id="intro-title">听化妆刷扫过左耳</h1>
+      <p>取《今夜有鲸》正片的前 11 秒，在这台设备上重算刷毛接触、摩擦和双耳声场。</p></div>
+      <button class="action listen" id="play-intro" disabled>正在计算</button>
+    </div>
+    <figure aria-label="化妆刷受力和双耳声压随时间的变化">
+      <div class="plot" id="brush-plot">
+        <div class="lane force"><div>接触力<small id="force-label">N</small></div><canvas id="force"></canvas></div>
+        <div class="lane blue"><div>左耳<small>左声道</small></div><canvas id="left"></canvas></div>
+        <div class="lane lilac"><div>右耳<small>右声道</small></div><canvas id="right"></canvas></div>
+        <div class="tracker"><span id="brush-head"></span></div>
+      </div>
+      <div class="axis"><span>0 s</span><span>2.75</span><span>5.50</span><span>8.25</span><span>11 s</span></div>
+      <figcaption><span id="result" role="status">正在核对动作谱和两份测量表</span><button class="quiet" id="save-brush" disabled>保存 WAV</button></figcaption>
+    </figure>
+    <details class="hashes"><summary>比对 528,000 个双声道采样帧的 SHA-256</summary>
+      <dl><dt>实算</dt><dd id="brush-sha">计算中</dd><dt>清单</dt><dd id="reference"></dd></dl>
+      <p>图中每秒显示 60 个受力读数。音频以 48 kHz 合成，校验对象是响度处理前、左右交错排列的 Float32LE 采样。浏览器的浮点运算可能有差异，可用清单记录的 Node.js 版本复核。</p>
+    </details>
+    <p class="hint">两耳用同一纵向比例。右耳也能听见一部分刷声，来自头部绕射和房间反射模型。</p>
+  </section>
+  <section id="tap" class="page" hidden aria-labelledby="tap-title">
+    <div class="lead"><div><h1 id="tap-title">同样敲两下，换个材质</h1>
+      <p>固定触点、敲击轨迹和随机种子，只更换共振参数。拖动阻尼，听玻璃的余音怎样变化。</p></div>
+      <button class="action listen" id="play-pair" disabled>依次试听</button>
+    </div>
+    <figure>
+      <div class="plot" id="tap-plot">
+        <div class="lane force"><div>接触力<small>两次共用</small></div><canvas id="impact"></canvas></div>
+        <div class="lane blue"><button id="play-a" class="sample listen" disabled>木质</button><canvas id="wood"></canvas></div>
+        <div class="lane lilac"><button id="play-b" class="sample listen" disabled>玻璃</button><canvas id="glass"></canvas></div>
+        <div class="tracker"><span id="tap-head"></span></div>
+      </div>
+      <div class="axis"><span>0 s</span><span>0.5</span><span>1.0</span><span>1.5</span><span>2 s</span></div>
+      <figcaption><label for="loss">玻璃阻尼 <output id="loss-val" for="loss">1.00 倍</output></label>
+        <input type="range" id="loss" min="0.5" max="3" step="0.05" value="1" disabled>
+        <button id="restore" class="quiet" disabled>复位</button>
+      </figcaption>
+    </figure>
+    <p class="measure" id="pair-result" role="status">正在比对两组接触力</p>
+    <p class="hint" id="decay"></p>
+  </section>
+  <section id="full" class="page" hidden aria-labelledby="full-title">
+    <div class="lead"><div><h1 id="full-title">从第一个动作算到晚安</h1>
+      <p>连续计算正片的 160 段动作，分别对照原始浮点采样与量化后的 16 位采样。</p></div>
+      <button id="verify" class="action" disabled>开始校验</button>
+    </div>
+    <div class="readout"><span id="full-state" role="status">准备中</span><progress id="total" max="84672000" value="0"></progress></div>
+    <p class="hint">浏览器的数学函数可能产生极小的浮点差异。「仅 16 位一致」表示整数化后相同，原始浮点摘要仍有差别。严格复现请使用 Node.js v24.20.0。计算期间可随时停止。</p>
+    <ol id="list" aria-label="正片校验结果"></ol>
+    <p class="hint">时间按 30 分钟视频标注。前 36 秒由正片剪出，剪辑位置与母带校验值见源码里的 highlights.json 和 master.json。点击章节可以查看完整摘要。</p>
+  </section>
+  <footer>
+    <details><summary>声音与测量数据从哪里来</summary>
+      <p>网页在本机重算声音。输入包括动作谱、KEMAR 耳廓接触高度表和 KU100 头部相关脉冲响应的派生表，后者为左右耳提供方向滤波与时延。没有打包任何道具录音，也不会请求麦克风。</p>
+      <p>能复算出相同的采样，表示公开算法和输入能产生清单中的结果。这个实验不鉴定版权，平台转码后的音频也不会与原始浮点数据逐字节相同。</p>
+      <pre><!--NOTICE--></pre>
+    </details>
+    <span>48 kHz　双声道</span>
+  </footer>
+</main>
+<script id="solver" type="text/plain"><!--SOLVE--></script>
+<script id="data" type="application/json"><!--DATA--></script>
+<script type="module"><!--CLIENT--></script>
+</body></html>

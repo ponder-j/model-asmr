@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今夜有鲸 · 声源回看</title>
+<style>
+:root{color-scheme:dark;--ink:#f4f6ff;--muted:#a4b3d3;--sky:#a7dfff;--line:#b9d6ff21;--left:#9ce4ff;--right:#e1bdff;--fin:#8ee2cd;--serif:"Noto Serif SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0,#17234177,transparent 66%),#090e20;color:var(--ink);font:14px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;min-height:100vh}
+main{max-width:1590px;margin:auto;padding:0 clamp(18px,4vw,64px) 42px}
+h1,h2,p{margin:0}
+header,.line,.brand,.head,.selector,.stereo,.trace-head,.player-foot,.mobile-head{display:flex;align-items:center}
+header,.line,.head,.player-foot,.trace-head{justify-content:space-between}
+header{padding:25px 0 22px;gap:18px}
+.brand{gap:11px;line-height:1}
+.brand svg{width:48px}
+.brand strong{letter-spacing:1.5px;font:700 21px var(--serif)}
+.brand small{font:650 13px "Segoe UI",sans-serif;letter-spacing:2.7px;color:var(--sky)}
+.top-name{border-left:1px solid #cadcff40;padding:4px 0 4px 17px;margin-left:7px;font-weight:500;letter-spacing:2px}
+header>span{font-size:12px;color:var(--muted);letter-spacing:1px}
+button,select{color:inherit;font:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+button:hover{color:#fff}
+[hidden]{display:none!important}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) clamp(303px,23vw,366px);gap:clamp(19px,2vw,40px);align-items:start}
+video{display:block;width:100%;aspect-ratio:16/9;background:#050717;object-fit:contain}
+.screen{border-radius:17px;overflow:hidden;box-shadow:0 10px 55px #0206165c,0 0 0 1px #bcd3fe1c}
+.player-foot{padding-top:20px;gap:16px}
+.player-foot>div:last-child{text-align:right;max-width:44%;font-size:13px;color:#c2cde3}
+.kicker{display:flex;align-items:center;gap:10px;color:#addffb;font-size:12px;letter-spacing:1.1px}
+.kicker::before{content:"";display:inline-block;width:24px;height:1px;background:#8bb9da}
+h1{font:600 clamp(22px,2vw,32px)/1.45 var(--serif);margin-top:3px;letter-spacing:2px}
+#step{display:block;font-size:14px;color:#e7f2ff;font-weight:500}
+#origin{font-size:12px;color:var(--muted)}
+aside{background:linear-gradient(153deg,#192845,#111b35 52%,#11172f);border:1px solid #c7ddff20;border-radius:18px;padding:19px clamp(15px,1.47vw,24px);box-shadow:0 10px 27px #0002}
+h2{font-size:16px;font-weight:600;letter-spacing:1.3px}
+.head{border-bottom:1px solid var(--line);padding:0 0 13px}
+.head span{font-size:12px;color:#abc6e8;letter-spacing:1px}
+.selector{gap:9px;min-height:43px;flex-wrap:wrap;margin:4px 0}
+.selector button{color:#a7b7d7;padding:5px 7px;font-size:13px;display:flex;align-items:center;gap:6px}
+.selector button::before{content:"";display:block;width:6px;height:6px;border:1px solid currentColor;border-radius:50%}
+.selector button[aria-pressed=true]{color:var(--signal);font-weight:600}
+.selector button[aria-pressed=true]::before{background:currentColor;box-shadow:0 0 11px currentColor}
+.selector button:first-child{padding-left:0}
+#mechanism{color:#d1dcf1;min-height:3.3em;font-size:13px;margin:0 0 15px}
+.trace-head{font-size:12px;color:var(--muted);gap:6px}
+.trace-head strong{font-weight:600;color:var(--signal)}
+.trace-head strong,#time{font-family:"Segoe UI","Microsoft YaHei UI",sans-serif;font-size:14px;letter-spacing:.25px}
+canvas{display:block;width:100%;height:clamp(30px,3vw,49px);margin:5px 0 10px}
+.line,.bus{font-size:12px;color:var(--muted)}
+.line{margin:12px 0 8px}
+#ticks{margin:-7px 0 3px;font-size:10px}
+.bus{border-top:1px solid var(--line);padding-top:12px;color:var(--ink);display:flex;align-items:center;justify-content:space-between}
+.bus span{font-size:11px;color:var(--muted)}
+.stereo{gap:16px;margin-top:9px}
+.stereo>div{flex:1;min-width:0}
+.stereo canvas{height:32px;margin-bottom:2px}
+.stereo span{color:var(--signal);font-size:12px}
+.stereo strong{font-size:12px}
+h2 small{font-size:12px;color:var(--muted);font-weight:400;margin-left:10px}
+.directory{margin-top:27px;padding-top:22px;border-top:1px solid var(--line)}
+#chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 13px;margin:16px -8px}
+#chapters button{display:flex;flex-flow:column;align-items:start;gap:3px;text-align:left;padding:12px;border-radius:11px;color:#d1ddef;border:1px solid transparent}
+#chapters button span{font-size:12px;color:var(--muted);line-height:1.65}
+#chapters button time{color:#99b9e2;font-weight:450;font-size:12px;margin-right:11px}
+#chapters button b{font-weight:500;letter-spacing:.3px}
+#chapters button:hover{background:#b2c7ff0b}
+#chapters button[aria-current=true]{background:#86d6ff12;border-color:#a4d5ff30;color:#f1fbff}
+#chapters button[aria-current=true] time{color:#99e0ff}
+details{border-top:1px solid var(--line);padding:18px 0 0;font-size:13px;color:var(--muted);line-height:1.9}
+details p{max-width:880px;margin:9px 0}
+summary{cursor:pointer;color:#d2def1}
+#fallback{padding:14px;font-size:14px;color:#ffdcaa}
+a{color:#b7e6ff}
+@media(max-width:1100px){#chapters{grid-template-columns:repeat(3,1fr)}main{padding:0 21px 30px}.watch{gap:18px}aside{padding:14px}.top-name{letter-spacing:.5px}}
+@media(max-width:890px){
+.watch{display:block}aside{margin-top:20px}#mechanism{min-height:auto}header>span{display:none}
+#chapters{grid-template-columns:repeat(2,1fr)}header{padding:15px 0}.brand svg{width:40px}.brand{gap:7px}
+}
+@media(max-width:525px){main{padding:0 12px 18px}#chapters{grid-template-columns:1fr;gap:0}#chapters button{padding:10px 13px}#chapters button span{padding-left:44px}.brand small{display:none}.top-name{font-size:13px}.player-foot{padding:14px 2px}.kicker{font-size:11px}.kicker::before{display:none}h1{font-size:19px}.screen{border-radius:10px}#step{font-size:12px}aside{margin-top:12px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><!--WHALER--><strong>鲸眠</strong><small>ASMR</small><span class="top-name">今夜有鲸 · 声源回看</span></div><span>30 分钟　/　48 kHz　/　双耳立体声</span></header>
+<div class="watch">
+<div>
+  <div class="screen"><video id="video" src="MAGIC_VIDEO" poster="今夜有鲸-投稿封面.jpg" preload="metadata" playsinline controls></video>
+  <div id="fallback" hidden>请将回看页与《今夜有鲸》30 分钟 MP4 放在同一个文件夹。也可以选择这段本地视频。<input type="file" accept="video/mp4" id="choose"></div></div>
+  <div class="player-foot"><div><div class="kicker" id="counter"></div><h1 id="current"></h1></div><div><span id="step"></span><span id="origin"></span></div></div>
+</div>
+<aside>
+  <div class="head"><h2>声学观察</h2><span id="time"></span></div>
+  <div class="selector" aria-label="选择声源" role="group"><button id="p0"></button><button id="p1"></button><button id="p2"></button><span id="rest" hidden>换姿势</span></div>
+  <p id="mechanism"></p>
+  <div id="series"></div>
+  <div id="ticks" class="line"><span>−4 秒</span><span>−2 秒</span><span>当前</span></div>
+  <div class="line"><span id="path"></span><span id="room"></span></div>
+  <div class="bus"><b>双耳母带</b><span>RMS · dBFS</span></div>
+  <div class="stereo" id="stereo"></div>
+</aside>
+</div>
+<section class="directory"><h2>章节<small>选择一章，从对应时刻播放</small></h2><div id="chapters"></div></section>
+<details><summary>这些数字如何对应到声音</summary>
+<p>这里回放的是录制时保存的模拟状态。双手、嘴部和尾鳍使用同一条时间轴。输入曲线按声源显示受力、速度、位移、口部间距或释压强度，第三条曲线是进入双耳滤波之前的单声源电平。</p>
+<p>物理模型每秒更新 1,500 次，按每秒 48,000 个立体声采样帧合成。此页每秒取 20 个画面时刻，并在下方显示同一时段 50 毫秒内的双耳母带电平。母带包含空间处理、渐变和后期增益。视频编码会带来微小差异。</p>
+<p>发声来自接触、流体、共振和程序拟音。耳廓接触表使用 KEMAR 扫描，定位使用 KU100 近场脉冲响应。参考视频仅用来校准声音。频谱本身不能判定来源。可在<a href="../../鲸眠-离线版.html">离线直播间</a>的「声源追踪」中重算同一条轨迹，比较不同材料的响应。</p>
+</details>
+</main>
+<script type="application/json" id="data">/*CAPTURE*/</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const {frames,library,chapters,cues,parts,rate}=JSON.parse($('data').textContent)
+const video=$('video'),inks=['#9cdeff','#e8b9ff','#8ae3d2']
+const number=i=>String(i).padStart(2,'0'),code=t=>number(Math.floor(t/60))+':'+number(Math.floor(t%60))
+const txt=(el,value)=>{if(el.textContent!==value)el.textContent=value}
+const bound=x=>Math.max(0,Math.min(1,x))
+let actor=0,time=-1,section=-1,blob
+video.onerror=()=>$('fallback').hidden=false
+video.onloadeddata=()=>{$('fallback').hidden=true}
+if(video.error)video.onerror()
+$('choose').onchange=()=>{
+ const file=$('choose').files[0]
+ if(!file)return
+ if(blob)URL.revokeObjectURL(blob)
+ blob=URL.createObjectURL(file)
+ video.src=blob
+ $('fallback').hidden=true
+}
+for(const chapter of chapters){
+ const el=document.createElement('button'),b=document.createElement('b'),t=document.createElement('time'),p=document.createElement('span')
+ t.textContent=code(chapter.start)
+ b.append(t,chapter.name)
+ p.textContent=chapter.action
+ el.append(b,p)
+ el.onclick=async()=>{
+   video.currentTime=chapter.start
+   try{await video.play()}catch{if(video.error)video.onerror()}
+ }
+ $('chapters').append(el)
+}
+for(let i=0;i<5;i++){
+ const row=document.createElement('div'),head=document.createElement('div')
+ const name=document.createElement('span'),value=document.createElement('strong'),plot=document.createElement('canvas')
+ head.className='trace-head';name.id='k'+i;value.id='v'+i;plot.id='g'+i
+ plot.setAttribute('aria-hidden','true')
+ row.style.setProperty('--signal',i<3?['#a0e3d6','#ebc993',inks[0]][i]:inks[i-3])
+ head.append(name,value);row.append(head,plot)
+ $(i<3?'series':'stereo').append(row)
+ if(i>=3)txt(name,i===3?'L 左耳':'R 右耳')
+}
+function line(index,k,color,read){
+ const c=$('g'+index),g=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight
+ const scale=Math.min(2,devicePixelRatio)
+ if(c.width!==Math.floor(w*scale)||c.height!==Math.floor(h*scale)){c.width=w*scale;c.height=h*scale}
+ g.setTransform(scale,0,0,scale,0,0);g.clearRect(0,0,w,h)
+ g.beginPath();g.strokeStyle='#cbe0ff23'
+ for(let i=0;i<=4;i++){const x=Math.round((w-1)*i/4)+.5;g.moveTo(x,0);g.lineTo(x,h)}
+ for(let j=1;j<=2;j++){g.moveTo(0,j*(h-.5)/2);g.lineTo(w,j*(h-.5)/2)}
+ g.stroke()
+ const grad=g.createLinearGradient(0,0,0,h)
+ grad.addColorStop(0,color+'75');grad.addColorStop(1,color+'09')
+ g.fillStyle=grad;g.strokeStyle=color
+ g.beginPath();g.moveTo(0,h)
+ const count=rate*4
+ for(let i=0;i<=count;i++){
+   const f=frames[k-count+i]
+   const a=f?read(f):0
+   g.lineTo(w*i/count,h-1-a*(h-2))
+ }
+ g.lineWidth=1.35;g.stroke();g.lineTo(w,h);g.closePath();g.fill()
+}
+function render(){
+ const t=video.currentTime,k=Math.min(frames.length-1,Math.floor(t*rate))
+ if(k===time)return
+ time=k
+ const p=frames[k],origin=p[0]/rate
+ const cue=cues[Math.min(cues.length-1,p[5])]
+ const ch=t<36?0:cue.chapter
+ if(ch!==section){
+   Array.from($('chapters').children).forEach((btn,i)=>btn.setAttribute('aria-current',String(ch===i)))
+   section=ch
+ }
+ const cut=t<36?parts[Math.floor(t/4)]:null
+ const label=chapters[ch]
+ txt($('counter'),cut?'精选预览　'+number(cut.number)+' / 09':'正片　'+number(ch)+' / 15')
+ txt($('current'),cut?cut.name:label.name)
+ txt($('step'),cut?'摘自「'+chapters[cue.chapter].name+'」':cue.label)
+ txt($('origin'),cut?'正片 '+code(origin+36):label.action)
+ txt($('time'),code(t)+' / 30:00')
+ const hands=p.slice(6)
+ if(!hands[actor])actor=hands.findIndex(Boolean)
+ const src=hands[actor],desc=src?library[src[0]]:null
+ for(let i=0;i<3;i++){
+   const btn=$('p'+i),datum=hands[i]
+   btn.hidden=!datum
+   if(datum){txt(btn,library[datum[0]].name);btn.style.setProperty('--signal',inks[i]);btn.setAttribute('aria-pressed',String(i===actor))}
+ }
+ $('rest').hidden=!!desc
+ txt($('mechanism'),desc?desc.note:'大肥鱼正在换姿势。没有新的道具激励，房间中的余音仍可自然衰减。')
+ for(let i=0;i<3;i++){
+   const color=i===2?inks[actor]||inks[0]:i?'#ebc993':'#9fe2d6'
+   txt($('k'+i),desc?desc.labels[i]:['动作','激励','单声源'][i])
+   txt($('v'+i),src?src[4+i]:'—')
+   $('v'+i).style.color=color
+   line(i,k,color,row=>{
+     const q=actor>=0?row[6+actor]:null
+     return src&&q&&q[0]===src[0]&&Math.abs(row[0]-p[0])<=4*rate?q[1+i]/255:0
+   })
+ }
+ txt($('path'),desc?desc.motion+(src[7]!==null?' '+src[7].toFixed(1)+' mm':''):'休止')
+ txt($('room'),'混响 '+p[3]+'% · 宽度 '+p[4]+'%')
+ for(let i=0;i<2;i++){
+   txt($('v'+(i+3)),p[1+i]<-110?'−∞':p[1+i].toFixed(1))
+   line(i+3,k,inks[i],row=>bound((row[i+1]+78)/69))
+ }
+}
+function update(){time=-1;render()}
+for(let i=0;i<3;i++)$('p'+i).onclick=()=>{actor=i;update()}
+let raf
+function loop(){render();if(!video.paused)raf=requestAnimationFrame(loop)}
+video.onplay=()=>{cancelAnimationFrame(raf);loop()}
+video.ontimeupdate=video.onseeked=video.onloadedmetadata=render
+window.addEventListener('resize',update)
+render()
+</script>
+</body>
+</html>

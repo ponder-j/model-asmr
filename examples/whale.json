@@ -1,0 +1,12 @@
+{
+  "title":"鲸尾与羽毛",
+  "end":"pause",
+  "steps":[
+    {"label":"右侧尾鳍第一次碰到耳缘","seconds":7.6,"tail":{"side":"right","cycles":2,"pressure":0.89,"path":[[0,0.48,0.57,-0.36],[0.14,0.29,0.69,0.42],[0.42,0.16,-0.24,0.95],[0.64,-0.25,-0.63,0.78],[0.83,0.19,0.08,0.55],[1,0.48,0.57,-0.36]]}},
+    {"label":"左手轻扫，尾鳍慢慢画圈","seconds":8.4,"left":{"tool":"化妆刷","motion":"sweep","cycles":3,"pressure":0.53},"tail":{"side":"right","motion":"circle","cycles":2,"dy":0.82,"pressure":0.87}},
+    {"label":"停一下，换到左侧","seconds":1.4,"right":{"tool":"羽毛","cycles":1,"pressure":0.36}},
+    {"label":"一轻一重，此起彼伏","seconds":8.7,"tail":{"side":"left","motion":"sweep","cycles":3,"dy":0.86,"pressure":0.76},"right":{"tool":"鹅毛棒","motion":"circle","cycles":4,"phase":0.38,"pressure":0.67}},
+    {"label":"尾尖的最后一拍","seconds":3.5,"tail":{"side":"left","motion":"press","cycles":1,"pressure":0.69}},
+    {"seconds":0.6}
+  ]
+}

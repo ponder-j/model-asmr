@@ -1,0 +1,13 @@
+{
+  "title": "水豆腐 · 近远之间",
+  "fadeOut": 2.4,
+  "end": "pause",
+  "steps": [
+    {"label":"左侧悬空摇晃","seconds":6,"left":{"tool":"tofu","motion":"shake","pressure":0.78}},
+    {"label":"双手错开换向","seconds":9,"left":{"tool":"tofu","motion":"shake","cycles":21,"pressure":0.62,"distance":47},"right":{"tool":"tofu","motion":"shake","cycles":24,"pressure":0.75,"phase":0.37,"distance":-32}},
+    {"label":"由右上方掠到麦克风前","seconds":6,"right":{"tool":"tofu","motion":"shake","path3d":[[0,165,62,-20,0.3],[0.08,140,70,12,0.44],[0.21,98,58,79,0.3],[0.28,107,45,94,0.14],[0.36,78,23,90,0.52],[0.47,44,-9,98,0.22],[0.58,55,8,85,0.54],[0.68,89,14,84,0.35],[0.75,104,-10,78,0.62],[0.8,135,-4,68,0.34],[0.87,152,4,25,0.36],[1,151,4,23,0.13]]}},
+    {"label":"收拢掌心，慢慢挤压","seconds":7,"right":{"tool":"tofu","motion":"squeeze","cycles":5,"pressure":0.88},"left":{"tool":"tofu","motion":"squeeze","cycles":4,"pressure":0.52,"phase":0.3}},
+    {"label":"袋面轻轻贴麦","seconds":6,"left":{"tool":"tofu","motion":"press","pressure":0.43,"cycles":3}},
+    {"label":"最后几下水响","seconds":6,"right":{"tool":"tofu","motion":"shake","pressure":0.83}}
+  ]
+}
