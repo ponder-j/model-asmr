@@ -92,8 +92,7 @@ try{
               // The edge-on pose foreshortens the width. Check true size
               // against the other hands, then measure its camera scale at
               // the hand's actual depth. Keep the projected bound as well.
-              const box=h.rubbing.shape.children[0].geometry.boundingBox
-              const width=box.max.x-box.min.x
+              const width=h.rubbing.breadth
               if(Math.abs(width-palm)>.045*palm||span<.40||span>1.25)throw Error('Rubbing hand breadth '+[width,span])
               const centre=h.fore.localToWorld(h.grip.clone().set(0,-7,9))
               const bound=dx=>centre.clone().add(centre.clone().set(dx*.001,0,0)).project(stage.camera)

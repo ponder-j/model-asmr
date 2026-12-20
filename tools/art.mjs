@@ -3,7 +3,7 @@ import { mkdir } from 'node:fs/promises'
 
 await mkdir('src/assets', { recursive: true })
 await import('./arm-art.mjs')
-await sharp('art/palm-skin.png').webp({quality:97,alphaQuality:100,effort:5}).toFile('src/assets/palm-skin.webp')
+await sharp('art/palm-open.png').webp({quality:97,alphaQuality:100,effort:5}).toFile('src/assets/palm-open.webp')
 for (const name of ['room','body','precision-side','pinch','back','flukes','ear-cup','cradle','rubbing','profile','mobile']) {
   await sharp('art/'+name+'.png').webp({quality: name === 'cradle' ? 94 : 92, alphaQuality: 96, effort: 5})
     .toFile('src/assets/'+name+'.webp')

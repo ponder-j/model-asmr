@@ -8,4 +8,4 @@
 
 ## 声音参考与画面
 
-[参考记录](References.md)仅列出来源、听感和测量。角色设定图与视觉素材未随仓库提供。动画结合辅助绘制、MiniMax H3 和 Three.js，音频由公开的数值模型与动作谱合成。其他署名见 [NOTICE.txt](../public/NOTICE.txt)。
+[参考记录](References.md)仅列出来源、听感和测量。角色设定图与视觉素材未随仓库提供。动画结合辅助绘制、MiniMax H3 和 Three.js，音频由公开的数值模型与动作谱合成。手的立体曲面由代码构造，掌弓和指节关系参考了[手部解剖示意](https://anatomy4sculptors.com/blog/hand-anatomy-for-artists/)。其他署名见 [NOTICE.txt](../public/NOTICE.txt)。

@@ -89,7 +89,9 @@ try{
           if(gap<stats.gap){stats.gap=gap;stats.gapAt=t}
           const angle=vector.set(0,0,1).transformDirection(inverse).angleTo(other.set(0,0,-1))
           stats.maxTilt=Math.max(stats.maxTilt,angle)
-          stats.maxSlipError=Math.max(stats.maxSlipError,Math.abs(inverse.elements[13]+contact.stroke))
+          const tangent=vector.set(-Math.sin(contact.yaw)*Math.sin(contact.pitch),Math.cos(contact.pitch),Math.cos(contact.yaw)*Math.sin(contact.pitch))
+          const slip=other.setFromMatrixPosition(near.fore.matrixWorld).sub(far.fore.position.clone().setFromMatrixPosition(far.fore.matrixWorld)).dot(tangent)*1000
+          stats.maxSlipError=Math.max(stats.maxSlipError,Math.abs(slip-contact.stroke))
         }
       }
     }
