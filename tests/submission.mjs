@@ -3,10 +3,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
-import {release,all,movie,preview,solo} from '../tools/night/edition.mjs'
+import {release,all,movie,preview,solo,hands} from '../tools/night/edition.mjs'
 if(!solo&&!process.argv.includes('--review'))throw Error('Use --review')
 const onlyIntro=process.argv.includes('--preview')
-const dir=solo?'.local/tail-solo/page':'.local/review-cut/page'
+const dir=hands?'.local/five-fingers/page':solo?'.local/tail-solo/page':'.local/review-cut/page'
 fs.mkdirSync(dir,{recursive:true})
 const b=await chromium.launch({channel:process.env.CHROME_CHANNEL||'msedge',headless:true,args:['--disable-gpu','--mute-audio']})
 try{
@@ -36,7 +36,7 @@ try{
   assert.equal(files[0],preview)
   assert.equal(files[2],movie)
   await p.locator('nav button').nth(1).click()
-  await p.waitForFunction(seconds=>film.readyState>1&&film.duration===seconds,solo?120:30)
+  await p.waitForFunction(seconds=>film.readyState>1&&film.duration===seconds,solo&&!hands?120:30)
   await p.locator('video').evaluate(v=>v.pause())
   for(const [i,c] of all.entries()){
     await p.locator('#list button').nth(i).click()

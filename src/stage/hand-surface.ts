@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {MarchingCubes} from 'three/addons/objects/MarchingCubes.js'
-import {clamp} from '../engine/models.ts'
+import {clamp,smooth} from '../engine/models.ts'
 
 // One continuous volume. The cross sections match the landmarks in the
 // skin painting. Each row gives atlas Y, centre X, half width (pixels),
@@ -12,7 +12,7 @@ type Section=[number,number,number,number,number]
 // the proximal end of each finger would create four false ridges where
 // they join the palm. Stagger the centres along the knuckle arch instead.
 const palm:Section[]=[
-  [286,446,.3,7,8],[299,458,54,4.7,9.4],[315,451,101,3.3,10.4],
+  [319,446,.3,7,8],[327,446,61,4.7,9.4],[335,445,99,3.3,10.4],
   [342,442,129,1.4,11.35],[368,434,148,.4,12.2],[396,430,161,.05,13.3],
   [439,428,167,-.38,14.7],[482,433,171,-.44,15.9],[526,438,170,-.26,17.3],
   [570,442,164,.45,19.76],[607,446,155,1.65,22.48],[634,446,145,3.7,24.17],
@@ -90,7 +90,26 @@ export function handSurface(){
   for(let iy=0;iy<n;iy++){
     const y=Y+H*(2*iy/n-1)
     const row=shapes.map(profile=>section(profile,390-y/px))
-    const web=clamp((10-y)/10)
+    // Keep the volumes separate from the interdigital web onward.
+    // The drawing has tightly grouped fingers, so blended ellipses alone
+    // can silently weld several tips into a single flat silhouette.
+    const opening=smooth((y-3)/5)
+    for(let i=0;i<4;i++){
+      const a=row[i]
+      if(a)a.x+=(i-1.5)*.62*opening*smooth((y-5)/28)
+    }
+    for(let i=0;i<3;i++){
+      const a=row[i],b=row[i+1]
+      if(!a||!b)continue
+      const span=b.x-a.x
+      const target=span-1.12
+      if(a.w+b.w>target){
+        const scale=1+opening*(target/(a.w+b.w)-1)
+        a.w*=scale
+        b.w*=scale
+      }
+    }
+    const web=clamp((9-y)/10)
     for(let iz=0;iz<n;iz++){
       const z=Z+D*(2*iz/n-1)
       const start=(iz*n+iy)*n

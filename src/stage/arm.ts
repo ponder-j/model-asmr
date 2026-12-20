@@ -1,20 +1,20 @@
 import * as T from 'three'
 import {Humerus} from './humerus.ts'
-import {RubbingHand,type RubPlane} from './rub.ts'
+import {PalmRig,type RubPlane} from './rub.ts'
 import {add,group} from './helpers.ts'
 import {clamp} from '../engine/models.ts'
 import type {Side} from '../engine/models.ts'
 import {registration as paint,handUnit,DESK_STOP,TABLE,type Hold as PaintedHold} from './scale.ts'
 
-type Paints={hand:T.Texture,palms:T.Texture,pinch:T.Texture,rub:T.Texture,cradle:T.Texture,deltoid:T.Texture,palmSurface:T.Texture}
-type Hold=PaintedHold|'rub'
-const strokes:Hold[]=['grip','pinch','palm','rub','cradle']
+type Paints={hand:T.Texture,pinch:T.Texture,rub:T.Texture,cradle:T.Texture,deltoid:T.Texture,palmSurface:T.Texture}
+type Skin=PaintedHold|'palm'
+type Hold=Skin|'rub'
+const strokes:Skin[]=['grip','pinch','palm','cradle']
 
-// The other holds use their own curved hand surface. Palms rubbing
-// together use a solid hand mesh instead, so both silhouettes can turn.
+// Prop-specific grips use their own surface. Both cupping and rubbing
+// share one articulated solid palm, wrist and five finger chains.
 function segment(parent:T.Object3D,texture:T.Texture,hold:PaintedHold) {
   const spec=paint[hold],unit=handUnit(hold)
-  const mirror=hold==='palm'?-1:1
   const width=1024,height=1536
   const geo=new T.PlaneGeometry(1,1,48,64)
   const pos=geo.getAttribute('position')
@@ -24,9 +24,8 @@ function segment(parent:T.Object3D,texture:T.Texture,hold:PaintedHold) {
     const crown=Math.exp(-((u/(.48*spec.width))**2))
     const depth=hold==='cradle'?17*(crown-.4):
       hold==='grip'?20*(crown-.5):
-      hold==='palm'?45*crown-18-42*clamp((300-y)/200)**2:
       (crown-.5)*83+25*Math.exp(-(((x-522)/142)**2+((y-160)/148)**2))
-    pos.setXYZ(i,mirror*(x-spec.x)*unit,(spec.y-y)*unit,depth*unit)
+    pos.setXYZ(i,(x-spec.x)*unit,(spec.y-y)*unit,depth*unit)
   }
   const material=new T.ShaderMaterial({
     side:T.DoubleSide,transparent:true,depthTest:true,depthWrite:true,
@@ -194,8 +193,8 @@ export class Arm {
   private response=1
   private previousRear=false
   private cuff=new T.Vector3()
-  private skin:Record<Hold,T.Object3D>
-  readonly rubbing:RubbingHand
+  private skin:Record<Skin,T.Object3D>
+  readonly palmRig:PalmRig
   private side:Side
   private elbow=new T.Vector3()
   private shoulder=new T.Vector3()
@@ -232,20 +231,20 @@ export class Arm {
     }))
     this.shadow.rotation.x=-Math.PI*.5
     this.shadow.renderOrder=1
-    this.rubbing=new RubbingHand(this.fore,this.object,art.rub,art.palmSurface,side)
+    this.palmRig=new PalmRig(this.fore,this.object,art.rub,art.palmSurface,side)
     this.skin={
       grip:segment(this.fore,art.hand,'grip'),pinch:segment(this.fore,art.pinch,'pinch'),
-      palm:segment(this.fore,art.palms,'palm'),cradle:segment(this.fore,art.cradle,'cradle'),
-      rub:this.rubbing.shape
+      cradle:segment(this.fore,art.cradle,'cradle'),
+      palm:this.palmRig.shape
     }
     this.upper=new Humerus(this.object,art.deltoid,side)
     this.lower=new Forearm(this.object,art,side)
   }
 
-  place(body:T.Group,handle:T.Group,stem:number,angle:number,rear:boolean,style:Hold,seconds=0,plane?:RubPlane) {
+  place(body:T.Group,handle:T.Group,stem:number,angle:number,rear:boolean,style:Hold,seconds=0,plane?:RubPlane,force=0) {
     const cup=style==='palm',rub=style==='rub'
     if(rub&&!plane)throw Error('Two-hand pose needs a shared contact plane')
-    for(const key of strokes)this.skin[key].visible=key===style
+    for(const key of strokes)this.skin[key].visible=key===(rub?'palm':style)
     // Independently track the acromion underneath the white strap and
     // the humeral head. Only the medial clavicle anchor is body fixed.
     this.socket.set(rear?-.17:this.side<0?-.214:.249,rear?.017:-.11,rear?-.012:-.078)
@@ -261,11 +260,18 @@ export class Arm {
     this.grip.multiplyScalar(1000)
     this.grip.x*=-this.side
     if(style==='cradle')this.grip.z+=2
-    if(cup)this.grip.z=Math.max(this.grip.z,55)
+    if(cup){
+      // Anchor the pad behind the first knuckle row, keeping the heel
+      // outside the microphone while the fingertips wrap over the helix.
+      const seal=clamp(force/.22)
+      this.grip.x=Math.min(-85,this.grip.x-6)
+      this.grip.y+=6
+      this.grip.z=Math.max(38+5*(1-seal),this.grip.z+3)
+    }
     else if(style==='pinch')this.grip.z+=8
     this.fore.position.copy(this.grip)
-    this.rubbing.band.visible=!!plane&&rub
-    if(plane&&rub)this.rubbing.place(this.fore,plane,this.grip,this.wrist)
+    this.palmRig.band.visible=cup||rub
+    if(plane&&rub)this.palmRig.place(this.fore,plane,this.grip,this.wrist)
     const dt=seconds-this.last
     const reset=dt<=0||dt>.16||this.previousHold!==style||this.previousRear!==rear
     this.response=reset?1:1-Math.exp(-18*dt)
@@ -287,11 +293,30 @@ export class Arm {
     if(rub){
       this.along.subVectors(this.grip,this.wrist).normalize()
       this.solveElbow(true)
-      this.rubbing.attach(this.fore,this.wrist,this.elbow,this.cuff)
+      this.palmRig.attach(this.fore,this.wrist,this.elbow,this.cuff)
+    }else if(cup){
+      const press=clamp(force/.22)
+      let pitch=1.05
+      rot=-.14
+      for(let j=0;j<6;j++){
+        this.fore.rotation.set(pitch,-.26-.06*press,rot,'ZXY')
+        this.wrist.copy(this.palmRig.heel).applyQuaternion(this.fore.quaternion).add(this.grip)
+        this.solveElbow(false)
+        if(j===5)break
+        const dx=this.wrist.x-this.elbow.x
+        const dy=this.wrist.y-this.elbow.y
+        const dz=this.wrist.z-this.elbow.z
+        const tilt=Math.atan2(dz,Math.hypot(dx,dy))
+        const bank=Math.atan2(-dx,Math.max(24,dy))
+        pitch+=.74*(clamp(tilt+.315,.71,1.32)-pitch)
+        rot+=.72*(clamp(bank+clamp(-.14-bank,-.21,.21),-.75,.47)-rot)
+      }
+      this.along.set(0,38,-12.5).applyQuaternion(this.fore.quaternion).normalize()
+      this.palmRig.cup(this.fore,this.wrist,this.elbow,this.cuff,press,pitch)
     }else{
       const spec=paint[style],unit=handUnit(style)
       const length=(spec.cuff-spec.y)*unit
-      const x=(cup?-1:1)*(spec.centre-spec.x)*unit
+      const x=(spec.centre-spec.x)*unit
       let pitch=.58
       for(let i=0;i<6;i++) {
         if(i===5) {

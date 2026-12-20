@@ -31,14 +31,14 @@ try{
     const far=stage.hands[0].hand
     const vector=far.wrist.clone()
     const inverse=near.fore.matrixWorld.clone()
-    const surface=far.rubbing.shape.children[0].geometry
+    const surface=far.palmRig.shape.children[0].geometry
     const pad=surface.boundingBox.min.z
     const other=vector.clone()
     const old=[null,null]
     let lastFin
     const swaps=[]
     const travel={frames:0,pivot:0,sleeve:0,elbow:0,wrist:0,peak:{pivot:0,sleeve:0,elbow:0,wrist:0}}
-    const stats=window.motionCount={travel,frames:0,arms:0,tailFrames:0,restsBroken:0,restingRms:0,swaps,paired:0,maxTilt:0,maxSlipError:0,maxAngle:0,linkError:0,floor:1e3,margin:1e3,gap:1e3,angleAt:0,gapAt:0}
+    const stats=window.motionCount={travel,frames:0,arms:0,covered:0,sliding:0,rigErrors:0,tailFrames:0,restsBroken:0,restingRms:0,swaps,paired:0,maxTilt:0,maxSlipError:0,maxAngle:0,linkError:0,floor:1e3,margin:1e3,gap:1e3,angleAt:0,gapAt:0}
     window.solveFrames=frames=>{
       for(const f of frames){
         stats.frames++
@@ -71,12 +71,21 @@ try{
           body.scale.x=Math.abs(body.scale.x)*turn
           body.position.x=Math.abs(body.position.x)*turn
         }
+        let palms=0,covered=false
         for(const side of [0,1]){
           const p=f.hands[side]
           if(!f.visible[side]||!['palm','hand'].includes(catalog[p.tool].player))continue
           const h=stage.hands[side],a=h.hand
           h.update(p,t,back,body,false,contact)
           stats.arms++
+          if(catalog[p.tool].player==='palm'){
+            const rig=a.palmRig
+            palms++
+            if(catalog[p.tool].id==='cover')covered=true
+            if(rig.tips.length!==5||!rig.shape.visible||!rig.band.visible||
+               rig.shape.children[0].geometry!==surface||Object.values(a.skin).filter(k=>k.visible).length!==1||
+               rig.skin.uniforms.cupping.value===!!contact)stats.rigErrors++
+          }
           // Measure the proximal section relative to an immobilized socket.
           // Never count deliberate off-stage prop swaps as shoulder travel.
           const joints={pivot:a.pivot.clone().sub(a.socket),sleeve:a.shoulder.clone().sub(a.socket),elbow:a.elbow.clone(),wrist:a.wrist.clone()}
@@ -98,6 +107,8 @@ try{
             stats.margin=Math.min(stats.margin,271-(Math.abs(q.x)+24)*755/(755-q.z))
           }
         }
+        if(covered)stats.covered++
+        if(palms&&contact)stats.sliding++
         if(contact&&f.hands.every((h,i)=>f.visible[i]&&h.swap<.1)){
           stats.paired++
           far.fore.updateWorldMatrix(true,false);near.fore.updateWorldMatrix(true,false)
@@ -126,6 +137,8 @@ try{
   console.log(stats)
   assert.equal(stats.frames,105840)
   assert.ok(stats.arms>100000&&stats.paired>3000)
+  assert.ok(stats.covered>6500&&stats.sliding>3000)
+  assert.equal(stats.rigErrors,0,'an open hand did not use the sole five-digit rig')
   assert.ok(stats.tailFrames>13000)
   assert.equal(stats.restsBroken,0,'Unexpected hand or prop during a seated tail pass')
   assert.ok(stats.restingRms<1e-9,'an active handheld source is audible during a tail pass')

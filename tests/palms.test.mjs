@@ -2,7 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import {handSurface,fingertipPositions,palmBreadth} from '../src/stage/hand-surface.ts'
-import {RubbingHand,contactPlane} from '../src/stage/rub.ts'
+import {createStudio} from '../tools/render.mjs'
+import {catalog,ids} from '../src/engine/catalog.ts'
+import {Performer} from '../src/stage/tools.ts'
+import {PalmRig,contactPlane} from '../src/stage/rub.ts'
 import {PALM_BREADTH} from '../src/stage/scale.ts'
 
 test('fingertips, knuckles and bare wrist share a single joined skin',()=>{
@@ -31,7 +34,7 @@ test('the two hands slide parallel through the same plane over a full stroke',()
   const sides=[-1,1].map(side=>{
     const base=new T.Group(),fore=new T.Group()
     base.scale.x=-side;base.add(fore)
-    const rig=new RubbingHand(fore,base,null,null,side)
+    const rig=new PalmRig(fore,base,null,null,side)
     return {fore,rig,base}
   })
   for(let step=0;step<=64;step++){
@@ -81,4 +84,74 @@ test('a real first web space and continuous dorsal profile under the knuckles',(
     assert.ok(Math.max(...delta)<.41,'abrupt ridge at '+x+' mm: '+slopes)
   }
   surface.material.dispose()
+})
+
+test('a plane above the finger webs cuts exactly five distinct digits',()=>{
+  // Count surfaces through mesh topology. A list of five named joints
+  // alone cannot catch an extra painted digit or a pair of fused fingers.
+  const geo=handSurface(),pos=geo.attributes.position,id=geo.attributes.digit
+  for(const [height,expected] of [[9,[0,1,2,3,5]],[10,[0,1,2,3,5]],[19,[0,1,2,3]],[25,[0,1,2,3]]]){
+    const tri=geo.index.array
+    const parent=Uint32Array.from({length:pos.count},(_,i)=>i)
+    function root(i){
+      while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}
+      return i
+    }
+    const active=new Set()
+    for(let j=0;j<tri.length;j+=3){
+      const a=tri[j],b=tri[j+1],c=tri[j+2]
+      if(Math.min(pos.getY(a),pos.getY(b),pos.getY(c))<height)continue
+      active.add(a);active.add(b);active.add(c)
+      const target=root(a)
+      parent[root(b)]=target
+      parent[root(c)]=target
+    }
+    const islands=new Map()
+    for(const i of active){
+      const k=root(i)
+      if(!islands.has(k))islands.set(k,new Map())
+      const digits=islands.get(k)
+      digits.set(id.getX(i),(digits.get(id.getX(i))??0)+1)
+    }
+    const dominant=[...islands.values()].map(m=>[...m.entries()].sort((a,b)=>b[1]-a[1])[0][0])
+    assert.deepEqual(dominant.sort((a,b)=>a-b),expected,'separate digits at '+height+' mm')
+  }
+})
+
+test('cover, release and rubbing use one five-digit rig on each side',()=>{
+  const parent=new T.Group(),body=new T.Group()
+  parent.scale.setScalar(.001);parent.add(body)
+  body.scale.setScalar(416);body.position.set(0,39*919/755,-164)
+  const actors=[-1,1].map(side=>{
+    const h=new Performer(parent,side,{})
+    h.tools=catalog.map(()=>new T.Group())
+    h.move=catalog.map(()=>()=>{})
+    return h
+  })
+  let open=1,pressed=0
+  for(const tool of ['cover','palms','cover']){
+    const studio=createStudio({tool:ids.indexOf(tool)})
+    const left=new Float32Array(1600),right=left.slice()
+    for(let i=0;i<75;i++){
+      studio.render(left,right)
+      const f=studio.frame(),common=contactPlane(...f.hands)
+      for(const [side,actor] of actors.entries()){
+        const p=f.hands[side],h=actor.hand
+        actor.update(p,f.time,false,body,false,common)
+        const skins=Object.values(h.skin).filter(s=>s.visible)
+        assert.equal(skins.length,1)
+        assert.equal(skins[0],h.palmRig.shape)
+        assert.ok(h.palmRig.band.visible)
+        assert.equal(h.palmRig.shape.children[0].geometry,handSurface())
+        assert.equal(h.palmRig.skin.uniforms.cupping.value,tool==='cover')
+        assert.equal(h.palmRig.tips.length,5)
+        if(tool==='cover'){
+          const v=h.palmRig.skin.uniforms.load.value
+          open=Math.min(open,v);pressed=Math.max(pressed,v)
+          assert.ok(h.along.angleTo(h.wrist.clone().sub(h.elbow))<.41,'hand detached from wrist')
+        }
+      }
+    }
+  }
+  assert.ok(pressed-open>.33,'the fingers did not follow the seal')
 })

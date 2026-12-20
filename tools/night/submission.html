@@ -94,7 +94,7 @@ footer{gap:14px}
 <p class="hint">在<a href="今夜有鲸-声源回看.html">声源回看</a>里查看每段动作，或打开<a href="鲸眠-声源实验室.html">声源实验室</a>自己复算。建议佩戴耳机，先用较低音量试听。</p>
 </section>
 </div>
-<footer>
+<footer><!--TAIL-->
 <a href="今夜有鲸-160段动作明细.csv">160 段动作明细</a><a href="今夜有鲸-章节时间轴.txt">章节时间轴</a>
 <a href="今夜有鲸-双耳无损.flac">无损音轨</a><a href="今夜有鲸-章节字幕.srt">章节字幕</a>
 <a href="https://github.com/ponder-j/model-asmr" target="_blank" rel="noreferrer">GitHub 源码</a>
@@ -132,7 +132,7 @@ function refresh(){
    }
  }
  const title=index===0?'九个片段，每段 4 秒。00:16 看搓手，00:28 听隔空轻吻。':
-   index===1?(info.solo?'全片 26:12 至 28:12。转身后双手放低，尾鳍单独拂耳、画圈和轻压。':'00:00 搓手　00:12 捂耳　00:16 弹舌换边　00:26 轻吻'):
+   index===1?(info.hands?'00:00 搓手　00:05 捂耳　00:11 松手与换棉签　00:21 第二段捂耳':info.solo?'全片 26:12 至 28:12。转身后双手放低，尾鳍单独拂耳、画圈和轻压。':'00:00 搓手　00:12 捂耳　00:16 弹舌换边　00:26 轻吻'):
    q<0?'今夜有鲸':time(info.chapters[q].start)+'　'+info.chapters[q].name+'　·　'+info.chapters[q].action
  if(el('caption').textContent!==title)el('caption').textContent=title
 }

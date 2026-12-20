@@ -347,7 +347,7 @@ export class Performer {
     const hold=rub?'rub':palm?'palm':cradle?'cradle':direct||clock?'pinch':'grip'
     this.butt.visible=hold==='grip'
     this.butt.position.y=-span
-    this.hand.place(body,this.gripPoint,span,angle,rear,hold,t,rub?plane:undefined)
+    this.hand.place(body,this.gripPoint,span,angle,rear,hold,t,rub?plane:undefined,p.force)
     this.tools.forEach((tool,k)=>tool.visible=k===i)
     this.tools[i].rotation.y=p.air?0:p.turn
     this.move[i](p,t)

@@ -16,8 +16,7 @@ export const PALM_BREADTH=FIGURE*(269/1024)*.445
 export const registration={
   grip:  {x:518,y:171,centre:429,wrist:586,cuff:913,width:318,palmY:360,palmX:402},
   pinch: {x:587,y:120,centre:465,wrist:477,cuff:741,width:254,palmY:244,palmX:479},
-  cradle:{x:588,y:220,centre:489,wrist:474,cuff:774,width:307,palmY:345,palmX:509},
-  palm:  {x:510,y:318,centre:494,wrist:505,cuff:773,width:278,palmY:325,palmX:525}
+  cradle:{x:588,y:220,centre:489,wrist:474,cuff:774,width:307,palmY:345,palmX:509}
 }
 export type Hold=keyof typeof registration
 export function handUnit(hold:Hold) {

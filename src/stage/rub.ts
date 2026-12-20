@@ -3,7 +3,8 @@ import {handSurface,fingertipPositions,palmBreadth} from './hand-surface.ts'
 import {add,group} from './helpers.ts'
 import {clamp,type Pose,type Side} from '../engine/models.ts'
 
-// A single moving plane carries both palms. +X runs from the index to
+// Rubbing uses a moving contact plane. Cupping uses independent hinges
+// against the two ears on the same mesh. +X runs from the index to
 // little finger, +Y follows the stroke and +Z leaves the contact patch.
 // Negative world-X reflection is already applied by Arm for the other hand.
 export type RubPlane={centre:T.Vector3,stroke:number,yaw:number,pitch:number,load:number,fan:number}
@@ -45,7 +46,7 @@ function loft(parent:T.Group,material:T.Material,sections:Slice[],facets=32){
 
 function skin(texture:T.Texture){
   return new T.ShaderMaterial({
-    uniforms:{paint:{value:texture},toArm:{value:new T.Matrix3()},load:{value:0},slide:{value:0}},
+    uniforms:{paint:{value:texture},toArm:{value:new T.Matrix3()},load:{value:0},slide:{value:0},cupping:{value:false},slope:{value:0}},
     vertexShader:`
       varying vec3 N;
       varying vec3 view;
@@ -54,6 +55,8 @@ function skin(texture:T.Texture){
       uniform mat3 toArm;
       uniform float load;
       uniform float slide;
+      uniform bool cupping;
+      uniform float slope;
       attribute float digit;
       mat2 hinge(float theta){
         float c=cos(theta),s=sin(theta);
@@ -92,23 +95,36 @@ function skin(texture:T.Texture){
           float along=index?1.:middle?.18:ring?-.32:-1.1;
           float offset=smoothstep(5.5,16.,p.y);
           float curl=(.027+.062*release+.009*(1.+slide*along))*(index?.93:middle?1.:ring?1.07:1.11);
-          bend(q,n,vec2(dip,4.8),-.46*curl);
-          bend(q,n,vec2(pip,5.4),-1.68*curl);
-          bend(q,n,vec2(base.y,6.8),curl*offset);
-          fan(q,n,base,along*(.037+.043*release+.008*slide)*offset);
+          if(cupping){
+            // Four fingers follow the same rounded rim with independent
+            // hinges. Preserve a narrow web and a staggered fingertip arc.
+            float outside=index?0.:middle?.11:ring?.44:1.;
+            bend(q,n,vec2(dip,4.8),-.16-.14*load-.06*outside);
+            bend(q,n,vec2(pip,5.4),-.34-.26*load-.09*outside);
+            float arch=smoothstep(-7.,8.,p.y);
+            mat2 fold=hinge((-slope+.27-.135*load-.08*outside)*arch);
+            q.yz=vec2(0.,6.8)+fold*(q.yz-vec2(0.,6.8));
+            n.yz=fold*n.yz;
+            fan(q,n,base,along*(.012+.015*release)*offset);
+          }else{
+            bend(q,n,vec2(dip,4.8),-.46*curl);
+            bend(q,n,vec2(pip,5.4),-1.68*curl);
+            bend(q,n,vec2(base.y,6.8),curl*offset);
+            fan(q,n,base,along*(.02+.037*release+.007*slide)*offset);
+          }
         }else if(digit>4.5){
           // The thumb has a separate, oblique range of opposition and a
           // single interphalangeal hinge. During rubbing, adduct towards
           // the index and leave a narrow rounded web at the base.
           float web=smoothstep(15.1,23.6,-p.x)*smoothstep(-15.,-3.,p.y);
-          bend(q,n,vec2(.52,10.2),-.208-.023*release);
-          bend(q,n,vec2(-8.,9.5),-.176*web);
-          fan(q,n,vec2(-16.,-18.),(-.262+.017*release+.006*slide)*web);
-          mat2 oppose=hinge((.068+.026*load)*web);
+          bend(q,n,vec2(.52,10.2),cupping?-.39-.12*load:-.208-.023*release);
+          bend(q,n,vec2(-8.,9.5),(cupping?-.55-.11*load:-.176)*web);
+          fan(q,n,vec2(-16.,-18.),(cupping?-.125-.037*load:-.262+.017*release+.006*slide)*web);
+          mat2 oppose=hinge((cupping?.245+.056*load:.068+.026*load)*web);
           q.xz=vec2(-18.,9.)+oppose*(q.xz-vec2(-18.,9.));
           n.xz=oppose*n.xz;
         }
-        q.z=max(.026,q.z);
+        if(!cupping)q.z=max(.026,q.z);
         restNormal=normal;
         N=normalMatrix*n;
         vec4 v=modelViewMatrix*vec4(q,1.);
@@ -221,7 +237,7 @@ function sleeve(cuff:T.Group,texture:T.Texture){
   mesh.geometry.computeVertexNormals()
 }
 
-export class RubbingHand {
+export class PalmRig {
   readonly shape:T.Group
   readonly band:T.Group
   readonly tips=fingertipPositions
@@ -264,8 +280,16 @@ export class RubbingHand {
     grip.addScaledVector(this.z,-.025+.88*clamp(1-load/.25))
     fore.position.copy(grip)
     wrist.copy(this.heel).applyQuaternion(fore.quaternion).add(grip)
+    this.skin.uniforms.cupping.value=false
     this.skin.uniforms.load.value=load
     this.skin.uniforms.slide.value=s*stroke/32
+  }
+  cup(fore:T.Group,wrist:T.Vector3,elbow:T.Vector3,cuff:T.Vector3,load:number,pitch:number){
+    this.skin.uniforms.cupping.value=true
+    this.skin.uniforms.load.value=load
+    this.skin.uniforms.slope.value=pitch
+    this.skin.uniforms.slide.value=0
+    this.attach(fore,wrist,elbow,cuff)
   }
   attach(fore:T.Group,wrist:T.Vector3,elbow:T.Vector3,cuff:T.Vector3){
     this.axis.subVectors(wrist,elbow).normalize().applyQuaternion(this.rotation.copy(fore.quaternion).invert())

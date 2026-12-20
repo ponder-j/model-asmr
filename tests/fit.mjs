@@ -82,18 +82,18 @@ try{
             const style=Object.keys(h.skin).find(x=>h.skin[x].visible)
             const s=registration[style],k=units[style]
             const atPalm=h.grip.clone()
-            if(style==='rub')atPalm.set(0,-7,9)
-            else atPalm.set((s.palmX-s.x)*(style==='palm'?-k:k),(s.y-s.palmY)*k,0)
+            if(style==='palm')atPalm.set(0,-7,9)
+            else atPalm.set((s.palmX-s.x)*k,(s.y-s.palmY)*k,0)
             const vertex=dx=>h.fore.localToWorld(atPalm.clone().add(atPalm.clone().set(dx,0,0))).project(stage.camera)
             const a=vertex(-.5*palm),b=vertex(.5*palm)
             const gate=stage.fovHeight
             let span=Math.hypot((b.x-a.x)*stage.camera.aspect,b.y-a.y)*gate*.5/palm
-            if(h.rubbing.shape.visible){
+            if(h.palmRig.shape.visible){
               // The edge-on pose foreshortens the width. Check true size
               // against the other hands, then measure its camera scale at
               // the hand's actual depth. Keep the projected bound as well.
-              const width=h.rubbing.breadth
-              if(Math.abs(width-palm)>.045*palm||span<.40||span>1.25)throw Error('Rubbing hand breadth '+[width,span])
+              const width=h.palmRig.breadth
+              if(Math.abs(width-palm)>.045*palm||span<.40||span>1.25)throw Error('Palm breadth '+[width,span])
               const centre=h.fore.localToWorld(h.grip.clone().set(0,-7,9))
               const bound=dx=>centre.clone().add(centre.clone().set(dx*.001,0,0)).project(stage.camera)
               span=Math.abs(bound(.5*width).x-bound(-.5*width).x)*stage.camera.aspect*gate*.5/palm

@@ -5,10 +5,11 @@ import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import path from 'node:path'
 import {execFileSync} from 'node:child_process'
 
-export const solo=process.argv.includes('--solo')
+export const hands=process.argv.includes('--hands')
+export const solo=hands||process.argv.includes('--solo')
 const review=solo||process.argv.includes('--review')
 export const ui=review||process.argv.includes('--ui')
-const suffix=solo?'-鲸尾独奏版':review?'-送审版':ui?'-全界面版':''
+const suffix=hands?'-手部修订版':solo?'-鲸尾独奏版':review?'-送审版':ui?'-全界面版':''
 export const release=path.resolve('takes',title+suffix)
 export const movie=title+'-大肥鱼双耳助眠-30分钟'+suffix+'.mp4'
 export const preview=title+'-36秒精选预览'+suffix+'.mp4'

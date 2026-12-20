@@ -1,6 +1,6 @@
 {
   "title": "今夜有鲸",
-  "edition": "全界面 · 鲸尾独奏版",
+  "edition": "全界面 · 手部修订版",
   "audioReference": "master.json",
   "note": "摘要只对应上传前的本地原件。平台重封装或转码后文件摘要会变化，另见 compare-audio.py。",
   "seconds": 1800,
@@ -112,14 +112,14 @@
   ],
   "files": {
     "video": {
-      "filename": "今夜有鲸-大肥鱼双耳助眠-30分钟-鲸尾独奏版.mp4",
-      "bytes": 2081250430,
-      "sha256": "67ab61bea55a319e2e68e0fac332179988e5625d5de2541cd5a4fc1ffafba120"
+      "filename": "今夜有鲸-大肥鱼双耳助眠-30分钟-手部修订版.mp4",
+      "bytes": 2089596996,
+      "sha256": "11d1b8e0b2ae4ae5bf71124ff6368a190de36db34f0c29d889250cf64f95590f"
     },
     "opening": {
-      "filename": "今夜有鲸-36秒精选预览-鲸尾独奏版.mp4",
-      "bytes": 42775961,
-      "sha256": "a0d8610d3a9731ffa99a142357b4e1f9d41d2398db6e48f464773a1ae99975f1"
+      "filename": "今夜有鲸-36秒精选预览-手部修订版.mp4",
+      "bytes": 42774680,
+      "sha256": "55929ff5ee9ee87ba277aba00de27d35ec7e40a8b39f80757b403f7bbd3dd6e7"
     },
     "lossless": {
       "filename": "今夜有鲸-双耳无损.flac",
@@ -130,6 +130,11 @@
       "filename": "重点审看-鲸尾独奏-2分钟.mp4",
       "bytes": 115178485,
       "sha256": "1601a6a32d4177af11630a845a4dfbe1db2c538c1b3a558925cbbb264270c700"
+    },
+    "handReview": {
+      "filename": "重点审看-捂耳与换手-30秒.mp4",
+      "bytes": 31001384,
+      "sha256": "678a62106b9c10b6ab5a8b0a5c32e3d3d7e608ff1a3d2a1730b2083f4bc9bbea"
     }
   },
   "tailMotion": {
@@ -167,6 +172,11 @@
         "rootStepMm": 0.0269
       }
     ]
+  },
+  "palmMotion": {
+    "coverFrames": 6999,
+    "rubFrames": 3360,
+    "rigErrors": 0
   },
   "comparisonToReconstructedMaster": {
     "sampleRate": 48000,
