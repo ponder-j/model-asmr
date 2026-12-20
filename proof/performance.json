@@ -113,8 +113,8 @@
       "start": 1572,
       "end": 1692,
       "name": "潮汐再来",
-      "action": "左耳羽毛 · 右耳鲸尾",
-      "focus": "duet"
+      "action": "鲸尾独奏 · 换耳与轻压",
+      "focus": "tail"
     },
     {
       "number": 15,
@@ -2197,10 +2197,9 @@
     {
       "chapter": 14,
       "step": 3,
-      "name": "羽毛从左耳加入",
+      "name": "右耳边的小弧线",
       "seconds": 12,
       "at": 1550,
-      "left": "feather",
       "tail": "right",
       "mix": {
         "wet": 0.18,
@@ -2212,11 +2211,10 @@
     {
       "chapter": 14,
       "step": 4,
-      "name": "同向慢扫",
+      "name": "滑到左耳慢扫",
       "seconds": 12,
       "at": 1562,
-      "left": "feather",
-      "tail": "right",
+      "tail": "left",
       "mix": {
         "wet": 0.13,
         "spread": 0.81,
@@ -2227,11 +2225,10 @@
     {
       "chapter": 14,
       "step": 5,
-      "name": "羽毛走外圈，尾鳍走内圈",
+      "name": "尾尖贴着耳缘画圈",
       "seconds": 12,
       "at": 1574,
-      "left": "feather",
-      "tail": "right",
+      "tail": "left",
       "mix": {
         "wet": 0.17,
         "spread": 0.96,
@@ -2242,11 +2239,10 @@
     {
       "chapter": 14,
       "step": 6,
-      "name": "左右节奏渐渐错开",
+      "name": "左边两道涟漪",
       "seconds": 11,
       "at": 1586,
-      "left": "feather",
-      "tail": "right",
+      "tail": "left",
       "mix": {
         "wet": 0.11,
         "spread": 0.94,
@@ -2257,10 +2253,9 @@
     {
       "chapter": 14,
       "step": 7,
-      "name": "羽毛从上往下，尾鳍停一停",
+      "name": "回到右侧轻压",
       "seconds": 11,
       "at": 1597,
-      "left": "feather",
       "tail": "right",
       "mix": {
         "wet": 0.24,
@@ -2272,10 +2267,9 @@
     {
       "chapter": 14,
       "step": 8,
-      "name": "左轻右重",
+      "name": "从耳尖缓缓落下",
       "seconds": 11,
       "at": 1608,
-      "left": "feather",
       "tail": "right",
       "mix": {
         "wet": 0.22,
@@ -2287,11 +2281,10 @@
     {
       "chapter": 14,
       "step": 9,
-      "name": "右轻左重",
+      "name": "左侧一掠而过",
       "seconds": 12,
       "at": 1619,
-      "left": "feather",
-      "tail": "right",
+      "tail": "left",
       "mix": {
         "wet": 0.16,
         "spread": 0.96,
@@ -2302,11 +2295,10 @@
     {
       "chapter": 14,
       "step": 10,
-      "name": "最后一次交错",
+      "name": "尾鳍轻轻回旋",
       "seconds": 12,
       "at": 1631,
-      "left": "feather",
-      "tail": "right",
+      "tail": "left",
       "mix": {
         "wet": 0.22,
         "spread": 0.88,
@@ -2317,7 +2309,7 @@
     {
       "chapter": 14,
       "step": 11,
-      "name": "羽毛放下，尾尖轻触",
+      "name": "右耳最后一道浪",
       "seconds": 11.4,
       "at": 1643,
       "tail": "right",

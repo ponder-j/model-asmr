@@ -145,7 +145,7 @@ export async function installCamera({width,height,fps,title,quality}){
     }
     // A slow optical move using the perspective camera. Preserve the full
     // field during broad tail arcs and keep the crown inside the top edge.
-    const peak=meta.focus==='mouth'?.02:meta.focus==='tail'||meta.focus==='duet'?.041:.054
+    const peak=meta.focus==='mouth'?.02:meta.focus==='tail'?.041:.054
     const u=t/duration
     stage.camera.zoom=1.004+peak*(.35+.65*(.5-.5*Math.cos(2*Math.PI*u)))*(.84+.16*Math.sin(t*.183+.7))
     stage.camera.setViewOffset(width,height,0,(stage.camera.zoom-1)*height*.32,width,height)

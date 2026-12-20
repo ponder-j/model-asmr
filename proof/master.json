@@ -1,11 +1,11 @@
 {
   "hash": "SHA-256",
   "files": {
-    "studio.f32": "12e879c254b965d2576595f5fd4125f2caac33ebe1f0b486198118bc48c6ffa3",
-    "main.f32": "f75bf05c1dc8e2debbe84828422b2dab55372efba71be50cc6c10d5e67e14e30",
-    "master.wav": "83aa6972480d71a2e88f8181021571a056fd6e9af0062e7b9b3331760eed680f"
+    "studio.f32": "168cf7362d5550b2005fc228b5834192a9596d7d2ff71aa48e6c26aa27bb91ac",
+    "main.f32": "b191f56535b141c8c139f1b01bf63d393be571412b842ed533ef720496691a7f",
+    "master.wav": "058d6eb7d0bbad554baeff65983e389fc4cfa2601e2b1a87ca72163d8fda8ecc"
   },
-  "stereo24le": "16e64b59342419d01e32c585ea44732be35e225e204426f561e7a8b6b351ef54",
-  "highlights": "150671e12f690b91df00f558a0612d155926aaa7cca4703322dbcac5994ee5ff",
+  "stereo24le": "01b45df5d861268dbd646810e9788e9f50b0d31534903bebd038a64b1a9a8829",
+  "highlights": "f27a345b7f79161d5bb03fcab5ca4e8e380a2da6d13014b247bc52a715298567",
   "description": "studio.f32 为正片的原始输出，main.f32 经过响度整理。master.wav 含 36 秒预览，stereo24le 只校验其中的交错 24 位采样。"
 }

@@ -1,6 +1,6 @@
 {
   "title": "今夜有鲸",
-  "edition": "全界面送审版",
+  "edition": "全界面 · 鲸尾独奏版",
   "audioReference": "master.json",
   "note": "摘要只对应上传前的本地原件。平台重封装或转码后文件摘要会变化，另见 compare-audio.py。",
   "seconds": 1800,
@@ -99,7 +99,7 @@
     },
     {
       "name": "潮汐再来",
-      "action": "左耳羽毛 · 右耳鲸尾",
+      "action": "鲸尾独奏 · 换耳与轻压",
       "start": 1572,
       "end": 1692
     },
@@ -112,20 +112,61 @@
   ],
   "files": {
     "video": {
-      "filename": "今夜有鲸-大肥鱼双耳助眠-30分钟-送审版.mp4",
-      "bytes": 2099262546,
-      "sha256": "934b6ca2380b35feef41852c869e2a5df3f3f1e11f59653c2326cc40eb405a50"
+      "filename": "今夜有鲸-大肥鱼双耳助眠-30分钟-鲸尾独奏版.mp4",
+      "bytes": 2081250430,
+      "sha256": "67ab61bea55a319e2e68e0fac332179988e5625d5de2541cd5a4fc1ffafba120"
     },
     "opening": {
-      "filename": "今夜有鲸-36秒精选预览-送审版.mp4",
-      "bytes": 43302043,
-      "sha256": "9230b41adb7831ba725454161c99fa429773efdd3f3ba144f8b16c59336675fb"
+      "filename": "今夜有鲸-36秒精选预览-鲸尾独奏版.mp4",
+      "bytes": 42775961,
+      "sha256": "a0d8610d3a9731ffa99a142357b4e1f9d41d2398db6e48f464773a1ae99975f1"
     },
     "lossless": {
       "filename": "今夜有鲸-双耳无损.flac",
-      "bytes": 322340000,
-      "sha256": "3ddb61e5263e6a86dd0b7449d8a43a7657dd535193cd3d4f60b0e14fb8ef0800"
+      "bytes": 319872744,
+      "sha256": "4f9a65aeaedb0e3db7d0716a02ef8d1531925b05dd96343d10b957383def51df"
+    },
+    "tail": {
+      "filename": "重点审看-鲸尾独奏-2分钟.mp4",
+      "bytes": 115178485,
+      "sha256": "1601a6a32d4177af11630a845a4dfbe1db2c538c1b3a558925cbbb264270c700"
     }
+  },
+  "tailMotion": {
+    "frames": 14034,
+    "activeHandFrames": 0,
+    "earChanges": [
+      {
+        "atMovieSeconds": 300.0167,
+        "belowTableMm": 32.9,
+        "rootStepMm": 0.0099
+      },
+      {
+        "atMovieSeconds": 348.0167,
+        "belowTableMm": 32.513,
+        "rootStepMm": 0.0013
+      },
+      {
+        "atMovieSeconds": 1598.0167,
+        "belowTableMm": 33.191,
+        "rootStepMm": 0.0009
+      },
+      {
+        "atMovieSeconds": 1633.0167,
+        "belowTableMm": 32.682,
+        "rootStepMm": 0.0004
+      },
+      {
+        "atMovieSeconds": 1655.0167,
+        "belowTableMm": 32.976,
+        "rootStepMm": 0.009
+      },
+      {
+        "atMovieSeconds": 1679.0167,
+        "belowTableMm": 33.149,
+        "rootStepMm": 0.0269
+      }
+    ]
   },
   "comparisonToReconstructedMaster": {
     "sampleRate": 48000,
@@ -145,14 +186,14 @@
     "blockSeconds": 4,
     "L": {
       "blocks": 450,
-      "medianCorrelation": 0.9997759157109276,
+      "medianCorrelation": 0.9997440666055877,
       "minimumCorrelation": 0.989748001782656,
       "weakestBlockAtSeconds": 960,
       "below0.9Seconds": []
     },
     "R": {
       "blocks": 450,
-      "medianCorrelation": 0.9996345283690857,
+      "medianCorrelation": 0.9997172470697764,
       "minimumCorrelation": 0.9355565726619365,
       "weakestBlockAtSeconds": 1280,
       "below0.9Seconds": []

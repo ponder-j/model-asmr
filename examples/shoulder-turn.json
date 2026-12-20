@@ -1,5 +1,5 @@
 {
-  "title": "回眸 · 鲸尾与羽毛",
+  "title": "回眸 · 鲸尾回旋",
   "end": "pause",
   "fadeOut": 1.2,
   "steps": [
@@ -19,14 +19,9 @@
     },
     {
       "seconds": 5,
-      "label": "尾鳍与羽毛",
-      "left": {
-        "tool": "feather",
-        "zone": "rim",
-        "pressure": 0.44,
-        "cycles": 2
-      },
+      "label": "尾鳍沿耳廓画圈",
       "tail": {
+        "motion": "circle",
         "side": "right",
         "cycles": 2,
         "pressure": 0.5

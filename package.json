@@ -15,6 +15,7 @@
     "test:motion": "node tests/mouth-motion.mjs",
     "test:projection": "node tests/projection.mjs",
     "test:fit": "node tests/fit.mjs",
+    "test:tail": "node tests/tail-rest.mjs",
     "test:studio": "npm run build:studio && node tests/live.mjs && node tests/browser.mjs && node tests/director.mjs && node tests/scope.mjs && node tests/sources.mjs",
     "test:sources": "node tests/sources.mjs",
     "dev": "npm run build && vite preview --host 127.0.0.1",

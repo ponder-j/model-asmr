@@ -60,14 +60,18 @@ MCP 的标准输入输出入口是 [control/mcp.mjs](../control/mcp.mjs)。如�
     {"seconds": 0.6},
     {
       "seconds": 8,
-      "left": {"tool": "swab", "zone": "canal", "depth": 0.4, "cycles": 5},
+      "left": {"tool": "swab", "zone": "canal", "depth": 0.4, "cycles": 5}
+    },
+    {"seconds": 1.5, "turn": "away"},
+    {
+      "seconds": 8,
       "tail": {"side": "right", "motion": "circle", "cycles": 2, "pressure": 0.67}
     }
   ]
 }
 ```
 
-- 每份 score 有 1 至 256 个 steps。每段 0.25 至 180 秒，省略某侧使其休息，两手和尾鳍都省略就留白。左右始终按听众的耳机声道定义。单条鲸尾用独立的 tail 指定 side，不要同时生成两条。
+- 每份 score 有 1 至 256 个 steps。每段 0.25 至 180 秒，省略某侧使其休息，两手和尾鳍都省略就留白。左右始终按听众的耳机声道定义。鲸尾用单独的 `tail` 轨道指定 `side`。转身扫尾时双手放在腿上，旧谱中同段写入的手部道具也会休息。若想穿插手部演奏，分成单独段落，在转回正面后再启用。
 - end 可为 pause、rest 或 auto。分别表示自然结束后暂停、保持音频会话静音等待续写、交还本地演奏。fadeOut 是队列末端渐弱的秒数。连续主持时提前追加，最后一段再淡出。
 - pressure 在 0 到 1 之间。cycles 是每段动作次数，phase 是一个周期内的起始偏移。常用耳部动作为 sweep、circle、tap、press、hold。x 为朝外的相对位置，y 为高低，dx、dy 是行程，均为 −1 到 1。angle 调握柄倾角，18 至 52 度。
 - 采耳时 zone 可选 roam、rim、bowl、canal，对应巡游、耳廓、耳窝和耳道。只有 canal 使用 depth，0 到 1 表示该道具相对于虚拟行程上限的探入量。棉签行程最长，其余由模型尺寸约束。可用道具见 catalog。

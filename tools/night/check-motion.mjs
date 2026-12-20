@@ -35,13 +35,32 @@ try{
     const pad=surface.boundingBox.min.z
     const other=vector.clone()
     const old=[null,null]
+    let lastFin
+    const swaps=[]
     const travel={frames:0,pivot:0,sleeve:0,elbow:0,wrist:0,peak:{pivot:0,sleeve:0,elbow:0,wrist:0}}
-    const stats=window.motionCount={travel,frames:0,arms:0,paired:0,maxTilt:0,maxSlipError:0,maxAngle:0,linkError:0,floor:1e3,margin:1e3,gap:1e3,angleAt:0,gapAt:0}
+    const stats=window.motionCount={travel,frames:0,arms:0,tailFrames:0,restsBroken:0,restingRms:0,swaps,paired:0,maxTilt:0,maxSlipError:0,maxAngle:0,linkError:0,floor:1e3,margin:1e3,gap:1e3,angleAt:0,gapAt:0}
     window.solveFrames=frames=>{
       for(const f of frames){
         stats.frames++
         const t=f.time
         stage.pan+=((f.levels[1]-f.levels[0])*6-stage.pan)*.04
+        if(f.tail){
+          stats.tailFrames++
+          if(f.visible.some(Boolean)||f.lips)stats.restsBroken++
+          stats.restingRms=Math.max(stats.restingRms,f.trace.sources[0].rms,f.trace.sources[1].rms)
+          if(f.tail.swap>.85){
+            root.animate(t,false,true,stage.pan,null)
+            const fin=stage.fluke
+            fin.update(f.tail,t,root.back)
+            fin.fin.computeBoundingBox()
+            const top=fin.fin.boundingBox.max.y
+            const anchor=fin.curve.v0.x*f.tail.side
+            if(lastFin&&t-lastFin.t<.02&&lastFin.side!==f.tail.side){
+              swaps.push({at:t,clearance:TABLE-Math.max(top,lastFin.top),lateralStep:Math.abs(anchor-lastFin.anchor)})
+            }
+            lastFin={t,side:f.tail.side,top,anchor}
+          }
+        }
         if(f.turn||f.lips||!f.visible[0]&&!f.visible[1])continue
         const back=!!f.tail&&!(f.visible[0]&&f.visible[1])
         const body=back?root.back:root.root
@@ -107,6 +126,12 @@ try{
   console.log(stats)
   assert.equal(stats.frames,105840)
   assert.ok(stats.arms>100000&&stats.paired>3000)
+  assert.ok(stats.tailFrames>13000)
+  assert.equal(stats.restsBroken,0,'Unexpected hand or prop during a seated tail pass')
+  assert.ok(stats.restingRms<1e-9,'an active handheld source is audible during a tail pass')
+  const changes=chapters.reduce((n,c)=>n+c.score.steps.filter((cue,i)=>i&&cue.tail&&c.score.steps[i-1].tail&&cue.tail.side!==c.score.steps[i-1].tail.side).length,0)
+  assert.equal(stats.swaps.length,changes)
+  assert.ok(stats.swaps.every(s=>s.clearance>8&&s.lateralStep<1),'tail switched above the desk or jumped across the waist')
   assert.ok(stats.maxAngle<26&&stats.linkError<.01&&stats.floor>0&&stats.margin>0)
   assert.ok(stats.travel.pivot>100&&stats.travel.sleeve>1000,'frozen upper arm')
   assert.ok(stats.gap>=0&&stats.gap<.1,'palm surfaces must approach without overlap')

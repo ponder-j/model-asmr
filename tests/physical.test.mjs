@@ -97,7 +97,7 @@ test('every instrument is audible, finite and peak-limited at both volume extrem
     assert.ok(energy(render(s,.05)[0])<1e-12,m.id)
   }
 })
-test('two hands and one independent fin share a clock and follow a continuous action queue',()=>{
+test('legacy mixed scores park both props during a tail pass and preserve the queue',()=>{
   const s=createStudio()
   const cue={seconds:2,left:{tool:'brush'},right:{tool:'wood',cycles:3},tail:{side:'left',motion:'circle'}}
   score(s,{steps:[cue]})
@@ -106,6 +106,12 @@ test('two hands and one independent fin share a clock and follow a continuous ac
   assert.equal(f.tail.side,-1)
   assert.equal(f.hands[1].tool,4)
   assert.equal(f.hands[0].tool,0)
+  assert.deepEqual(f.visible,[false,false])
+  for(let side=0;side<2;side++){
+    assert.equal(f.hands[side].swap,1)
+    assert.equal(f.trace.sources[side].rms,0)
+    assert.equal(f.hands[side].force,0)
+  }
   assert.ok(f.tail.force>0)
   score(s,{steps:[{seconds:1.7,tail:{side:'right'}}],end:'rest'},true)
   assert.ok(s.frame().score.remaining>2.7)

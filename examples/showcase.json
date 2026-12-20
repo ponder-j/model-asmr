@@ -12,7 +12,7 @@
     {"seconds":5.7,"label":"木头汤","left":{"tool":"soup","motion":"stir","cycles":5,"pressure":0.71},"right":{"tool":"soup","motion":"stir","cycles":5,"pressure":0.68}},
     {"seconds":0.5},
     {"seconds":9.5,"label":"鲸尾","tail":{"side":"right","cycles":3,"dy":0.87,"pressure":0.63}},
-    {"seconds":7.4,"label":"手尾合奏","left":{"tool":"brush","cycles":2,"pressure":0.52,"dy":0.82},"tail":{"side":"right","cycles":2,"motion":"circle","pressure":0.79,"dx":0.46,"dy":0.81}},
+    {"seconds":7.4,"label":"尾鳍画圈","tail":{"side":"right","cycles":2,"motion":"circle","pressure":0.79,"dx":0.46,"dy":0.81}},
     {"seconds":6.9,"label":"晚安","tail":{"side":"right","cycles":2,"motion":"sweep","pressure":0.58,"dy":0.63}}
   ]
 }

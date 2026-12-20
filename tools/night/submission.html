@@ -127,12 +127,12 @@ function refresh(){
    if(b.getAttribute('aria-current')===next)continue
    b.setAttribute('aria-current',next)
    if(q===i){
-     const list=el('list'),y=b.getBoundingClientRect().top-list.getBoundingClientRect().top
+   const list=el('list'),y=b.getBoundingClientRect().top-list.getBoundingClientRect().top
      if(y<0||y+b.offsetHeight>list.clientHeight)list.scrollTop+=y-12
    }
  }
  const title=index===0?'九个片段，每段 4 秒。00:16 看搓手，00:28 听隔空轻吻。':
-   index===1?'00:00 搓手　00:12 捂耳　00:16 弹舌换边　00:26 轻吻':
+   index===1?(info.solo?'全片 26:12 至 28:12。转身后双手放低，尾鳍单独拂耳、画圈和轻压。':'00:00 搓手　00:12 捂耳　00:16 弹舌换边　00:26 轻吻'):
    q<0?'今夜有鲸':time(info.chapters[q].start)+'　'+info.chapters[q].name+'　·　'+info.chapters[q].action
  if(el('caption').textContent!==title)el('caption').textContent=title
 }

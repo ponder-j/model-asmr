@@ -59,3 +59,23 @@ test('dedicated shoulder turns leave both hands at rest, then enter the fin in p
   assert.equal(s.frame().turn.take,'home')
   assert.throws(()=>parseScore({steps:[{seconds:1,turn:'home',tail:{side:'right'}}]}))
 })
+
+test('the second tail solo and its preview use no handheld sources',()=>{
+  assert.deepEqual(chapters.filter(c=>c.focus==='tail').map(c=>c.number),[3,14])
+  for(const cue of full.steps)if(cue.tail){
+    assert.ok(!cue.left&&!cue.right)
+    assert.ok(!/羽毛|合奏/.test(cue.label))
+  }
+  assert.equal(highlights[8].chapter,14)
+  let t=0
+  for(const step of chapters[13].score.steps){
+    const cut=highlights[8]
+    if(t<=cut.seconds&&t+step.seconds>=cut.seconds+4){
+      assert.equal(step.tail.side,'left')
+      assert.equal(step.tail.motion,'circle')
+      return
+    }
+    t+=step.seconds
+  }
+  assert.fail('The highlight must fit inside one uninterrupted tail cue')
+})

@@ -206,18 +206,20 @@ export class Stage {
     this.pan+=((b-a)*6-this.pan)*dt*2.4
     this.actress.animate(this.clock,still,this.frame.running,this.pan,this.frame.lips)
     this.microphone.update(this.frame)
-    const [left,right]=this.frame.visible
-    // Only the shoulder facing the audience can reach back in this pose.
-    const turned=!this.frame.tail||this.frame.lips||left&&right ? 0 : (left?1:right?-1:1)
+    // Use the complete seated back painting. Its relaxed upper arm leads
+    // down behind the desk to the lap. Never mirror the torso to chase
+    // the ear or draw a second, floating hand over the resting sleeve.
+    const resting=!!this.frame.tail||!!this.frame.turn
+    const turned=this.frame.tail&&!this.frame.lips?1:0
     this.actress.setTurned(turned,dt,still,this.frame.turn)
     this.fluke.update(this.actress.inFlight?null:this.frame.tail,this.frame.time,turned?this.actress.back:null)
-    const paired=this.tandem.update(this.frame)
-    const contact=contactPlane(...this.frame.hands)
-    if(this.actress.inFlight)this.tandem.root.visible=false
+    const paired=!resting&&this.tandem.update(this.frame)
+    const contact=resting?undefined:contactPlane(...this.frame.hands)
+    if(resting||this.actress.inFlight)this.tandem.root.visible=false
     for(let j=0;j<2;j++) {
       const h=this.hands[j], p=this.frame.hands[j]
       const act=catalog[p.tool]
-      h.root.visible=h.hand.object.visible=!this.actress.inFlight && this.frame.visible[j] && (act.player==='hand'||act.player==='palm')
+      h.root.visible=h.hand.object.visible=!resting && !this.actress.inFlight && this.frame.visible[j] && (act.player==='hand'||act.player==='palm')
       if(h.root.visible)h.update(p,still?0:this.move,!!turned,turned?this.actress.back:this.actress.root,paired,contact)
     }
     this.actress.portrait.material.uniforms.hands.value.set(+this.hands[0].root.visible,+this.hands[1].root.visible)

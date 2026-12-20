@@ -7464,32 +7464,13 @@
     },
     {
       "seconds": 12,
-      "label": "潮汐再来 · 羽毛从左耳加入",
+      "label": "潮汐再来 · 右耳边的小弧线",
       "ease": 0.72,
       "mix": {
         "wet": 0.18,
         "spread": 0.92,
         "gainDb": -1.4,
         "ramp": 3.48
-      },
-      "left": {
-        "tool": "feather",
-        "zone": "rim",
-        "cycles": 3,
-        "timing": [
-          0.84,
-          0.98,
-          1.08,
-          1.11,
-          0.9,
-          1.16,
-          0.97,
-          0.79
-        ],
-        "pressure": 0.55,
-        "dy": 0.69,
-        "phase": 0.58,
-        "angle": 31
       },
       "tail": {
         "tool": "tail",
@@ -7504,7 +7485,7 @@
           0.88,
           1.12
         ],
-        "pressure": 0.53,
+        "pressure": 0.62,
         "path": [
           [
             0,
@@ -7554,31 +7535,13 @@
     },
     {
       "seconds": 12,
-      "label": "潮汐再来 · 同向慢扫",
+      "label": "潮汐再来 · 滑到左耳慢扫",
       "ease": 0.72,
       "mix": {
         "wet": 0.13,
         "spread": 0.81,
         "gainDb": -2,
         "ramp": 3.48
-      },
-      "left": {
-        "tool": "feather",
-        "zone": "roam",
-        "cycles": 3,
-        "timing": [
-          0.61,
-          0.84,
-          1.36,
-          0.96,
-          1.23,
-          1.08,
-          0.57
-        ],
-        "pressure": 0.61,
-        "dy": 0.67,
-        "phase": 0.23,
-        "angle": 31
       },
       "tail": {
         "tool": "tail",
@@ -7593,40 +7556,22 @@
           0.97,
           0.79
         ],
-        "pressure": 0.59,
+        "pressure": 0.61,
         "x": 0.3,
         "dy": 0.74,
         "phase": 0.23,
-        "side": "right"
+        "side": "left"
       }
     },
     {
       "seconds": 12,
-      "label": "潮汐再来 · 羽毛走外圈，尾鳍走内圈",
+      "label": "潮汐再来 · 尾尖贴着耳缘画圈",
       "ease": 0.72,
       "mix": {
         "wet": 0.17,
         "spread": 0.96,
         "gainDb": -1.7,
         "ramp": 3.48
-      },
-      "left": {
-        "tool": "feather",
-        "zone": "rim",
-        "cycles": 4,
-        "timing": [
-          0.63,
-          1.11,
-          1.28,
-          0.47,
-          0.76,
-          1.36,
-          0.72
-        ],
-        "pressure": 0.57,
-        "dy": 0.69,
-        "phase": 0.09,
-        "angle": 31
       },
       "tail": {
         "tool": "tail",
@@ -7645,37 +7590,18 @@
         "dx": 0.44,
         "dy": 0.59,
         "phase": 0.57,
-        "side": "right"
+        "side": "left"
       }
     },
     {
       "seconds": 11,
-      "label": "潮汐再来 · 左右节奏渐渐错开",
+      "label": "潮汐再来 · 左边两道涟漪",
       "ease": 0.72,
       "mix": {
         "wet": 0.11,
         "spread": 0.94,
         "gainDb": -1.7,
         "ramp": 3.19
-      },
-      "left": {
-        "tool": "feather",
-        "zone": "bowl",
-        "cycles": 3,
-        "timing": [
-          1.19,
-          0.83,
-          1.14,
-          0.89,
-          0.56,
-          1.01,
-          1.16,
-          0.65
-        ],
-        "pressure": 0.43,
-        "dy": 0.69,
-        "phase": 0.66,
-        "angle": 31
       },
       "tail": {
         "tool": "tail",
@@ -7689,7 +7615,7 @@
           1.36,
           0.72
         ],
-        "pressure": 0.54,
+        "pressure": 0.58,
         "path": [
           [
             0,
@@ -7740,34 +7666,18 @@
             -0.16
           ]
         ],
-        "side": "right"
+        "side": "left"
       }
     },
     {
       "seconds": 11,
-      "label": "潮汐再来 · 羽毛从上往下，尾鳍停一停",
+      "label": "潮汐再来 · 回到右侧轻压",
       "ease": 0.72,
       "mix": {
         "wet": 0.24,
         "spread": 0.87,
         "gainDb": -1.4,
         "ramp": 3.19
-      },
-      "left": {
-        "tool": "feather",
-        "zone": "rim",
-        "cycles": 4,
-        "timing": [
-          0.91,
-          1.14,
-          0.97,
-          1.08,
-          0.87
-        ],
-        "pressure": 0.58,
-        "dy": 0.82,
-        "phase": 0.14,
-        "angle": 31
       },
       "tail": {
         "tool": "tail",
@@ -7783,73 +7693,20 @@
           1.16,
           0.65
         ],
-        "pressure": 0.47,
+        "pressure": 0.55,
         "dy": 0.47,
         "side": "right"
       }
     },
     {
       "seconds": 11,
-      "label": "潮汐再来 · 左轻右重",
+      "label": "潮汐再来 · 从耳尖缓缓落下",
       "ease": 0.72,
       "mix": {
         "wet": 0.22,
         "spread": 0.97,
         "gainDb": -1.4,
         "ramp": 3.19
-      },
-      "left": {
-        "tool": "feather",
-        "cycles": 3,
-        "timing": [
-          0.72,
-          1.15,
-          0.94,
-          1.32,
-          0.72,
-          1.06,
-          0.64
-        ],
-        "pressure": 0.39,
-        "phase": 0,
-        "path": [
-          [
-            0,
-            0.29,
-            0.74,
-            -0.25
-          ],
-          [
-            0.12,
-            0.16,
-            0.57,
-            0.54
-          ],
-          [
-            0.31,
-            0.08,
-            -0.27,
-            0.77
-          ],
-          [
-            0.48,
-            0.33,
-            -0.72,
-            0.22
-          ],
-          [
-            0.66,
-            0.62,
-            -0.33,
-            -0.19
-          ],
-          [
-            1,
-            0.29,
-            0.74,
-            -0.25
-          ]
-        ]
       },
       "tail": {
         "tool": "tail",
@@ -7905,32 +7762,13 @@
     },
     {
       "seconds": 12,
-      "label": "潮汐再来 · 右轻左重",
+      "label": "潮汐再来 · 左侧一掠而过",
       "ease": 0.72,
       "mix": {
         "wet": 0.16,
         "spread": 0.96,
         "gainDb": -1.7,
         "ramp": 3.48
-      },
-      "left": {
-        "tool": "feather",
-        "zone": "roam",
-        "cycles": 4,
-        "timing": [
-          0.92,
-          1.3,
-          0.56,
-          1.14,
-          1.28,
-          0.75,
-          0.88,
-          1.12
-        ],
-        "pressure": 0.59,
-        "dy": 0.69,
-        "phase": 0.76,
-        "angle": 31
       },
       "tail": {
         "tool": "tail",
@@ -7944,7 +7782,7 @@
           1.06,
           0.64
         ],
-        "pressure": 0.47,
+        "pressure": 0.53,
         "phase": 0.31,
         "path": [
           [
@@ -7984,37 +7822,18 @@
             -0.25
           ]
         ],
-        "side": "right"
+        "side": "left"
       }
     },
     {
       "seconds": 12,
-      "label": "潮汐再来 · 最后一次交错",
+      "label": "潮汐再来 · 尾鳍轻轻回旋",
       "ease": 0.72,
       "mix": {
         "wet": 0.22,
         "spread": 0.88,
         "gainDb": -2.1,
         "ramp": 3.48
-      },
-      "left": {
-        "tool": "feather",
-        "zone": "rim",
-        "cycles": 3,
-        "timing": [
-          0.84,
-          0.98,
-          1.08,
-          1.11,
-          0.9,
-          1.16,
-          0.97,
-          0.79
-        ],
-        "pressure": 0.45,
-        "dy": 0.69,
-        "phase": 0.16,
-        "angle": 31
       },
       "tail": {
         "tool": "tail",
@@ -8029,7 +7848,7 @@
           0.88,
           1.12
         ],
-        "pressure": 0.54,
+        "pressure": 0.58,
         "phase": 0.48,
         "path": [
           [
@@ -8075,12 +7894,12 @@
             -0.32
           ]
         ],
-        "side": "right"
+        "side": "left"
       }
     },
     {
       "seconds": 11.4,
-      "label": "潮汐再来 · 羽毛放下，尾尖轻触",
+      "label": "潮汐再来 · 右耳最后一道浪",
       "ease": 0.72,
       "mix": {
         "wet": 0.33,

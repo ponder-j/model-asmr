@@ -297,8 +297,8 @@ export class Controls {
     refresh()
     el('play-concert').onclick=()=>void perform({...full,steps:full.steps.slice(Number(choice.value))})
     const programs=[night,fluke,whale,water,ears,tide,close,study] as unknown as Score[]
-    const desc=['刷毛、木音和鲸尾，渐弱收尾','尾鳍拂过两耳，轻轻按揉','一只手和鲸尾交错演奏','摇动、换向、挤压与贴麦','耳廓、耳窝、耳道浅处和深处','六件道具，从左到右','侧身贴麦，听口腔音在两耳间交替','双手演奏、水声、贴麦和鲸尾']
-    const images=[0,TAIL,1,29,2,5,37,31]
+    const desc=['刷毛、木音和鲸尾，渐弱收尾','尾鳍拂过两耳，轻轻按揉','手放膝上，尾鳍从右耳绕向左耳','摇动、换向、挤压与贴麦','耳廓、耳窝、耳道浅处和深处','六件道具，从左到右','侧身贴麦，听口腔音在两耳间交替','双手演奏、水声、贴麦和鲸尾']
+    const images=[0,TAIL,TAIL,29,2,5,37,31]
     for(const [i,score] of programs.entries()) {
       const button=document.createElement('button')
       button.className='option'

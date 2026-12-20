@@ -308,7 +308,16 @@ export class Hand {
     p.swap=directed?.swap ?? change
     p.technique=directed?.technique??(config.technique==='auto'||!m.options.includes(config.technique)?m.action:config.technique)
     p.zone=depthLimit[m.id]?(directed?.zone??config.zone):'roam'
-    if(m.player==='mouth') {
+    // A pointer on the tail steers Fin.tip, which always has a directive.
+    // Keep the two idle hand masses off the silicone. Pointer release
+    // timing above still runs, so a brief touch cannot stick down.
+    const parkedTailInput=!directed&&m.player==='tail'
+    if(parkedTailInput||m.player==='mouth') {
+      if(parkedTailInput){
+        p.speed=p.energy=p.bend=p.slosh=p.flow=0
+        p.w=13
+        this.vibration=this.springU=this.springV=0
+      }
       this.tool=tool
       p.air=false
       p.force=p.insertion=p.stroke=p.turn=p.slide=p.flex=p.hit=p.grip=0

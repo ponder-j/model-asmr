@@ -208,8 +208,18 @@ export class ScorePlayer {
       this.turn.progress=fraction
     }else this.turn=null
     for(let i=0;i<2;i++) {
-      const track=i===0 ? step.left : step.right
+      // A turned performer rests both hands on her lap. Accept older
+      // scores with a simultaneous prop, but park it without excitation.
+      // The tail, its microphone side and its trajectory stay independent.
+      const requested=i===0 ? step.left : step.right
+      const track=step.tail?undefined:requested
       const pose=this.hands[i], prev=this.old[i]
+      if(step.tail&&requested){
+        pose.tool=props.indexOf(requested.tool)
+        pose.technique=requested.motion??materials[pose.tool].action
+        pose.power=pose.phase=pose.distance=pose.depth=0
+        pose.zone='roam'
+      }
       this.visible[i]=!!track
       pose.swap=0
       sample(track,fraction,force,pose)
@@ -247,9 +257,10 @@ export class ScorePlayer {
         if (willChange) pose.swap=1-Math.abs(2*b-1)
         else if(track&&!prev.active)pose.swap=1-b
       }
+      if(step.tail&&requested)pose.swap=1
       if(step.ease&&track&&materials[pose.tool].player!=='mouth'){
         const after=this.queue[this.index+1]
-        if(after&&!(i?after.right:after.left)){
+        if(after&&(after.tail||!(i?after.right:after.left))){
           pose.swap=Math.max(pose.swap,1-smooth((step.seconds-this.elapsed)/Math.min(.45,ramp)))
         }
       }

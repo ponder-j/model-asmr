@@ -5,9 +5,10 @@ import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import path from 'node:path'
 import {execFileSync} from 'node:child_process'
 
-const review=process.argv.includes('--review')
+export const solo=process.argv.includes('--solo')
+const review=solo||process.argv.includes('--review')
 export const ui=review||process.argv.includes('--ui')
-const suffix=review?'-送审版':ui?'-全界面版':''
+const suffix=solo?'-鲸尾独奏版':review?'-送审版':ui?'-全界面版':''
 export const release=path.resolve('takes',title+suffix)
 export const movie=title+'-大肥鱼双耳助眠-30分钟'+suffix+'.mp4'
 export const preview=title+'-36秒精选预览'+suffix+'.mp4'
@@ -34,7 +35,7 @@ function makeDocs(dir){
 
 戴上耳机，把音量调到舒服的位置。今晚的第一阵风，是鲸尾从右耳拂过。
 
-前 36 秒是九个片段的预览。想直接听正片从 00:36 开始，想看鲸尾可以跳到 04:12 和 26:12。后一次是左耳羽毛、右耳尾鳍一起演奏。
+前 36 秒是九个片段的预览。想直接听正片从 00:36 开始，想看鲸尾可以跳到 04:12 和 26:12。第二段里，尾鳍从右耳缓缓滑到左耳，沿着耳缘绕圈，再回到右耳轻压。
 
 ${ui?'右侧可以看到双耳波形、频谱和发声时的动作参数。前 36 秒会依次演示几个面板，正片保留常驻界面。\n\n源码、160 段动作谱及声源复算清单\nhttps://github.com/ponder-j/model-asmr\n下载后可用 Node.js 24 运行 node tools/night/verify-source.mjs --quick，复算正片开头 11 秒。线上视频经过有损编码，校验在编码之前进行。\n\n':''}${timeLine}
 

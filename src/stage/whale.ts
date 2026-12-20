@@ -106,10 +106,11 @@ export class Whale {
     this.root.scale.x=p.side
     position(this.tip,1,p.u,p.v,p.w-16+Math.min(p.flex*.45,4))
     const sweep=p.swap
+    const fold=smooth((sweep-.31)/.63)
     const x=this.tip[0]+12*sweep-p.force*9
-    const y=this.tip[1]-174*sweep
+    const y=this.tip[1]
     const z=this.tip[2]-85*sweep
-    const roll=.92+.115*Math.sin(time*1.13)+.008*p.sway+.078*p.lean
+    const roll=(.92+.115*Math.sin(time*1.13)+.008*p.sway+.078*p.lean)*(1-sweep)
     const ca=Math.cos(roll),sa=Math.sin(roll)
     this.side.set(ca,sa,-.04).normalize()
     this.axis.set(-sa,ca,-.147).normalize()
@@ -117,16 +118,26 @@ export class Whale {
     const span=83, length=63.4
     this.centre.set(x,y,z).addScaledVector(this.side,span).addScaledVector(this.axis,-length)
     const origin=this.centre
-    const tipBend=.88*p.curve+.58*p.sway
+    const tipBend=(.88*p.curve+.58*p.sway)*(1-fold)
     if(back) {
       this.base.set(.013,-.275,.082)
       back.localToWorld(this.base).multiplyScalar(1000)
       this.base.x*=p.side
     } else this.base.set(54,-179,-260)
+    // Follow the seated waist down behind the desk during an ear change.
+    // Both branches use the same neutral path in world space. A side
+    // switch can only mirror the hidden flukes, never the visible root.
+    const out=1-fold
+    origin.x+=(this.base.x-origin.x)*fold
+    origin.y+=(this.base.y-154-origin.y)*sweep
+    origin.z+=(this.base.z-102-origin.z)*fold
     this.curve.v0.copy(this.base)
-    this.curve.v1.set(this.base.x+115+14*Math.sin(time*.82),-147+y*.14,back?-106:-195)
-    this.curve.v2.copy(origin).addScaledVector(this.axis,-126)
-    this.curve.v2.z=origin.z-52
+    const lift=-147+(y-174*sweep)*.14
+    this.curve.v1.set(this.base.x+(115+14*Math.sin(time*.82))*out,
+      lift+(this.base.y-58-lift)*fold,(back?-106:-195)*out+(this.base.z-45)*fold)
+    this.curve.v2.copy(origin).addScaledVector(this.axis,-126*out)
+    this.curve.v2.y+=59*fold
+    this.curve.v2.z=origin.z-52*out+18*fold
     this.curve.v3.copy(origin).addScaledVector(this.axis,12)
     const body=this.shaft.getAttribute('position') as T.BufferAttribute
     this.curve.updateArcLengths()

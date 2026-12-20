@@ -51,7 +51,7 @@ export const cue=z.strictObject({
     ramp:z.number().min(0).max(15).optional()
   }).optional().describe('Per-cue reverb, width and gain trim. Ramp is settling time in seconds. Does not change the listener volume.'),
   left:track.optional(),right:track.optional(),
-  tail:track.safeExtend({tool:z.literal('tail').default('tail'),side:z.enum(['left','right'])}).optional().describe('One independent whale tail. Can accompany either or both hands.')
+  tail:track.safeExtend({tool:z.literal('tail').default('tail'),side:z.enum(['left','right'])}).optional().describe('One whale tail. The performer turns and rests both hands on her lap. Use a separate cue for hand props.')
 }).superRefine((step,c)=>{
   if(step.turn&&(step.left||step.right||step.tail))c.addIssue({code:'custom',message:'Rest the hands and tail during turn'})
   if(step.left?.tool==='tail'||step.right?.tool==='tail')c.addIssue({code:'custom',message:'Use tail: {side:"left" or "right", ...}, not left.tool or right.tool for the single whale tail'})

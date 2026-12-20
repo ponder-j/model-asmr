@@ -1,6 +1,6 @@
 {
   "format": "Math.round(float32 * 32767) → Int16LE, interleaved",
-  "sha256": "9c207bb1d724f944bc6d1df821d0c3cd2b685fb36dc06ec04e88fe0b5610b260",
+  "sha256": "fdef1e576c6a7a831abc417033674d731441ba93883acf3c428be8fabf985db8",
   "chunks": [
     {
       "name": "月光落在刷尖",
@@ -70,12 +70,12 @@
     {
       "name": "潮汐再来",
       "frames": 5760000,
-      "sha256": "a1a9dd904fb0ab1f394bba7bbf82a1e8ed8e2d7f1c61f649ea74cff624aa02f8"
+      "sha256": "dcf6dde8b6c703faa37a506830e0a1a0b9386f8f809fca22047d39961947958a"
     },
     {
       "name": "月落晚安",
       "frames": 5184000,
-      "sha256": "4d1cab58cbe74aa0b966f96ea1724fed7abee43351a93766686962ebf401c6f3"
+      "sha256": "ad993644d73af0bbb8b34e87102db41b7a458cdee20a56f77300a8f21a2cdec9"
     }
   ]
 }
