@@ -1,3 +1,4 @@
+import {contactPlane} from './rub.ts'
 import {composition,TABLE} from './scale.ts'
 import {Whale} from './whale.ts'
 import {Tandem} from './tandem.ts'
@@ -211,12 +212,13 @@ export class Stage {
     this.actress.setTurned(turned,dt,still,this.frame.turn)
     this.fluke.update(this.actress.inFlight?null:this.frame.tail,this.frame.time,turned?this.actress.back:null)
     const paired=this.tandem.update(this.frame)
+    const contact=contactPlane(...this.frame.hands)
     if(this.actress.inFlight)this.tandem.root.visible=false
     for(let j=0;j<2;j++) {
       const h=this.hands[j], p=this.frame.hands[j]
       const act=catalog[p.tool]
       h.root.visible=h.hand.object.visible=!this.actress.inFlight && this.frame.visible[j] && (act.player==='hand'||act.player==='palm')
-      if(h.root.visible)h.update(p,still?0:this.move,!!turned,turned?this.actress.back:this.actress.root,paired)
+      if(h.root.visible)h.update(p,still?0:this.move,!!turned,turned?this.actress.back:this.actress.root,paired,contact)
     }
     this.actress.portrait.material.uniforms.hands.value.set(+this.hands[0].root.visible,+this.hands[1].root.visible)
     const changeL=this.hands[0].root.visible?this.frame.hands[0].swap:0

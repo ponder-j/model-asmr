@@ -102,16 +102,21 @@ export class Mouth {
     const relax=smooth((within/block-stretch+.17)/.27)*(1-smooth((within/block-.88)/.12))
     this.lean+=((articulated?(1-relax)*.53+fill*.47:0)-this.lean)*(1-Math.exp(-dt*7))
     const x=94+3.6*Math.sin(1.39*this.t)+.39*u+(articulated?1.4*Math.sin(4.25*this.t):0)
-    const y=(articulated?37:32)+2.7*Math.cos(this.t*1.97)+v*.27-2*this.lean
+    // A tongue click or blown kiss is made in air. The ear scan ends at
+    // y=34.61 mm and the mount at y=36. Keep even a downward manual
+    // gesture above both; travel towards the listener is still independent.
+    const lift=47.5+1.78*Math.cos(this.t*1.97)+.17*v-1.35*this.lean
+    const hover=45.2+.5*(lift-45.2+Math.hypot(lift-45.2,1.24))
+    const y=articulated?hover:32+2.7*Math.cos(this.t*1.97)+v*.27-2*this.lean
     const z=(id==='hollow'?-8:id==='lick'?-11:-16)-away+1.5*Math.sin(this.t*2.01)
-      +(articulated?8.2*this.lean-3.4*breath:0)
+      +(articulated?6.5*this.lean-2.45*breath:0)
     const ox=p.xyz[0],oy=p.xyz[1],oz=p.xyz[2]
     // The neck, shoulders, and gaze are already drawn into each cel.
     // Phase advances with audio time, including during an interrupted turn.
     this.passage.step(p,emit?desired:0,dt,x,y,z)
     const k=p.reach,s=p.side
     p.gap=Math.hypot(p.xyz[0]-s*93,p.xyz[1]-31,p.xyz[2]+5)
-    const proximity=clamp(18/(11+p.gap),0,1.27)
+    const proximity=clamp((articulated?26:18)/(11+p.gap),0,1.27)
     const target=emit&&s===desired&&k>.5?smooth((k-.5)*2)*(1-swap)*proximity*focus*(.48+.87*c.force):0
     this.dx+=(target-this.dx)*(1-Math.exp(-dt*24))
     // A seal fracture excites a pulse. Wet motion continues between

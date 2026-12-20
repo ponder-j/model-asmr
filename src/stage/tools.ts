@@ -1,3 +1,4 @@
+import type {RubPlane} from './rub.ts'
 import {buildTool} from './collection.ts'
 import {catalog} from '../engine/catalog.ts'
 import * as T from 'three'
@@ -296,7 +297,7 @@ export class Performer {
     this.hand=new Arm(parent,side,paints)
   }
 
-  update(p:Pose,t:number,rear:boolean,body:T.Group,paired:boolean) {
+  update(p:Pose,t:number,rear:boolean,body:T.Group,paired:boolean,plane?:RubPlane) {
     const i=p.tool
     const m=catalog[i]
     const palm=m.player==='palm'
@@ -326,9 +327,8 @@ export class Performer {
       this.root.position.z+=13
     }
     this.root.position.y=Math.max(-49,this.root.position.y-p.swap*16)
-    const rub=palm && p.technique==='rub'
-    if(rub)this.root.position.x+=.14*(p.xyz[1]-8)
-    const angle=rub?-.56:palm?-.31:p.air?(p.lean-.53)*.72:clamp(-.098+(p.lean-.53)*.32+p.v*.003-.12*p.swap,-.26,.24)
+    const rub=palm&&p.technique==='rub'&&!!plane
+    const angle=palm?-.31:p.air?(p.lean-.53)*.72:clamp(-.098+(p.lean-.53)*.32+p.v*.003-.12*p.swap,-.26,.24)
     const pitch=this.aimPitch(i,p.air?direct?-.065:.43:p.zone==='canal'?-.81:p.zone==='bowl'?-.58:i===2?-.42:.10,t)
     const bottle=m.id==='sakura'
     const clock=m.id==='stream'
@@ -344,10 +344,10 @@ export class Performer {
     this.gripPoint.position.x=cradle?offset:bottle?-25:0
     const anchor=tofu?1.2-.43*p.lagX+3.6*compression:m.id==='red'||m.id==='heart'?.55+2.6*p.grip:.45
     const span=cradle?anchor:bottle?0:clock?20:m.id==='tube'&&p.air?22:direct?11:n-3.4
-    const hold=rub?this.side<0?'rubIn':'rubOut':palm?'palm':cradle?'cradle':direct||clock?'pinch':'grip'
+    const hold=rub?'rub':palm?'palm':cradle?'cradle':direct||clock?'pinch':'grip'
     this.butt.visible=hold==='grip'
     this.butt.position.y=-span
-    this.hand.place(body,this.gripPoint,span,angle,rear,hold,t)
+    this.hand.place(body,this.gripPoint,span,angle,rear,hold,t,rub?plane:undefined)
     this.tools.forEach((tool,k)=>tool.visible=k===i)
     this.tools[i].rotation.y=p.air?0:p.turn
     this.move[i](p,t)

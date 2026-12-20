@@ -27,9 +27,10 @@ if(import.meta.main){
   const info={rate,fps,frames,duration,chapters,counters}
   const result={hash:'SHA-256',files,stereo24le:await digest(join(dir,'master.wav'),44),
     highlights:await digest('tools/night/highlights.json'),description:'studio.f32 为正片的原始输出，main.f32 经过响度整理。master.wav 含 36 秒预览，stereo24le 只校验其中的交错 24 位采样。'}
-  mkdirSync('proof',{recursive:true})
+  const target=process.argv.includes('--separate')?join(dir,'proof'):'proof'
+  mkdirSync(target,{recursive:true})
   for(const [name,data] of Object.entries({'performance.json':info,'master.json':result})){
-    writeFileSync(join('proof',name),JSON.stringify(data,null,2)+'\n',{flag:'wx'})
+    writeFileSync(join(target,name),JSON.stringify(data,null,2)+'\n',{flag:'wx'})
   }
   console.log(result)
 }

@@ -1,6 +1,6 @@
 {
   "format": "Math.round(float32 * 32767) → Int16LE, interleaved",
-  "sha256": "1bcedc034040b48df7680755a4d8bfcfd7fff87bdeef8dfe6aa541d9554917fe",
+  "sha256": "9c207bb1d724f944bc6d1df821d0c3cd2b685fb36dc06ec04e88fe0b5610b260",
   "chunks": [
     {
       "name": "月光落在刷尖",
@@ -55,7 +55,7 @@
     {
       "name": "靠近一点",
       "frames": 5472000,
-      "sha256": "2480110b645f36307891a12c7411503a8682329c0f91f1d30a13a676d65e1be9"
+      "sha256": "692f02bfc6349e068d773336aa36466390ca1963f50df20027c1d2eaaafed79b"
     },
     {
       "name": "羽丝绕耳",

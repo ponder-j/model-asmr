@@ -166,10 +166,12 @@ export class Oral {
       const rapid=p.technique==='patter'
       this.rapid=rapid
       this.inhale+=.0042*(e*p.flow-this.inhale)
-      this.airAim=this.inhale*(rapid?.68:this.tongue?.76:.71)
-      // A fraction of the air displaced by the near-field gesture reaches
-      // the capsule as slow pressure motion, strongest on continuous clicks.
-      this.airChest=e*(rapid?.33:this.kiss?.103:.11)*(.12+.88*g*g)
+      // The aperture points past the ear. A burst of air follows a seal
+      // release, not the movement of the head or a held, closed mouth.
+      const jet=clamp(3.2*p.hit+.32*falling)
+      const offAxis=clamp(17/Math.max(17,p.w),.2,1)
+      this.airAim=this.inhale*offAxis*(.013+.19*jet)
+      this.airChest=e*offAxis*jet*(rapid?.048:this.kiss?.026:.034)
       this.moisture+=.0027*(e*(.3+.9*p.stroke)-this.moisture)
       this.creak+=(Math.max(0,g-.56)*e-this.creak)*.034
       this.load+=.08*(e*g-this.load)
@@ -184,7 +186,7 @@ export class Oral {
         this.wait=.062*this.rate
       }else if(this.film>.024 && e>.03 && this.rng()<step/this.rate*(this.film+this.creak*(this.kiss?2.24:1))*(rapid?64:37)){
         const f=this.kiss?2180+2240*this.rng():696+2520*this.rng()**1.8
-        const x=(.008+.066*this.rng()**2)*this.film*(.43+.78*g+.31*this.moisture)
+        const x=(.008+.066*this.rng()**2)*this.film*(.43+.78*g+.31*this.moisture)*(.072+.88*jet+.23*falling)
         this.emit(f,x,.014,0,.36,1.8)
         this.emit(f*1.56,x*.42,.009,1.3,.22,2.1)
       }
@@ -264,10 +266,10 @@ export class Oral {
       const air=this.air*(.87*s+.13*pressure+.007*(this.broad-this.mid))*(.91+clamp(this.turbulence*15,-.39,.5))
       const suck=this.seal**3*(this.kiss?.094:.056)*(.48*(this.slow-this.bright)+.39*(this.breath-this.soft)+.41*pressure)
       const breakNoise=this.pulse*(1.86*(this.fast-this.bright)+.20*(this.broad-this.fast))
-      const hiss=this.rim*(.19*(this.broad-this.mid)+.24*(this.fast-this.mid))
-      const contact=this.airChest*(this.chest*(this.rapid?7.7:2.7)+this.wall*.16)
-      const lips=this.kiss?(this.lipFlow+.12*this.suction)*(.079*this.lipX+.062*(this.slow-this.lipAir)+.136*pressure)+2.6*this.gust*this.chest:0
-      return sum+breakNoise+air+suck+this.puff*pressure+contact+hiss+lips
+      const hiss=this.rim*(.068*(this.broad-this.mid)+.095*(this.fast-this.mid))
+      const wake=this.airChest*(this.chest*(this.rapid?3.2:2.7)+this.wall*.16)
+      const lips=this.kiss?(this.lipFlow+.018*this.suction)*(.079*this.lipX+.062*(this.slow-this.lipAir)+.136*pressure)+2.6*this.gust*this.chest:0
+      return sum+breakNoise+air+suck+this.puff*pressure+wake+hiss+lips
     }
     const deep=this.current==='hollow'
     const breath=deep?

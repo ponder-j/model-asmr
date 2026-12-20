@@ -10,7 +10,8 @@ import {RATE,STEP} from '../../src/engine/studio.ts'
 
 const root=fileURLToPath(new URL('../../',import.meta.url))
 process.chdir(root)
-const manifest='proof/sources.json'
+const target=process.argv.includes('--capture')&&process.argv.includes('--separate')?path.join(process.argv[2],'proof'):'proof'
+const manifest=path.join(target,'sources.json')
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 const fileHash=p=>sha(fs.readFileSync(p))
 const model='examples/whale-night.json'
@@ -39,6 +40,7 @@ if(process.argv.includes('--capture')){
   const info={edition:'今夜有鲸',notes:'各章校验的是响度整理与编码之前的 48 kHz 左右声道浮点数据，不含剪辑的 36 秒片头。仅用于复算对照。',format:'Float32LE × 2, interleaved',seed,rate:RATE,step:STEP,
     first11Seconds:inspect(0,11*RATE),node:process.version,inputs,chapters}
   fs.closeSync(pcm)
+  fs.mkdirSync(target,{recursive:true})
   fs.writeFileSync(manifest,JSON.stringify(info,null,2)+'\n',{flag:'wx'})
   console.log('Saved source manifest for',chapters.length,'chapters')
 }else{

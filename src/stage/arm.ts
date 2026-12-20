@@ -1,36 +1,32 @@
 import * as T from 'three'
 import {Humerus} from './humerus.ts'
+import {RubbingHand,type RubPlane} from './rub.ts'
 import {add,group} from './helpers.ts'
 import {clamp} from '../engine/models.ts'
 import type {Side} from '../engine/models.ts'
-import {registration as paint,handUnit,DESK_STOP,TABLE,type Hold} from './scale.ts'
+import {registration as paint,handUnit,DESK_STOP,TABLE,type Hold as PaintedHold} from './scale.ts'
 
-type Paints={hand:T.Texture,palms:T.Texture,pinch:T.Texture,rub:T.Texture,cradle:T.Texture,deltoid:T.Texture}
-const strokes:Hold[]=['grip','pinch','palm','rubIn','rubOut','cradle']
+type Paints={hand:T.Texture,palms:T.Texture,pinch:T.Texture,rub:T.Texture,cradle:T.Texture,deltoid:T.Texture,palmSurface:T.Texture}
+type Hold=PaintedHold|'rub'
+const strokes:Hold[]=['grip','pinch','palm','rub','cradle']
 
-// Keep the artwork in its original aspect. Both sides of the rubbing
-// pose are registered to the same line through the heel of the hand.
-function segment(parent:T.Object3D,texture:T.Texture,hold:Hold) {
+// The other holds use their own curved hand surface. Palms rubbing
+// together use a solid hand mesh instead, so both silhouettes can turn.
+function segment(parent:T.Object3D,texture:T.Texture,hold:PaintedHold) {
   const spec=paint[hold],unit=handUnit(hold)
-  const inside=hold==='rubIn',outside=hold==='rubOut',rubbing=inside||outside
-  const mirror=hold==='palm'||outside?-1:1
-  const [width,height]=rubbing?[656,1199]:[1024,1536]
-  const left=outside?656:0
+  const mirror=hold==='palm'?-1:1
+  const width=1024,height=1536
   const geo=new T.PlaneGeometry(1,1,48,64)
-  const pos=geo.getAttribute('position'),uv=geo.getAttribute('uv')
+  const pos=geo.getAttribute('position')
   for(let i=0;i<pos.count;i++) {
-    const x=left+(.5+pos.getX(i))*width,y=(.5-pos.getY(i))*height
+    const x=(.5+pos.getX(i))*width,y=(.5-pos.getY(i))*height
     const u=x-spec.centre
-    // Curved wrist and dorsal surface. The inside of the far hand
-    // and the finger pads occupy opposite sides of a contact plane.
     const crown=Math.exp(-((u/(.48*spec.width))**2))
-    const depth=rubbing?(outside?15:5)*crown:
-      hold==='cradle'?17*(crown-.4):
+    const depth=hold==='cradle'?17*(crown-.4):
       hold==='grip'?20*(crown-.5):
       hold==='palm'?45*crown-18-42*clamp((300-y)/200)**2:
       (crown-.5)*83+25*Math.exp(-(((x-522)/142)**2+((y-160)/148)**2))
     pos.setXYZ(i,mirror*(x-spec.x)*unit,(spec.y-y)*unit,depth*unit)
-    if(rubbing)uv.setX(i,x/1312)
   }
   const material=new T.ShaderMaterial({
     side:T.DoubleSide,transparent:true,depthTest:true,depthWrite:true,
@@ -83,7 +79,7 @@ function segment(parent:T.Object3D,texture:T.Texture,hold:Hold) {
   })
   material.forceSinglePass=true
   const o=add(parent,geo,material)
-  o.renderOrder=inside?2:3
+  o.renderOrder=3
   return o
 }
 
@@ -198,7 +194,8 @@ export class Arm {
   private response=1
   private previousRear=false
   private cuff=new T.Vector3()
-  private skin:Record<Hold,T.Mesh>
+  private skin:Record<Hold,T.Object3D>
+  readonly rubbing:RubbingHand
   private side:Side
   private elbow=new T.Vector3()
   private shoulder=new T.Vector3()
@@ -235,17 +232,19 @@ export class Arm {
     }))
     this.shadow.rotation.x=-Math.PI*.5
     this.shadow.renderOrder=1
+    this.rubbing=new RubbingHand(this.fore,this.object,art.rub,art.palmSurface,side)
     this.skin={
       grip:segment(this.fore,art.hand,'grip'),pinch:segment(this.fore,art.pinch,'pinch'),
-      palm:segment(this.fore,art.palms,'palm'),cradle:segment(this.fore,art.cradle,'cradle'),rubIn:segment(this.fore,art.rub,'rubIn'),
-      rubOut:segment(this.fore,art.rub,'rubOut')
+      palm:segment(this.fore,art.palms,'palm'),cradle:segment(this.fore,art.cradle,'cradle'),
+      rub:this.rubbing.shape
     }
     this.upper=new Humerus(this.object,art.deltoid,side)
     this.lower=new Forearm(this.object,art,side)
   }
 
-  place(body:T.Group,handle:T.Group,stem:number,angle:number,rear:boolean,style:Hold,seconds=0) {
-    const spec=paint[style],unit=handUnit(style),cup=style==='palm',rub=style==='rubIn'||style==='rubOut'
+  place(body:T.Group,handle:T.Group,stem:number,angle:number,rear:boolean,style:Hold,seconds=0,plane?:RubPlane) {
+    const cup=style==='palm',rub=style==='rub'
+    if(rub&&!plane)throw Error('Two-hand pose needs a shared contact plane')
     for(const key of strokes)this.skin[key].visible=key===style
     // Independently track the acromion underneath the white strap and
     // the humeral head. Only the medial clavicle anchor is body fixed.
@@ -263,9 +262,10 @@ export class Arm {
     this.grip.x*=-this.side
     if(style==='cradle')this.grip.z+=2
     if(cup)this.grip.z=Math.max(this.grip.z,55)
-    else if(rub)this.grip.z+=.50*(this.grip.y-12)
     else if(style==='pinch')this.grip.z+=8
     this.fore.position.copy(this.grip)
+    this.rubbing.band.visible=!!plane&&rub
+    if(plane&&rub)this.rubbing.place(this.fore,plane,this.grip,this.wrist)
     const dt=seconds-this.last
     const reset=dt<=0||dt>.16||this.previousHold!==style||this.previousRear!==rear
     this.response=reset?1:1-Math.exp(-18*dt)
@@ -283,32 +283,40 @@ export class Arm {
     this.rest.y+=6.1*up+1.6*outside+2*reach
     this.rest.z+=26*reach+4*up-23*(1-reach)**2
     this.poleHome=this.socket.x-(rear?70:46)-11*outside-7.8*up+7*reach
-    const length=(spec.cuff-spec.y)*unit
-    const x=(cup||style==='rubOut'?-1:1)*(spec.centre-spec.x)*unit
-    let rot=clamp(angle,-.68,.38),pitch=rub?.48:.58
-    for(let i=0;i<6;i++) {
-      if(i===5) {
-        const room=(this.grip.y+x*Math.sin(rot)-DESK_STOP-2)/Math.max(1,length*Math.cos(rot))
-        pitch=Math.max(pitch,Math.acos(clamp(room,.20,1)))
+    let rot=clamp(angle,-.68,.38)
+    if(rub){
+      this.along.subVectors(this.grip,this.wrist).normalize()
+      this.solveElbow(true)
+      this.rubbing.attach(this.fore,this.wrist,this.elbow,this.cuff)
+    }else{
+      const spec=paint[style],unit=handUnit(style)
+      const length=(spec.cuff-spec.y)*unit
+      const x=(cup?-1:1)*(spec.centre-spec.x)*unit
+      let pitch=.58
+      for(let i=0;i<6;i++) {
+        if(i===5) {
+          const room=(this.grip.y+x*Math.sin(rot)-DESK_STOP-2)/Math.max(1,length*Math.cos(rot))
+          pitch=Math.max(pitch,Math.acos(clamp(room,.20,1)))
+        }
+        this.fore.rotation.set(pitch,0,rot,'ZXY')
+        this.wrist.set(x,-(spec.wrist-spec.y)*unit,0).applyQuaternion(this.fore.quaternion).add(this.grip)
+        this.solveElbow(false)
+        if(i===5)break
+        const forward=this.wrist.z-this.elbow.z
+        const lift=this.wrist.y-this.elbow.y
+        const across=this.elbow.x-this.wrist.x
+        const tilt=Math.atan2(forward,Math.hypot(lift,across))
+        const bank=Math.atan2(across,Math.max(20,lift))
+        const reach=clamp(tilt-(style==='cradle'?.23:.125),.16,1.24)
+        const fine=style==='grip'
+        const freedom=fine?.35:.21
+        const natural=clamp(bank+clamp((angle-bank)*(fine?.74:.34),-freedom,freedom),-1.18,.86)
+        pitch+=(reach-pitch)*.71
+        rot+=(natural-rot)*.72
       }
-      this.fore.rotation.set(pitch,0,rot,rub?'XZY':'ZXY')
-      this.wrist.set(x,-(spec.wrist-spec.y)*unit,0).applyQuaternion(this.fore.quaternion).add(this.grip)
-      this.solveElbow(rub)
-      if(i===5)break
-      const forward=this.wrist.z-this.elbow.z
-      const lift=this.wrist.y-this.elbow.y
-      const across=this.elbow.x-this.wrist.x
-      const tilt=Math.atan2(forward,Math.hypot(lift,across))
-      const bank=Math.atan2(across,Math.max(20,lift))
-      const reach=clamp(tilt-(style==='cradle'?.23:.125),.16,1.24)
-      const fine=style==='grip'
-      const freedom=fine?.35:.21
-      const natural=clamp(bank+clamp((angle-bank)*(fine?.74:.34),-freedom,freedom),-1.18,.86)
-      pitch+=((rub?.47+clamp(reach-.47,-.14,.27):reach)-pitch)*.71
-      rot+=((rub?clamp(bank,-1.19,-.43):natural)-rot)*.72
+      this.cuff.set(x,-length,-3.5).applyQuaternion(this.fore.quaternion).add(this.grip)
+      this.along.set(0,1,0).applyQuaternion(this.fore.quaternion)
     }
-    this.cuff.set(x,-length,-3.5).applyQuaternion(this.fore.quaternion).add(this.grip)
-    this.along.set(0,1,0).applyQuaternion(this.fore.quaternion)
     const fold=clamp(1-this.along.dot(this.axis.subVectors(this.pivot,this.elbow).normalize())*.5)
     const roll=clamp(.075*outside+.062*up-.055*rot,-.19,.21)
     this.upper.update(this.pivot,this.elbow,this.collar,roll,fold)
@@ -330,6 +338,7 @@ export class Arm {
     const lift=Math.min(wrist.y-DESK_STOP,Math.sqrt(fore*fore-across*across-65*65))
     const forward=Math.sqrt(Math.max(0,fore*fore-across*across-lift*lift))
     pole.set(wrist.x+across,wrist.y-lift,wrist.z-forward)
+    if(rub)pole.copy(wrist).addScaledVector(this.along,-fore)
     pivot.copy(this.rest)
     pivot.z+=clamp((wrist.z+14)*.21,0,28)
     pivot.y+=2.5*Math.tanh((wrist.y+28)/41)

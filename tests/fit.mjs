@@ -12,7 +12,7 @@ const sizes=[[1440,900],[1067,915],[390,844],[844,390],[320,640],[768,1024]]
 const units=Object.fromEntries(Object.keys(registration).map(k=>[k,handUnit(k)]))
 const vite=await createServer({server:{port:43135,host:'127.0.0.1',strictPort:true,open:false},logLevel:'error'})
 await vite.listen()
-const b=await chromium.launch({channel:process.env.CHROME_CHANNEL||'msedge',headless:true,args:['--enable-unsafe-swiftshader','--mute-audio']})
+const b=await chromium.launch({channel:process.env.CHROME_CHANNEL||'msedge',headless:true,args:[...(process.env.WHALE_SOFTWARE?['--use-angle=swiftshader','--disable-gpu-compositing']:[]),'--enable-unsafe-swiftshader','--mute-audio']})
 const rows=[]
 const errors=[]
 const step=6000
@@ -82,11 +82,23 @@ try{
             const style=Object.keys(h.skin).find(x=>h.skin[x].visible)
             const s=registration[style],k=units[style]
             const atPalm=h.grip.clone()
-            atPalm.set((s.palmX-s.x)*(style==='palm'||style==='rubOut'?-k:k),(s.y-s.palmY)*k,0)
+            if(style==='rub')atPalm.set(0,-7,9)
+            else atPalm.set((s.palmX-s.x)*(style==='palm'?-k:k),(s.y-s.palmY)*k,0)
             const vertex=dx=>h.fore.localToWorld(atPalm.clone().add(atPalm.clone().set(dx,0,0))).project(stage.camera)
             const a=vertex(-.5*palm),b=vertex(.5*palm)
             const gate=stage.fovHeight
-            const span=Math.hypot((b.x-a.x)*stage.camera.aspect,b.y-a.y)*gate*.5/palm
+            let span=Math.hypot((b.x-a.x)*stage.camera.aspect,b.y-a.y)*gate*.5/palm
+            if(h.rubbing.shape.visible){
+              // The edge-on pose foreshortens the width. Check true size
+              // against the other hands, then measure its camera scale at
+              // the hand's actual depth. Keep the projected bound as well.
+              const box=h.rubbing.shape.children[0].geometry.boundingBox
+              const width=box.max.x-box.min.x
+              if(Math.abs(width-palm)>.045*palm||span<.40||span>1.25)throw Error('Rubbing hand breadth '+[width,span])
+              const centre=h.fore.localToWorld(h.grip.clone().set(0,-7,9))
+              const bound=dx=>centre.clone().add(centre.clone().set(dx*.001,0,0)).project(stage.camera)
+              span=Math.abs(bound(.5*width).x-bound(-.5*width).x)*stage.camera.aspect*gate*.5/palm
+            }
             minW=Math.min(minW,span)
             maxW=Math.max(maxW,span)
             const angle=h.along.angleTo(h.wrist.clone().sub(h.elbow))*180/Math.PI

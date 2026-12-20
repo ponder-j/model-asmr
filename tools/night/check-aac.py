@@ -5,7 +5,7 @@ os.environ['OPENBLAS_NUM_THREADS']='1'
 import numpy as np
 import soundfile as sf
 root=Path(sys.argv[1] if len(sys.argv)>1 else '.local/concert')
-suffix='-全界面版' if '--ui' in sys.argv else ''
+suffix='-送审版' if '--review' in sys.argv else '-全界面版' if '--ui' in sys.argv else ''
 movie=Path('takes/今夜有鲸'+suffix)/('今夜有鲸-大肥鱼双耳助眠-30分钟'+suffix+'.mp4')
 sr=48000
 def decoder(file):

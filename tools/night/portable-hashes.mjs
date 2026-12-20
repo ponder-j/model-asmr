@@ -6,7 +6,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {strict as assert} from 'node:assert'
 const raw=fs.openSync(path.join(process.argv[2]||'.local/replay','studio.f32'),'r')
-const model=JSON.parse(fs.readFileSync('proof/sources.json','utf8'))
+const target=process.argv.includes('--separate')?path.join(process.argv[2],'proof'):'proof'
+const model=JSON.parse(fs.readFileSync(path.join(target,'sources.json'),'utf8'))
 const chunks=[]
 const whole=createHash('sha256')
 try{
@@ -31,7 +32,7 @@ try{
   }
 }finally{fs.closeSync(raw)}
 const data={format:'Math.round(float32 * 32767) → Int16LE, interleaved',sha256:whole.digest('hex'),chunks}
-const file='proof/pcm16.json'
+const file=path.join(target,'pcm16.json')
 if(fs.existsSync(file))assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')),data)
 else fs.writeFileSync(file,JSON.stringify(data,null,2)+'\n',{flag:'wx'})
 console.log('PCM16',data.sha256)

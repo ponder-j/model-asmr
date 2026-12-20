@@ -5,8 +5,9 @@ import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import path from 'node:path'
 import {execFileSync} from 'node:child_process'
 
-export const ui=process.argv.includes('--ui')
-const suffix=ui?'-全界面版':''
+const review=process.argv.includes('--review')
+export const ui=review||process.argv.includes('--ui')
+const suffix=review?'-送审版':ui?'-全界面版':''
 export const release=path.resolve('takes',title+suffix)
 export const movie=title+'-大肥鱼双耳助眠-30分钟'+suffix+'.mp4'
 export const preview=title+'-36秒精选预览'+suffix+'.mp4'
@@ -29,7 +30,7 @@ function makeDocs(dir){
   }
   writeFileSync(path.join(dir,'chapters.ffmeta'),meta.join('\n')+'\n')
   writeFileSync(path.join(release,'今夜有鲸-章节字幕.srt'),'\uFEFF'+srt.join('\n'))
-  const body=`${ui?'【双耳 ASMR】今夜有鲸｜大肥鱼用鲸尾拂耳，30 分钟物理建模助眠 · 附源码':'《今夜有鲸》大肥鱼的 30 分钟双耳 ASMR｜鲸尾拂耳、棉签采耳、水豆腐、羽毛与轻吻'}
+  const body=`${ui?'【双耳 ASMR】今夜有鲸｜大肥鱼的鲸尾拂耳与水豆腐 · 30 分钟物理建模助眠｜附源码':'《今夜有鲸》大肥鱼的 30 分钟双耳 ASMR｜鲸尾拂耳、棉签采耳、水豆腐、羽毛与轻吻'}
 
 戴上耳机，把音量调到舒服的位置。今晚的第一阵风，是鲸尾从右耳拂过。
 
@@ -38,7 +39,7 @@ function makeDocs(dir){
 ${ui?'右侧可以看到双耳波形、频谱和发声时的动作参数。前 36 秒会依次演示几个面板，正片保留常驻界面。\n\n源码、160 段动作谱及声源复算清单\nhttps://github.com/ponder-j/model-asmr\n下载后可用 Node.js 24 运行 node tools/night/verify-source.mjs --quick，复算正片开头 11 秒。线上视频经过有损编码，校验在编码之前进行。\n\n':''}${timeLine}
 
 关于声音
-这一场由鲸眠的双耳模型合成。刷毛摩擦、木槌碰撞、水袋里的晃动和尾鳍回弹都由动作驱动。弹舌和轻吻采用程序拟音。没有采入真人主播的表演音轨，也没有使用生成式音频模型。动作编排和程序制作由 Codex 协助完成，角色基于提供的大肥鱼设定图，画面使用 AI 辅助绘制、MiniMax H3 动作帧与 Three.js 场景。
+这一场由鲸眠的双耳模型合成。刷毛摩擦、木槌碰撞、水袋里的晃动和尾鳍回弹都由动作驱动。弹舌和轻吻在耳边隔空完成，用程序模拟唇舌的释压和气流。没有采入真人主播的表演音轨，也没有使用生成式音频模型。动作编排和程序制作由 Codex 协助完成，角色基于提供的大肥鱼设定图，画面使用 AI 辅助绘制、MiniMax H3 动作帧与 Three.js 场景。
 
 测量数据
 Hark Braren 与 Janina Fels，RWTH Aachen University，KEMAR 三维扫描。提取并处理耳廓接触面。

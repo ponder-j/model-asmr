@@ -1,0 +1,217 @@
+import * as T from 'three'
+import {handSurface,fingertipPositions} from './hand-surface.ts'
+import {add,group} from './helpers.ts'
+import {clamp,type Pose,type Side} from '../engine/models.ts'
+
+// A single moving plane carries both palms. +X runs from the index to
+// little finger, +Y follows the stroke and +Z leaves the contact patch.
+// Negative world-X reflection is already applied by Arm for the other hand.
+export type RubPlane={centre:T.Vector3,stroke:number,yaw:number,pitch:number,load:number}
+export function contactPlane(a:Pose,b:Pose):RubPlane|undefined{
+  if(!a.paired||!b.paired||a.technique!=='rub'||b.technique!=='rub')return
+  const centre=new T.Vector3().fromArray(a.xyz).lerp(new T.Vector3().fromArray(b.xyz),.5)
+  const load=clamp(.5*(a.grip+b.grip))
+  const stroke=clamp(b.xyz[1]-a.xyz[1],-32,32)
+  const yaw=.366-.043*clamp(centre.x/60,-1,1)+.098*clamp(centre.y/33,-.5,1)+.022*Math.sin(a.phase*.085)
+  const pitch=.68+.055*clamp((centre.z-72)/36,-1,1)-.132*clamp(centre.y/32,-1,1)
+  return {centre,stroke,yaw,pitch,load}
+}
+
+type Slice=[number,number,number,number,number]
+// Loft each rounded cross-section along the long axis of a finger or
+// palm. Values per row are height, lateral centre, two radii and depth.
+function loft(parent:T.Group,material:T.Material,sections:Slice[],facets=32){
+  const v:number[]=[],index:number[]=[],uv:number[]=[]
+  for(let i=0;i<sections.length;i++){
+    const [h,x,w,d,z]=sections[i]
+    for(let j=0;j<facets;j++){
+      const phi=j*Math.PI*2/facets
+      v.push(x+w*Math.cos(phi),h,z+d*Math.sin(phi))
+      uv.push(.5+.5*Math.cos(phi),i/(sections.length-1))
+      if(i){
+        const a=i*facets+j,b=i*facets+(j+1)%facets
+        index.push(a-facets,a,b,b,b-facets,a-facets)
+      }
+    }
+  }
+  const geometry=new T.BufferGeometry()
+  geometry.setIndex(index)
+  geometry.setAttribute('position',new T.Float32BufferAttribute(v,3))
+  geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+  geometry.computeVertexNormals()
+  return add(parent,geometry,material)
+}
+
+function skin(texture:T.Texture){
+  return new T.ShaderMaterial({
+    uniforms:{paint:{value:texture},toArm:{value:new T.Matrix3()},load:{value:0},slide:{value:0}},
+    vertexShader:`
+      varying vec3 N;
+      varying vec3 view;
+      varying vec3 p;
+      varying vec3 restNormal;
+      uniform mat3 toArm;
+      uniform float load;
+      uniform float slide;
+      void main(){
+        // The entire bare wrist is part of the same manifold. Blend a
+        // small joint rotation over the heel of the hand, in millimetres.
+        vec3 heel=vec3(0.,-38.,19.);
+        float w=1.-smoothstep(-51.,-28.,position.y);
+        vec3 q=mix(position,heel+toArm*(position-heel),w);
+        vec3 n=normalize(mix(normal,toArm*normal,w));
+        // A gentle lift of the finger pads as pressure is released. Do
+        // not bend the nail separately or let a pad cross the contact.
+        float d=max(q.y-7.,0.);
+        float flex=(.00165*(1.-load)+.00022*(1.+slide))*(1.+.21*sin(q.x*.61));
+        q.z+=d*d*flex;
+        n.y-=2.*d*flex*n.z;
+        restNormal=normal;
+        N=normalMatrix*n;
+        p=position;
+        vec4 v=modelViewMatrix*vec4(q,1.);
+        view=-v.xyz;
+        gl_Position=projectionMatrix*v;
+      }`,
+    fragmentShader:`
+      uniform sampler2D paint;
+      varying vec3 N;
+      varying vec3 view;
+      varying vec3 p;
+      varying vec3 restNormal;
+      void main(){
+        vec3 n=normalize(N),v=normalize(view),local=normalize(restNormal);
+        float front=clamp(dot(n,v),0.,1.);
+        vec2 at=vec2(440.,390.)-p.xy/.122+local.xy*2.4;
+        // Keep the illustrated silhouette out of the lateral surface.
+        // Here the contour comes from the actual grazing angle.
+        float wide=1.-smoothstep(-6.,9.,p.y);
+        at.x=mix(at.x,mix(at.x,440.,.11),wide);
+        at.y+=.38*max(0.,p.y-20.);
+        // The back and the palm occupy opposite halves of the atlas.
+        // Surface normals choose the side, even at oblique camera angles.
+        vec2 uv=vec2(at.x/1536.,1.-at.y/1024.);
+        vec4 back=texture2D(paint,uv);
+        vec4 palm=texture2D(paint,vec2(1.-uv.x-.009,uv.y));
+        vec4 ink=local.z>0.?back:palm;
+        vec3 neutral=mix(vec3(.958,.657,.583),vec3(.977,.53,.494),.64*smoothstep(12.,40.,p.y));
+        float inked=smoothstep(.16,.54,ink.r)*smoothstep(.88,1.,ink.a);
+        float face=smoothstep(.11,.65,abs(local.z));
+        vec3 c=mix(neutral,ink.rgb,inked*face);
+        float edge=pow(1.-front,2.9);
+        float key=dot(n,normalize(vec3(-.27,.65,.75)));
+        float crease=1.-smoothstep(.35,5.7,p.z);
+        c*=vec3(1.,.919,.986)*(.87+.191*key);
+        c=mix(c,c*vec3(.79,.54,.57),crease*.94);
+        c+=vec3(.07,.12,.29)*edge*smoothstep(.39,.92,abs(n.x));
+        float fold=exp(-((p.y+46.)*(p.y+46.))/46.24);
+        c*=mix(vec3(1.),vec3(.78,.66,.79),fold);
+        float line=1.-smoothstep(.045,.31,front);
+        c=mix(c,vec3(.24,.063,.083),.78*line);
+        gl_FragColor=vec4(c,1.);
+        #include <colorspace_fragment>
+      }`
+  })
+}
+
+function sleeve(cuff:T.Group,texture:T.Texture){
+  const fabric=new T.ShaderMaterial({
+    uniforms:{cloth:{value:texture}},
+    vertexShader:`
+      varying vec2 p;
+      varying vec3 N;
+      void main(){
+        p=vec2(uv.x,position.y);
+        N=normalMatrix*normal;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,
+    fragmentShader:`
+      uniform sampler2D cloth;
+      varying vec2 p;
+      varying vec3 N;
+      void main(){
+        vec3 n=normalize(N);
+        float y=404.-p.y*4.15;
+        float radius=91.;
+        vec2 uv=vec2((898.+(p.x-.5)*radius*1.87)/1312.,1.-y/1199.);
+        vec4 print=texture2D(cloth,uv);
+        vec3 c=mix(vec3(.38,.31,.52),print.rgb,smoothstep(.08,.68,print.a));
+        c*=.78+.22*max(n.z,0.)+.11*n.y;
+        c*=mix(.48,1.,smoothstep(-58.,-39.,p.y));
+        c=mix(c,vec3(.035,.02,.088),.55*pow(1.-abs(n.z),3.));
+        gl_FragColor=vec4(c,1.);
+        #include <colorspace_fragment>
+      }`
+  })
+  const profile:Slice[]=[
+    [-57,0,14,14,0],[-53,0,17,16,0],[-49,0,24,21,0],[-45,0,23,21,0],
+    [-40,0,17,17,0],[-38,0,19,18,0],[-28,0,18.6,17.5,0],[-25,0,19,18,0],
+    [-23,0,17,17,0],[-16,0,23,20,0],[-12,0,22,19,0],[-10,0,14,13,0],
+    [-12.8,0,11,10,0],[-15,0,8,8,0]
+  ]
+  const mesh=loft(cuff,fabric,profile,64)
+  const pos=mesh.geometry.getAttribute('position')
+  for(let i=0;i<pos.count;i++){
+    const t=i%64*Math.PI/32
+    const row=Math.floor(i/64)
+    if(![2,3,9,10].includes(row))continue
+    const f=.054*Math.cos(10*t+.35*row)
+    pos.setXYZ(i,pos.getX(i)*(1+f),pos.getY(i)+1.9*Math.sin(9*t+.31*row),pos.getZ(i)*(1+f))
+  }
+  mesh.geometry.computeVertexNormals()
+}
+
+export class RubbingHand {
+  readonly shape:T.Group
+  readonly band:T.Group
+  readonly tips=fingertipPositions
+  private skin:T.ShaderMaterial
+  private axis=new T.Vector3()
+  private neutral=new T.Vector3(0,1,-.508).normalize()
+  private rotation=new T.Quaternion()
+  readonly heel=new T.Vector3(0,-38,19)
+  private x=new T.Vector3()
+  private y=new T.Vector3()
+  private z=new T.Vector3()
+  private matrix=new T.Matrix4()
+  private side:Side
+  constructor(fore:T.Group,base:T.Group,texture:T.Texture,atlas:T.Texture,side:Side){
+    this.side=side
+    this.shape=group(fore)
+    this.band=group(base)
+    this.band.visible=false
+    sleeve(this.band,texture)
+    this.skin=skin(atlas)
+    const hand=add(this.shape,handSurface(),this.skin)
+    hand.frustumCulled=false
+  }
+
+  place(fore:T.Group,plane:RubPlane,grip:T.Vector3,wrist:T.Vector3){
+    const {centre,stroke,pitch,yaw,load}=plane,s=this.side
+    const sn=Math.sin(yaw),cs=Math.cos(yaw),up=Math.cos(pitch),fwd=Math.sin(pitch)
+    this.x.set(s*sn*up,-fwd,cs*up)
+    this.y.set(s*sn*fwd,up,cs*fwd)
+    this.z.set(-cs,0,s*sn)
+    fore.quaternion.setFromRotationMatrix(this.matrix.makeBasis(this.x,this.y,this.z))
+    // The sounding patch is on the proximal fingers. Moving the wrist
+    // backwards along the stroke keeps the fingertips below the face.
+    const origin=10+3*clamp(centre.y/15)
+    grip.set(-s*centre.x,centre.y,centre.z).addScaledVector(this.y,s*stroke*.5-origin)
+    grip.addScaledVector(this.z,-.025+.88*clamp(1-load/.25))
+    fore.position.copy(grip)
+    wrist.copy(this.heel).applyQuaternion(fore.quaternion).add(grip)
+    this.skin.uniforms.load.value=load
+    this.skin.uniforms.slide.value=s*stroke/32
+  }
+  attach(fore:T.Group,wrist:T.Vector3,elbow:T.Vector3,cuff:T.Vector3){
+    this.axis.subVectors(wrist,elbow).normalize().applyQuaternion(this.rotation.copy(fore.quaternion).invert())
+    this.rotation.setFromUnitVectors(this.neutral,this.axis)
+    this.skin.uniforms.toArm.value.setFromMatrix4(this.matrix.makeRotationFromQuaternion(this.rotation))
+    this.y.subVectors(wrist,elbow).normalize()
+    this.x.set(this.y.y,-this.y.x,0).normalize()
+    this.z.crossVectors(this.x,this.y).normalize()
+    this.band.position.copy(wrist).addScaledVector(this.y,6.75)
+    this.band.quaternion.setFromRotationMatrix(this.matrix.makeBasis(this.x,this.y,this.z))
+    cuff.copy(wrist).addScaledVector(this.y,-41.75)
+  }
+}

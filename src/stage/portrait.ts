@@ -17,6 +17,7 @@ import phonemesURL from '../assets/phonemes.webp'
 import {ids} from '../engine/catalog.ts'
 import cradleURL from '../assets/cradle.webp'
 import rubURL from '../assets/rubbing.webp'
+import palmSurfaceURL from '../assets/palm-skin.webp'
 import profileURL from '../assets/profile.webp'
 import rearEyesURL from '../assets/blink-side.webp'
 import lipsURL from '../assets/lips.webp'
@@ -28,13 +29,13 @@ import handURL from '../assets/precision-side.webp'
 const loader=new T.TextureLoader()
 export async function loadPaint() {
   const motion=PoseBank.load(loader)
-  const images=await Promise.all([roomURL,hostURL,lidsURL,handURL,rearURL,tailURL,palmsURL,profileURL,rearEyesURL,lipsURL,mobileURL,pinchURL,underURL,rubURL,cradleURL,phonemesURL,backUnderURL,capURL].map(url=>loader.loadAsync(url)))
+  const images=await Promise.all([roomURL,hostURL,lidsURL,handURL,rearURL,tailURL,palmsURL,profileURL,rearEyesURL,lipsURL,mobileURL,pinchURL,underURL,rubURL,cradleURL,phonemesURL,backUnderURL,capURL,palmSurfaceURL].map(url=>loader.loadAsync(url)))
   for(const t of images) {
     t.colorSpace=T.SRGBColorSpace
     t.anisotropy=4
     t.minFilter=T.LinearMipMapLinearFilter
   }
-  return {motion:await motion,room:images[0],host:images[1],lids:images[2],hand:images[3],rear:images[4],tail:images[5],palms:images[6],profile:images[7],rearEyes:images[8],lips:images[9],mobile:images[10],pinch:images[11],under:images[12],rub:images[13],cradle:images[14],phonemes:images[15],backUnder:images[16],deltoid:images[17]}
+  return {motion:await motion,room:images[0],host:images[1],lids:images[2],hand:images[3],rear:images[4],tail:images[5],palms:images[6],profile:images[7],rearEyes:images[8],lips:images[9],mobile:images[10],pinch:images[11],under:images[12],rub:images[13],cradle:images[14],phonemes:images[15],backUnder:images[16],deltoid:images[17],palmSurface:images[18]}
 }
 type Paint=Awaited<ReturnType<typeof loadPaint>>
 

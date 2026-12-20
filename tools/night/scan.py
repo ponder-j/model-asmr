@@ -52,8 +52,8 @@ for item in args:
         for i in range(1,10):
             name='cut-'+str(i)
             if (source/(name+'.mp4')).exists():check(name,source/(name+'.mp4'),240)
-    elif item in ('final','final-ui'):
-        suffix='-全界面版' if item=='final-ui' else ''
+    elif item in ('final','final-ui','review'):
+        suffix='-送审版' if item=='review' else '-全界面版' if item=='final-ui' else ''
         f=Path('takes/今夜有鲸'+suffix)/('今夜有鲸-大肥鱼双耳助眠-30分钟'+suffix+'.mp4')
         check('final',f,108000)
     else:

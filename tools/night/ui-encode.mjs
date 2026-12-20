@@ -11,7 +11,14 @@ import {installStudioCamera} from './ui-camera.mjs'
 import {width,height,fps,movieEncoder} from './movie-encoder.mjs'
 const [root='.local/ui-take',mode='proof',...jobs]=process.argv.slice(2)
 if(!['proof','pilot','cuts','show'].includes(mode))throw Error('Expected proof, pilot, cuts, or show')
-const dir=path.resolve(root),port=Number(process.env.WHALE_CAMERA_PORT||43231)
+// An isolated per-reel job may point to a newly synthesized take. All its
+// poses, scope PCM and output must be read/written under that same root.
+const plan=path.resolve(root,'retakes.json')
+const alternate=jobs.length===1&&fs.existsSync(plan)?JSON.parse(fs.readFileSync(plan,'utf8'))[mode+'-'+jobs[0]]:null
+if(alternate&&!/^[a-z0-9_-]+$/i.test(alternate))throw Error('Expected an adjacent take name')
+const dir=alternate?path.resolve(root,'..',alternate):path.resolve(root)
+const port=Number(process.env.WHALE_CAMERA_PORT||43231)
+if(alternate)console.log('Using revised take',alternate,'for',mode,jobs[0])
 const proof=mode==='proof'
 const out=path.join(dir,proof?'proof':mode==='pilot'?'pilot':'main-'+width)
 fs.mkdirSync(out,{recursive:true})
@@ -30,7 +37,7 @@ function block(global,initial){
 }
 const server=await createServer({server:{host:'127.0.0.1',port,strictPort:true,hmr:false,watch:null,open:false},logLevel:'error'})
 await server.listen()
-const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||'msedge',headless:true,args:['--enable-unsafe-swiftshader','--mute-audio','--disable-background-timer-throttling','--disable-renderer-backgrounding','--force-color-profile=srgb']})
+const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||'msedge',headless:true,args:[...(process.env.WHALE_SOFTWARE?['--use-angle=swiftshader','--disable-gpu-compositing']:[]),'--enable-unsafe-swiftshader','--mute-audio','--disable-background-timer-throttling','--disable-renderer-backgrounding','--force-color-profile=srgb']})
 const errors=[]
 try{
   const page=await browser.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1.6,reducedMotion:'no-preference'})

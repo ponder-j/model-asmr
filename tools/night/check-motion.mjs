@@ -10,7 +10,7 @@ import assert from 'node:assert/strict'
 const root=process.argv[2]||'.local/concert'
 const server=await createServer({server:{host:'127.0.0.1',port:43177,strictPort:true,open:false,watch:null,hmr:false},logLevel:'error'})
 await server.listen()
-const b=await chromium.launch({channel:'msedge',headless:true,args:['--enable-unsafe-swiftshader','--mute-audio']})
+const b=await chromium.launch({channel:'msedge',headless:true,args:[...(process.env.WHALE_SOFTWARE?['--use-angle=swiftshader','--disable-gpu-compositing']:[]),'--enable-unsafe-swiftshader','--mute-audio']})
 try{
   const page=await b.newPage({viewport:{width:960,height:540}})
   const errors=[]
@@ -18,7 +18,8 @@ try{
   await page.goto(server.resolvedUrls.local[0]);await page.waitForFunction(()=>!!window.stage)
   await page.evaluate(async()=>{
     const {catalog}=await import('/src/engine/catalog.ts')
-    const {registration,handUnit,TABLE}=await import('/src/stage/scale.ts')
+    const {TABLE}=await import('/src/stage/scale.ts')
+    const {contactPlane}=await import('/src/stage/rub.ts')
     stage.renderer.setAnimationLoop(null)
     for(const arm of stage.hands){
       arm.tools=catalog.map(()=>arm.root.clone(false))
@@ -30,16 +31,12 @@ try{
     const far=stage.hands[0].hand
     const vector=far.wrist.clone()
     const inverse=near.fore.matrixWorld.clone()
-    const rays=[]
-    for(let x=-84;x<=84;x+=12)for(let y=65;y<=361;y+=12){
-      if((x/104)**2+((y-227)/195)**2>1)continue
-      const s=registration.rubIn
-      const pos=vector.clone().set(x,s.y-y,5*Math.exp(-((x/(s.width*.48))**2)))
-      rays.push(pos.multiplyScalar(handUnit('rubIn')))
-    }
+    const surface=far.rubbing.shape.children[0].geometry
+    const pad=surface.boundingBox.min.z
+    const other=vector.clone()
     const old=[null,null]
     const travel={frames:0,pivot:0,sleeve:0,elbow:0,wrist:0,peak:{pivot:0,sleeve:0,elbow:0,wrist:0}}
-    const stats=window.motionCount={travel,frames:0,arms:0,paired:0,maxAngle:0,linkError:0,floor:1e3,margin:1e3,gap:1e3,angleAt:0,gapAt:0}
+    const stats=window.motionCount={travel,frames:0,arms:0,paired:0,maxTilt:0,maxSlipError:0,maxAngle:0,linkError:0,floor:1e3,margin:1e3,gap:1e3,angleAt:0,gapAt:0}
     window.solveFrames=frames=>{
       for(const f of frames){
         stats.frames++
@@ -48,6 +45,7 @@ try{
         if(f.turn||f.lips||!f.visible[0]&&!f.visible[1])continue
         const back=!!f.tail&&!(f.visible[0]&&f.visible[1])
         const body=back?root.back:root.root
+        const contact=contactPlane(...f.hands)
         root.animate(t,false,true,stage.pan,null)
         if(back){
           const turn=f.visible[0]?1:-1
@@ -58,7 +56,7 @@ try{
           const p=f.hands[side]
           if(!f.visible[side]||!['palm','hand'].includes(catalog[p.tool].player))continue
           const h=stage.hands[side],a=h.hand
-          h.update(p,t,back,body,false)
+          h.update(p,t,back,body,false,contact)
           stats.arms++
           // Measure the proximal section relative to an immobilized socket.
           // Never count deliberate off-stage prop swaps as shoulder travel.
@@ -81,14 +79,17 @@ try{
             stats.margin=Math.min(stats.margin,271-(Math.abs(q.x)+24)*755/(755-q.z))
           }
         }
-        if(f.hands.every((h,i)=>f.visible[i]&&h.technique==='rub'&&h.swap<.1)){
+        if(contact&&f.hands.every((h,i)=>f.visible[i]&&h.swap<.1)){
           stats.paired++
           far.fore.updateWorldMatrix(true,false);near.fore.updateWorldMatrix(true,false)
           inverse.copy(near.fore.matrixWorld).invert().multiply(far.fore.matrixWorld)
-          for(const q of rays){
-            vector.copy(q).applyMatrix4(inverse)
-            if((vector.x/23)**2+((vector.y+1)/42)**2<1&&-vector.z<stats.gap){stats.gap=-vector.z;stats.gapAt=t}
-          }
+          // The source table is the actual minimum z of the continuous
+          // hand, so this is a lower bound for the two opposed volumes.
+          const gap=pad-vector.set(0,0,pad).applyMatrix4(inverse).z
+          if(gap<stats.gap){stats.gap=gap;stats.gapAt=t}
+          const angle=vector.set(0,0,1).transformDirection(inverse).angleTo(other.set(0,0,-1))
+          stats.maxTilt=Math.max(stats.maxTilt,angle)
+          stats.maxSlipError=Math.max(stats.maxSlipError,Math.abs(inverse.elements[13]+contact.stroke))
         }
       }
     }
@@ -106,6 +107,7 @@ try{
   assert.ok(stats.arms>100000&&stats.paired>3000)
   assert.ok(stats.maxAngle<26&&stats.linkError<.01&&stats.floor>0&&stats.margin>0)
   assert.ok(stats.travel.pivot>100&&stats.travel.sleeve>1000,'frozen upper arm')
-  assert.ok(stats.gap>0,'rubbing hands cross the near hand reference plane')
+  assert.ok(stats.gap>=0&&stats.gap<.1,'palm surfaces must approach without overlap')
+  assert.ok(stats.maxTilt<.00001&&stats.maxSlipError<.001,'hand axes drift from the sound model')
   assert.deepEqual(errors,[])
 }finally{await b.close();await server.close()}

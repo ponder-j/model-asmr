@@ -6,7 +6,7 @@ import {strict as assert} from 'node:assert'
 import {movie,release,preview,all} from '../tools/night/edition.mjs'
 const rehearsal=process.argv.includes('--preview')
 const file=path.join(release,'今夜有鲸-声源回看.html')
-const screen=path.resolve(process.argv.includes('--ui')?'.local/ui-take/view':'.local/concert/view')
+const screen=path.resolve(process.argv.includes('--review')?'.local/air-gap/view':process.argv.includes('--ui')?'.local/ui-take/view':'.local/concert/view')
 fs.mkdirSync(screen,{recursive:true})
 const tmp=path.join(screen,'trial.html')
 if(rehearsal)fs.writeFileSync(tmp,fs.readFileSync(file,'utf8')
